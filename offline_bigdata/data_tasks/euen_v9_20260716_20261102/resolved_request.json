@@ -1,0 +1,3574 @@
+{
+  "dataset_id": "euen_v9_20260716_20261102",
+  "profile": "euen_v6",
+  "feature_blocks": [
+    "sirius画像特征",
+    "补贴环境",
+    "双端特征",
+    "有端",
+    "券敏感"
+  ],
+  "splits": {
+    "train": {
+      "start": "2026-07-16",
+      "end": "2026-10-13"
+    },
+    "valid": {
+      "start": "2026-10-14",
+      "end": "2026-10-19"
+    },
+    "test": {
+      "start": "2026-10-20",
+      "end": "2026-11-02"
+    }
+  },
+  "additional_exclusions": [],
+  "seed": 2026,
+  "sample_fraction": 0.1,
+  "bucket_num": 10,
+  "blocks": [
+    {
+      "id": "sirius",
+      "name": "sirius画像特征",
+      "aliases": [],
+      "source_table": "dm.ut_alg_flowback_msg_outcall_feature_train_di",
+      "source_evidence": "offline_bigdata/script/sqls/v6/feature_v6_train.sql",
+      "lineage_status": "直接来源已核实；上游生产口径及历史可用范围待核实",
+      "snapshot_offset_days": 0,
+      "fields": [
+        {
+          "name": "sirius_city_id",
+          "expression": "t.sirius_city_id",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_base_oneid_info_didi_silent_days",
+          "expression": "t.dm_user_base_oneid_info_didi_silent_days",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_base_oneid_info_didi_active_days",
+          "expression": "t.dm_user_base_oneid_info_didi_active_days",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_base_oneid_info_last_use_htm",
+          "expression": "cast(dm_user_base_oneid_info_last_use_htm as int) as dm_user_base_oneid_info_last_use_htm",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_base_oneid_info_last_use_btls",
+          "expression": "cast(dm_user_base_oneid_info_last_use_btls as int) as dm_user_base_oneid_info_last_use_btls",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_base_oneid_info_car_days",
+          "expression": "t.dm_user_base_oneid_info_car_days",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_base_oneid_info_phone_os_type",
+          "expression": "case when dm_user_base_oneid_info_phone_os_type = 'ios' then 2\n        when dm_user_base_oneid_info_phone_os_type = 'android' then 1\n        else 0\n    end as dm_user_base_oneid_info_phone_os_type",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_base_oneid_info_phone_model",
+          "expression": "cast(dm_user_base_oneid_info_phone_model as int) as dm_user_base_oneid_info_phone_model",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_base_oneid_info_oneid_create_days",
+          "expression": "t.dm_user_base_oneid_info_oneid_create_days",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_base_oneid_info_oneid_openid_num",
+          "expression": "t.dm_user_base_oneid_info_oneid_openid_num",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_base_oneid_info_oneid_record_num",
+          "expression": "t.dm_user_base_oneid_info_oneid_record_num",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_base_oneid_info_oneid_has_rnid",
+          "expression": "cast(dm_user_base_oneid_info_oneid_has_rnid as int) as dm_user_base_oneid_info_oneid_has_rnid",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_base_oneid_info_oneid_status",
+          "expression": "cast(dm_user_base_oneid_info_oneid_status as int) as dm_user_base_oneid_info_oneid_status",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_flag",
+          "expression": "cast(dm_user_vzt_pub_rfmpeat_flag as int) as dm_user_vzt_pub_rfmpeat_flag",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_r_score",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_r_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_f_score",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_f_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_m_score",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_m_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_p_score",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_p_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_e_score",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_e_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_a_score",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_a_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_t_score",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_t_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_synth_score",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_synth_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_r_rank",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_r_rank",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_f_rank",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_f_rank",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_m_rank",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_m_rank",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_p_rank",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_p_rank",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_e_rank",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_e_rank",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_a_rank",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_a_rank",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_t_rank",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_t_rank",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_ut_r",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_ut_r",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_ut_f",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_ut_f",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_ut_p",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_ut_p",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_ut_a",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_ut_a",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_ut_t",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_ut_t",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_ut_synth",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_ut_synth",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_kflw_r",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_kflw_r",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_kflw_f",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_kflw_f",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_kflw_p",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_kflw_p",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_kflw_a",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_kflw_a",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_kflw_t",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_kflw_t",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_kflw_synth",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_kflw_synth",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_taxi_r",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_taxi_r",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_taxi_f",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_taxi_f",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_taxi_m",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_taxi_m",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_taxi_e",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_taxi_e",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_taxi_a",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_taxi_a",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_taxi_t",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_taxi_t",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_taxi_synth",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_taxi_synth",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_netcar_r",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_netcar_r",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_netcar_f",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_netcar_f",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_netcar_m",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_netcar_m",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_netcar_p",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_netcar_p",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_netcar_e",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_netcar_e",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_netcar_a",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_netcar_a",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_netcar_t",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_netcar_t",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_netcar_synth",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_netcar_synth",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_btls_r",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_btls_r",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_btls_f",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_btls_f",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_btls_m",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_btls_m",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_btls_p",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_btls_p",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_btls_e",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_btls_e",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_btls_a",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_btls_a",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_btls_t",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_btls_t",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_btls_synth",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_btls_synth",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_htm_r",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_htm_r",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_htm_f",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_htm_f",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_htm_p",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_htm_p",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_htm_e",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_htm_e",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_htm_a",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_htm_a",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_htm_t",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_htm_t",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_htm_synth",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_htm_synth",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_dj_r",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_dj_r",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_dj_f",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_dj_f",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_dj_m",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_dj_m",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_dj_p",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_dj_p",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_dj_e",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_dj_e",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_dj_a",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_dj_a",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_dj_t",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_dj_t",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_dj_synth",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_dj_synth",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_other_r",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_other_r",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_other_p",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_other_p",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_other_a",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_other_a",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_vzt_pub_rfmpeat_other_t",
+          "expression": "t.dm_user_vzt_pub_rfmpeat_other_t",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_flag",
+          "expression": "cast(dm_user_deal_pub_rfm_flag as int) as dm_user_deal_pub_rfm_flag",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_r_score",
+          "expression": "t.dm_user_deal_pub_rfm_r_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_m_score",
+          "expression": "t.dm_user_deal_pub_rfm_m_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_r_rank",
+          "expression": "t.dm_user_deal_pub_rfm_r_rank",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_f_rank",
+          "expression": "t.dm_user_deal_pub_rfm_f_rank",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_rfm_importance",
+          "expression": "case when dm_user_deal_pub_rfm_rfm_importance = '重要' then 2\n        when dm_user_deal_pub_rfm_rfm_importance = '一般' then 1\n        else 0 \n    end as dm_user_deal_pub_rfm_rfm_importance",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_rfm_value",
+          "expression": "case when dm_user_deal_pub_rfm_rfm_value = '高价值' then 5\n        when dm_user_deal_pub_rfm_rfm_value = '发展' then 4\n        when dm_user_deal_pub_rfm_rfm_value = '保持' then 3\n        when dm_user_deal_pub_rfm_rfm_value = '挽留' then 2\n        else 1\n    end as dm_user_deal_pub_rfm_rfm_value",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_first_pref_name",
+          "expression": "t.dm_user_deal_pub_rfm_first_pref_name",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_first_pref_score",
+          "expression": "t.dm_user_deal_pub_rfm_first_pref_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_second_pref_score",
+          "expression": "t.dm_user_deal_pub_rfm_second_pref_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_netcar_f",
+          "expression": "t.dm_user_deal_pub_rfm_netcar_f",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_netcar_m",
+          "expression": "t.dm_user_deal_pub_rfm_netcar_m",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_netcar_rfm_score",
+          "expression": "t.dm_user_deal_pub_rfm_netcar_rfm_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_netcar_score_rank",
+          "expression": "t.dm_user_deal_pub_rfm_netcar_score_rank",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_taxi_f",
+          "expression": "t.dm_user_deal_pub_rfm_taxi_f",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_taxi_m",
+          "expression": "t.dm_user_deal_pub_rfm_taxi_m",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_taxi_rfm_score",
+          "expression": "t.dm_user_deal_pub_rfm_taxi_rfm_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_taxi_score_rank",
+          "expression": "t.dm_user_deal_pub_rfm_taxi_score_rank",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_btls_r",
+          "expression": "t.dm_user_deal_pub_rfm_btls_r",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_btls_f",
+          "expression": "t.dm_user_deal_pub_rfm_btls_f",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_btls_m",
+          "expression": "t.dm_user_deal_pub_rfm_btls_m",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_btls_rfm_score",
+          "expression": "t.dm_user_deal_pub_rfm_btls_rfm_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_btls_rfm_class",
+          "expression": "case when dm_user_deal_pub_rfm_btls_rfm_class = '重要高价值' then 9\n        when dm_user_deal_pub_rfm_btls_rfm_class = '重要发展' then 8\n        when dm_user_deal_pub_rfm_btls_rfm_class = '重要保持' then 7\n        when dm_user_deal_pub_rfm_btls_rfm_class = '重要挽留' then 6\n        when dm_user_deal_pub_rfm_btls_rfm_class = '一般高价值' then 5\n        when dm_user_deal_pub_rfm_btls_rfm_class = '一般发展' then 4\n        when dm_user_deal_pub_rfm_btls_rfm_class = '一般保持' then 3\n        when dm_user_deal_pub_rfm_btls_rfm_class = '一般挽留' then 2\n        else 1\n    end as dm_user_deal_pub_rfm_btls_rfm_class",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_btls_score_rank",
+          "expression": "t.dm_user_deal_pub_rfm_btls_score_rank",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_htm_f",
+          "expression": "t.dm_user_deal_pub_rfm_htm_f",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_htm_m",
+          "expression": "t.dm_user_deal_pub_rfm_htm_m",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_htm_rfm_score",
+          "expression": "t.dm_user_deal_pub_rfm_htm_rfm_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_bus_r",
+          "expression": "t.dm_user_deal_pub_rfm_bus_r",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_bus_f",
+          "expression": "t.dm_user_deal_pub_rfm_bus_f",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_bus_rfm_score",
+          "expression": "t.dm_user_deal_pub_rfm_bus_rfm_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_bus_rfm_class",
+          "expression": "case when dm_user_deal_pub_rfm_bus_rfm_class = '一般高价值' then 5\n        when dm_user_deal_pub_rfm_bus_rfm_class = '一般发展' then 4\n        when dm_user_deal_pub_rfm_bus_rfm_class = '一般保持' then 3\n        when dm_user_deal_pub_rfm_bus_rfm_class = '一般挽留' then 2\n        else 1\n    end as dm_user_deal_pub_rfm_bus_rfm_class",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_deal_pub_rfm_bus_score_rank",
+          "expression": "t.dm_user_deal_pub_rfm_bus_score_rank",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_flag",
+          "expression": "cast(dm_user_mkt_netcar_ordacc_flag as int) as dm_user_mkt_netcar_ordacc_flag",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_call_decay",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_call_decay",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_finish_order_ratio",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_finish_order_ratio",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_last_second_call_day",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_last_second_call_day",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_pay_finish_time_diff_max",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_pay_finish_time_diff_max",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_pay_finish_time_diff_mean",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_pay_finish_time_diff_mean",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_spend_per_kilo_min",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_spend_per_kilo_min",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_actual_amt_max",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_actual_amt_max",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_actual_amt_mean",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_actual_amt_mean",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_fee_diff_max",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_fee_diff_max",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_fee_diff_mean",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_fee_diff_mean",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_subsidy_c_order_ratio",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_subsidy_c_order_ratio",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_subsidy_c_max",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_subsidy_c_max",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_subsidy_c_mean",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_subsidy_c_mean",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_gmv_max",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_gmv_max",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_gmv_mean",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_gmv_mean",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_real_time_order_charge_dis_max",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_real_time_order_charge_dis_max",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_real_time_charge_dur_mean",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_real_time_charge_dur_mean",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_real_time_driver_wait_get_on_time_mean",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_real_time_driver_wait_get_on_time_mean",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_real_time_order_charge_dis_sub_mean",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_real_time_order_charge_dis_sub_mean",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_real_time_start_distance_mean",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_real_time_start_distance_mean",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_real_time_end_distance_mean",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_real_time_end_distance_mean",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_real_time_answer_dur_mean",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_real_time_answer_dur_mean",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_jie_interval_week_mean",
+          "expression": "t.dm_user_mkt_netcar_ordacc_jie_interval_week_mean",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_gcsv2_recored_days",
+          "expression": "t.dm_user_mkt_netcar_ordacc_gcsv2_recored_days",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_gcsv2_gmv_with_subsidy_cnt",
+          "expression": "t.dm_user_mkt_netcar_ordacc_gcsv2_gmv_with_subsidy_cnt",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_gcsv2_gmv_std",
+          "expression": "t.dm_user_mkt_netcar_ordacc_gcsv2_gmv_std",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_gcsv2_cost_mean",
+          "expression": "t.dm_user_mkt_netcar_ordacc_gcsv2_cost_mean",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_gcsv2_gmv_with_subsidy_mean",
+          "expression": "t.dm_user_mkt_netcar_ordacc_gcsv2_gmv_with_subsidy_mean",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_gcsv2_gmv_with_subsidy_std",
+          "expression": "t.dm_user_mkt_netcar_ordacc_gcsv2_gmv_with_subsidy_std",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_gcsv2_subsidy_rate_mean",
+          "expression": "t.dm_user_mkt_netcar_ordacc_gcsv2_subsidy_rate_mean",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_gcsv2_subsidy_rate_std",
+          "expression": "t.dm_user_mkt_netcar_ordacc_gcsv2_subsidy_rate_std",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_gcsv2_gmv_with_no_subsidy_mean",
+          "expression": "t.dm_user_mkt_netcar_ordacc_gcsv2_gmv_with_no_subsidy_mean",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_gcsv2_gmv_with_no_subsidy_std",
+          "expression": "t.dm_user_mkt_netcar_ordacc_gcsv2_gmv_with_no_subsidy_std",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_gcsv2_subsidy_rate",
+          "expression": "t.dm_user_mkt_netcar_ordacc_gcsv2_subsidy_rate",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_gcsv2_wilson_left",
+          "expression": "t.dm_user_mkt_netcar_ordacc_gcsv2_wilson_left",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_gcsv2_wilson_right",
+          "expression": "t.dm_user_mkt_netcar_ordacc_gcsv2_wilson_right",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_netcar_ordacc_gcsv2_gcs_rank_level",
+          "expression": "cast(dm_user_mkt_netcar_ordacc_gcsv2_gcs_rank_level as int) as dm_user_mkt_netcar_ordacc_gcsv2_gcs_rank_level",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_flag",
+          "expression": "cast(dm_user_behv_netcar_htpp_flag as int) as dm_user_behv_netcar_htpp_flag",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_pas2dri_prob",
+          "expression": "t.dm_user_behv_netcar_htpp_pas2dri_prob",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_car_ewma",
+          "expression": "t.dm_user_behv_netcar_htpp_car_ewma",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_car_avg",
+          "expression": "t.dm_user_behv_netcar_htpp_car_avg",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_car_d4",
+          "expression": "t.dm_user_behv_netcar_htpp_car_d4",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_car_d3",
+          "expression": "t.dm_user_behv_netcar_htpp_car_d3",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_car_d2",
+          "expression": "t.dm_user_behv_netcar_htpp_car_d2",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_car_d1",
+          "expression": "t.dm_user_behv_netcar_htpp_car_d1",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_car_is_churn",
+          "expression": "cast(dm_user_behv_netcar_htpp_car_is_churn as int) as dm_user_behv_netcar_htpp_car_is_churn",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_taxi_score",
+          "expression": "t.dm_user_behv_netcar_htpp_taxi_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_kflw_score",
+          "expression": "t.dm_user_behv_netcar_htpp_kflw_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_fast_score",
+          "expression": "t.dm_user_behv_netcar_htpp_fast_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_aplus_score",
+          "expression": "t.dm_user_behv_netcar_htpp_aplus_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_tehui_score",
+          "expression": "t.dm_user_behv_netcar_htpp_tehui_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_pc_score",
+          "expression": "t.dm_user_behv_netcar_htpp_pc_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_uber_score",
+          "expression": "t.dm_user_behv_netcar_htpp_uber_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_gulf_score",
+          "expression": "t.dm_user_behv_netcar_htpp_gulf_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_luxr_score",
+          "expression": "t.dm_user_behv_netcar_htpp_luxr_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_yc_score",
+          "expression": "t.dm_user_behv_netcar_htpp_yc_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_first_pd_score",
+          "expression": "t.dm_user_behv_netcar_htpp_first_pd_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_second_pd_score",
+          "expression": "t.dm_user_behv_netcar_htpp_second_pd_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_low_price",
+          "expression": "t.dm_user_behv_netcar_htpp_low_price",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_up_price",
+          "expression": "t.dm_user_behv_netcar_htpp_up_price",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_d7_desc",
+          "expression": "case when dm_user_behv_netcar_htpp_d7_desc = 'climb' then 3\n        when dm_user_behv_netcar_htpp_d7_desc = 'stable' then 2\n        when dm_user_behv_netcar_htpp_d7_desc = 'drop' then 1\n        else 0 \n    end as dm_user_behv_netcar_htpp_d7_desc",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_d30_call_rank",
+          "expression": "t.dm_user_behv_netcar_htpp_d30_call_rank",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_d90_call_rank",
+          "expression": "t.dm_user_behv_netcar_htpp_d90_call_rank",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_d180_call_rank",
+          "expression": "t.dm_user_behv_netcar_htpp_d180_call_rank",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_d370_call_rank",
+          "expression": "t.dm_user_behv_netcar_htpp_d370_call_rank",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_behv_netcar_htpp_prefer_hour",
+          "expression": "t.dm_user_behv_netcar_htpp_prefer_hour",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_biz_abst_flag",
+          "expression": "cast(dm_user_mkt_biz_abst_flag as int) as dm_user_mkt_biz_abst_flag",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_biz_abst_hy_amt_mean",
+          "expression": "t.dm_user_mkt_biz_abst_hy_amt_mean",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_biz_abst_hy_car_types_divg",
+          "expression": "t.dm_user_mkt_biz_abst_hy_car_types_divg",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_biz_abst_htm_hm_used",
+          "expression": "cast(dm_user_mkt_biz_abst_htm_hm_used as int) as dm_user_mkt_biz_abst_htm_hm_used",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_biz_abst_netcar_call_finish_ratio",
+          "expression": "t.dm_user_mkt_biz_abst_netcar_call_finish_ratio",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_biz_abst_netcar_call_time_divg",
+          "expression": "t.dm_user_mkt_biz_abst_netcar_call_time_divg",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_biz_abst_netcar_start_grid_divg",
+          "expression": "t.dm_user_mkt_biz_abst_netcar_start_grid_divg",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_biz_abst_netcar_end_grid_divg",
+          "expression": "t.dm_user_mkt_biz_abst_netcar_end_grid_divg",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_biz_abst_netcar_dist_types_divg",
+          "expression": "t.dm_user_mkt_biz_abst_netcar_dist_types_divg",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_biz_abst_netcar_pd_ctgs_divg",
+          "expression": "t.dm_user_mkt_biz_abst_netcar_pd_ctgs_divg",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_biz_abst_netcar_agency_used",
+          "expression": "cast(dm_user_mkt_biz_abst_netcar_agency_used as int) as dm_user_mkt_biz_abst_netcar_agency_used",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "dm_user_mkt_biz_abst_netcar_appt_used",
+          "expression": "cast(dm_user_mkt_biz_abst_netcar_appt_used as int) as dm_user_mkt_biz_abst_netcar_appt_used",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        }
+      ]
+    },
+    {
+      "id": "subsidy",
+      "name": "补贴环境",
+      "aliases": [],
+      "source_table": "dm.ut_alg_flowback_msg_outcall_feature_train_di",
+      "source_evidence": "offline_bigdata/script/sqls/v6/feature_v6_train.sql",
+      "lineage_status": "直接来源已核实；上游生产口径及历史可用范围待核实",
+      "snapshot_offset_days": 0,
+      "fields": [
+        {
+          "name": "user_pref_weekend_prefer_score",
+          "expression": "t.user_pref_weekend_prefer_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_base_home_company_distance",
+          "expression": "t.user_base_home_company_distance",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_pref_prefer_end",
+          "expression": "case when user_pref_prefer_end = 'native' then 3\n        when user_pref_prefer_end = 'mini' then 2\n        when user_pref_prefer_end = 'uncertain' then 1\n        else 0\n    end as user_pref_prefer_end",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_mixin_native_pct",
+          "expression": "t.user_behv_mixin_native_pct",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_mixin_mini_pct",
+          "expression": "t.user_behv_mixin_mini_pct",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_native_pct",
+          "expression": "t.user_behv_native_pct",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_mini_pct",
+          "expression": "t.user_behv_mini_pct",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_native_pct_91d",
+          "expression": "t.user_behv_native_pct_91d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_mini_pct_91d",
+          "expression": "t.user_behv_mini_pct_91d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_g_cnt",
+          "expression": "t.user_behv_g_cnt",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_g_native_cnt",
+          "expression": "t.user_behv_g_native_cnt",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_g_mini_cnt",
+          "expression": "t.user_behv_g_mini_cnt",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_cnt_91d",
+          "expression": "t.user_behv_cnt_91d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_native_cnt_91d",
+          "expression": "t.user_behv_native_cnt_91d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_mini_cnt_91d",
+          "expression": "t.user_behv_mini_cnt_91d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_coupon_spend_cn",
+          "expression": "t.user_behv_coupon_spend_cn",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_coupon_spend_ratio",
+          "expression": "t.user_behv_coupon_spend_ratio",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_coupon_coupon_cn",
+          "expression": "t.user_behv_coupon_coupon_cn",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_coupon_max_amount",
+          "expression": "t.user_behv_coupon_max_amount",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_coupon_amount_span",
+          "expression": "t.user_behv_coupon_amount_span",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_coupon_min_discount",
+          "expression": "t.user_behv_coupon_min_discount",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_coupon_discount_span",
+          "expression": "t.user_behv_coupon_discount_span",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_avg_bubble_dist",
+          "expression": "t.user_behv_avg_bubble_dist",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "user_behv_min_bubble_dist",
+          "expression": "t.user_behv_min_bubble_dist",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        }
+      ]
+    },
+    {
+      "id": "dual_client",
+      "name": "双端特征",
+      "aliases": [],
+      "source_table": "dm.ut_alg_flowback_msg_outcall_feature_train_di",
+      "source_evidence": "offline_bigdata/script/sqls/v6/feature_v6_train.sql",
+      "lineage_status": "直接来源已核实；上游生产口径及历史可用范围待核实",
+      "snapshot_offset_days": 0,
+      "fields": [
+        {
+          "name": "app_dau_label_1d",
+          "expression": "t.app_dau_label_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_num_1d",
+          "expression": "t.app_bubble_num_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_call_order_num_1d",
+          "expression": "t.app_call_order_num_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_finish_order_num_1d",
+          "expression": "t.app_finish_order_num_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_max_1d",
+          "expression": "t.app_bubble_dis_max_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_min_1d",
+          "expression": "t.app_bubble_dis_min_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_avg_1d",
+          "expression": "t.app_bubble_dis_avg_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_max_1d",
+          "expression": "t.app_order_dis_max_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_min_1d",
+          "expression": "t.app_order_dis_min_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_avg_1d",
+          "expression": "t.app_order_dis_avg_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_count_1d",
+          "expression": "t.app_coupon_count_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_amount_1d",
+          "expression": "t.app_coupon_amount_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_cost_1d",
+          "expression": "t.app_coupon_cost_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_rate_1d",
+          "expression": "t.app_bubble_rate_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_call_order_rate_1d",
+          "expression": "t.app_call_order_rate_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_finish_order_rate_1d",
+          "expression": "t.app_finish_order_rate_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_order_rate_1d",
+          "expression": "t.app_coupon_order_rate_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_cost_order_rate_1d",
+          "expression": "t.app_coupon_cost_order_rate_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_dau_label_1d",
+          "expression": "t.xcx_dau_label_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_num_1d",
+          "expression": "t.xcx_bubble_num_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_call_order_num_1d",
+          "expression": "t.xcx_call_order_num_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_finish_order_num_1d",
+          "expression": "t.xcx_finish_order_num_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_max_1d",
+          "expression": "t.xcx_bubble_dis_max_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_min_1d",
+          "expression": "t.xcx_bubble_dis_min_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_avg_1d",
+          "expression": "t.xcx_bubble_dis_avg_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_max_1d",
+          "expression": "t.xcx_order_dis_max_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_min_1d",
+          "expression": "t.xcx_order_dis_min_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_avg_1d",
+          "expression": "t.xcx_order_dis_avg_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_count_1d",
+          "expression": "t.xcx_coupon_count_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_amount_1d",
+          "expression": "t.xcx_coupon_amount_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_cost_1d",
+          "expression": "t.xcx_coupon_cost_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_rate_1d",
+          "expression": "t.xcx_bubble_rate_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_call_order_rate_1d",
+          "expression": "t.xcx_call_order_rate_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_finish_order_rate_1d",
+          "expression": "t.xcx_finish_order_rate_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_order_rate_1d",
+          "expression": "t.xcx_coupon_order_rate_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_cost_order_rate_1d",
+          "expression": "t.xcx_coupon_cost_order_rate_1d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_dau_label_7d",
+          "expression": "t.app_dau_label_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_num_7d",
+          "expression": "t.app_bubble_num_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_call_order_num_7d",
+          "expression": "t.app_call_order_num_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_finish_order_num_7d",
+          "expression": "t.app_finish_order_num_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_max_7d",
+          "expression": "t.app_bubble_dis_max_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_min_7d",
+          "expression": "t.app_bubble_dis_min_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_avg_7d",
+          "expression": "t.app_bubble_dis_avg_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_max_7d",
+          "expression": "t.app_order_dis_max_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_min_7d",
+          "expression": "t.app_order_dis_min_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_avg_7d",
+          "expression": "t.app_order_dis_avg_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_count_7d",
+          "expression": "t.app_coupon_count_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_amount_7d",
+          "expression": "t.app_coupon_amount_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_cost_7d",
+          "expression": "t.app_coupon_cost_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_rate_7d",
+          "expression": "t.app_bubble_rate_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_call_order_rate_7d",
+          "expression": "t.app_call_order_rate_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_finish_order_rate_7d",
+          "expression": "t.app_finish_order_rate_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_order_rate_7d",
+          "expression": "t.app_coupon_order_rate_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_cost_order_rate_7d",
+          "expression": "t.app_coupon_cost_order_rate_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_dau_label_7d",
+          "expression": "t.xcx_dau_label_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_num_7d",
+          "expression": "t.xcx_bubble_num_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_call_order_num_7d",
+          "expression": "t.xcx_call_order_num_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_finish_order_num_7d",
+          "expression": "t.xcx_finish_order_num_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_max_7d",
+          "expression": "t.xcx_bubble_dis_max_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_min_7d",
+          "expression": "t.xcx_bubble_dis_min_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_avg_7d",
+          "expression": "t.xcx_bubble_dis_avg_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_max_7d",
+          "expression": "t.xcx_order_dis_max_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_min_7d",
+          "expression": "t.xcx_order_dis_min_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_avg_7d",
+          "expression": "t.xcx_order_dis_avg_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_count_7d",
+          "expression": "t.xcx_coupon_count_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_amount_7d",
+          "expression": "t.xcx_coupon_amount_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_cost_7d",
+          "expression": "t.xcx_coupon_cost_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_rate_7d",
+          "expression": "t.xcx_bubble_rate_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_call_order_rate_7d",
+          "expression": "t.xcx_call_order_rate_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_finish_order_rate_7d",
+          "expression": "t.xcx_finish_order_rate_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_order_rate_7d",
+          "expression": "t.xcx_coupon_order_rate_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_cost_order_rate_7d",
+          "expression": "t.xcx_coupon_cost_order_rate_7d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_dau_label_14d",
+          "expression": "t.app_dau_label_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_num_14d",
+          "expression": "t.app_bubble_num_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_call_order_num_14d",
+          "expression": "t.app_call_order_num_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_finish_order_num_14d",
+          "expression": "t.app_finish_order_num_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_max_14d",
+          "expression": "t.app_bubble_dis_max_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_min_14d",
+          "expression": "t.app_bubble_dis_min_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_avg_14d",
+          "expression": "t.app_bubble_dis_avg_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_max_14d",
+          "expression": "t.app_order_dis_max_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_min_14d",
+          "expression": "t.app_order_dis_min_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_avg_14d",
+          "expression": "t.app_order_dis_avg_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_count_14d",
+          "expression": "t.app_coupon_count_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_amount_14d",
+          "expression": "t.app_coupon_amount_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_cost_14d",
+          "expression": "t.app_coupon_cost_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_rate_14d",
+          "expression": "t.app_bubble_rate_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_call_order_rate_14d",
+          "expression": "t.app_call_order_rate_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_finish_order_rate_14d",
+          "expression": "t.app_finish_order_rate_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_order_rate_14d",
+          "expression": "t.app_coupon_order_rate_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_cost_order_rate_14d",
+          "expression": "t.app_coupon_cost_order_rate_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_dau_label_14d",
+          "expression": "t.xcx_dau_label_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_num_14d",
+          "expression": "t.xcx_bubble_num_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_call_order_num_14d",
+          "expression": "t.xcx_call_order_num_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_finish_order_num_14d",
+          "expression": "t.xcx_finish_order_num_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_max_14d",
+          "expression": "t.xcx_bubble_dis_max_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_min_14d",
+          "expression": "t.xcx_bubble_dis_min_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_avg_14d",
+          "expression": "t.xcx_bubble_dis_avg_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_max_14d",
+          "expression": "t.xcx_order_dis_max_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_min_14d",
+          "expression": "t.xcx_order_dis_min_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_avg_14d",
+          "expression": "t.xcx_order_dis_avg_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_count_14d",
+          "expression": "t.xcx_coupon_count_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_amount_14d",
+          "expression": "t.xcx_coupon_amount_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_cost_14d",
+          "expression": "t.xcx_coupon_cost_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_rate_14d",
+          "expression": "t.xcx_bubble_rate_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_call_order_rate_14d",
+          "expression": "t.xcx_call_order_rate_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_finish_order_rate_14d",
+          "expression": "t.xcx_finish_order_rate_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_order_rate_14d",
+          "expression": "t.xcx_coupon_order_rate_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_cost_order_rate_14d",
+          "expression": "t.xcx_coupon_cost_order_rate_14d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_dau_label_28d",
+          "expression": "t.app_dau_label_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_num_28d",
+          "expression": "t.app_bubble_num_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_call_order_num_28d",
+          "expression": "t.app_call_order_num_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_finish_order_num_28d",
+          "expression": "t.app_finish_order_num_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_max_28d",
+          "expression": "t.app_bubble_dis_max_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_min_28d",
+          "expression": "t.app_bubble_dis_min_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_avg_28d",
+          "expression": "t.app_bubble_dis_avg_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_max_28d",
+          "expression": "t.app_order_dis_max_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_min_28d",
+          "expression": "t.app_order_dis_min_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_avg_28d",
+          "expression": "t.app_order_dis_avg_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_count_28d",
+          "expression": "t.app_coupon_count_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_amount_28d",
+          "expression": "t.app_coupon_amount_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_cost_28d",
+          "expression": "t.app_coupon_cost_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_rate_28d",
+          "expression": "t.app_bubble_rate_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_call_order_rate_28d",
+          "expression": "t.app_call_order_rate_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_finish_order_rate_28d",
+          "expression": "t.app_finish_order_rate_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_order_rate_28d",
+          "expression": "t.app_coupon_order_rate_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_cost_order_rate_28d",
+          "expression": "t.app_coupon_cost_order_rate_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_dau_label_28d",
+          "expression": "t.xcx_dau_label_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_num_28d",
+          "expression": "t.xcx_bubble_num_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_call_order_num_28d",
+          "expression": "t.xcx_call_order_num_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_finish_order_num_28d",
+          "expression": "t.xcx_finish_order_num_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_max_28d",
+          "expression": "t.xcx_bubble_dis_max_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_min_28d",
+          "expression": "t.xcx_bubble_dis_min_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_avg_28d",
+          "expression": "t.xcx_bubble_dis_avg_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_max_28d",
+          "expression": "t.xcx_order_dis_max_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_min_28d",
+          "expression": "t.xcx_order_dis_min_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_avg_28d",
+          "expression": "t.xcx_order_dis_avg_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_count_28d",
+          "expression": "t.xcx_coupon_count_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_amount_28d",
+          "expression": "t.xcx_coupon_amount_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_cost_28d",
+          "expression": "t.xcx_coupon_cost_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_rate_28d",
+          "expression": "t.xcx_bubble_rate_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_call_order_rate_28d",
+          "expression": "t.xcx_call_order_rate_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_finish_order_rate_28d",
+          "expression": "t.xcx_finish_order_rate_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_order_rate_28d",
+          "expression": "t.xcx_coupon_order_rate_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_cost_order_rate_28d",
+          "expression": "t.xcx_coupon_cost_order_rate_28d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_dau_label_60d",
+          "expression": "t.app_dau_label_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_num_60d",
+          "expression": "t.app_bubble_num_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_call_order_num_60d",
+          "expression": "t.app_call_order_num_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_finish_order_num_60d",
+          "expression": "t.app_finish_order_num_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_max_60d",
+          "expression": "t.app_bubble_dis_max_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_min_60d",
+          "expression": "t.app_bubble_dis_min_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_avg_60d",
+          "expression": "t.app_bubble_dis_avg_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_max_60d",
+          "expression": "t.app_order_dis_max_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_min_60d",
+          "expression": "t.app_order_dis_min_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_avg_60d",
+          "expression": "t.app_order_dis_avg_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_count_60d",
+          "expression": "t.app_coupon_count_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_amount_60d",
+          "expression": "t.app_coupon_amount_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_cost_60d",
+          "expression": "t.app_coupon_cost_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_rate_60d",
+          "expression": "t.app_bubble_rate_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_call_order_rate_60d",
+          "expression": "t.app_call_order_rate_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_finish_order_rate_60d",
+          "expression": "t.app_finish_order_rate_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_order_rate_60d",
+          "expression": "t.app_coupon_order_rate_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_cost_order_rate_60d",
+          "expression": "t.app_coupon_cost_order_rate_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_dau_label_60d",
+          "expression": "t.xcx_dau_label_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_num_60d",
+          "expression": "t.xcx_bubble_num_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_call_order_num_60d",
+          "expression": "t.xcx_call_order_num_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_finish_order_num_60d",
+          "expression": "t.xcx_finish_order_num_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_max_60d",
+          "expression": "t.xcx_bubble_dis_max_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_min_60d",
+          "expression": "t.xcx_bubble_dis_min_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_avg_60d",
+          "expression": "t.xcx_bubble_dis_avg_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_max_60d",
+          "expression": "t.xcx_order_dis_max_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_min_60d",
+          "expression": "t.xcx_order_dis_min_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_avg_60d",
+          "expression": "t.xcx_order_dis_avg_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_count_60d",
+          "expression": "t.xcx_coupon_count_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_amount_60d",
+          "expression": "t.xcx_coupon_amount_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_cost_60d",
+          "expression": "t.xcx_coupon_cost_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_rate_60d",
+          "expression": "t.xcx_bubble_rate_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_call_order_rate_60d",
+          "expression": "t.xcx_call_order_rate_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_finish_order_rate_60d",
+          "expression": "t.xcx_finish_order_rate_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_order_rate_60d",
+          "expression": "t.xcx_coupon_order_rate_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_cost_order_rate_60d",
+          "expression": "t.xcx_coupon_cost_order_rate_60d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_dau_label_120d",
+          "expression": "t.app_dau_label_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_num_120d",
+          "expression": "t.app_bubble_num_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_call_order_num_120d",
+          "expression": "t.app_call_order_num_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_finish_order_num_120d",
+          "expression": "t.app_finish_order_num_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_max_120d",
+          "expression": "t.app_bubble_dis_max_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_min_120d",
+          "expression": "t.app_bubble_dis_min_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_avg_120d",
+          "expression": "t.app_bubble_dis_avg_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_max_120d",
+          "expression": "t.app_order_dis_max_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_min_120d",
+          "expression": "t.app_order_dis_min_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_avg_120d",
+          "expression": "t.app_order_dis_avg_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_count_120d",
+          "expression": "t.app_coupon_count_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_amount_120d",
+          "expression": "t.app_coupon_amount_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_cost_120d",
+          "expression": "t.app_coupon_cost_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_rate_120d",
+          "expression": "t.app_bubble_rate_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_call_order_rate_120d",
+          "expression": "t.app_call_order_rate_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_finish_order_rate_120d",
+          "expression": "t.app_finish_order_rate_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_order_rate_120d",
+          "expression": "t.app_coupon_order_rate_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_cost_order_rate_120d",
+          "expression": "t.app_coupon_cost_order_rate_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_dau_label_120d",
+          "expression": "t.xcx_dau_label_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_num_120d",
+          "expression": "t.xcx_bubble_num_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_call_order_num_120d",
+          "expression": "t.xcx_call_order_num_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_finish_order_num_120d",
+          "expression": "t.xcx_finish_order_num_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_max_120d",
+          "expression": "t.xcx_bubble_dis_max_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_min_120d",
+          "expression": "t.xcx_bubble_dis_min_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_avg_120d",
+          "expression": "t.xcx_bubble_dis_avg_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_max_120d",
+          "expression": "t.xcx_order_dis_max_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_min_120d",
+          "expression": "t.xcx_order_dis_min_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_avg_120d",
+          "expression": "t.xcx_order_dis_avg_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_count_120d",
+          "expression": "t.xcx_coupon_count_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_amount_120d",
+          "expression": "t.xcx_coupon_amount_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_cost_120d",
+          "expression": "t.xcx_coupon_cost_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_rate_120d",
+          "expression": "t.xcx_bubble_rate_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_call_order_rate_120d",
+          "expression": "t.xcx_call_order_rate_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_finish_order_rate_120d",
+          "expression": "t.xcx_finish_order_rate_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_order_rate_120d",
+          "expression": "t.xcx_coupon_order_rate_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_cost_order_rate_120d",
+          "expression": "t.xcx_coupon_cost_order_rate_120d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_dau_label_180d",
+          "expression": "t.app_dau_label_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_num_180d",
+          "expression": "t.app_bubble_num_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_call_order_num_180d",
+          "expression": "t.app_call_order_num_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_finish_order_num_180d",
+          "expression": "t.app_finish_order_num_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_max_180d",
+          "expression": "t.app_bubble_dis_max_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_min_180d",
+          "expression": "t.app_bubble_dis_min_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_dis_avg_180d",
+          "expression": "t.app_bubble_dis_avg_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_max_180d",
+          "expression": "t.app_order_dis_max_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_min_180d",
+          "expression": "t.app_order_dis_min_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_order_dis_avg_180d",
+          "expression": "t.app_order_dis_avg_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_count_180d",
+          "expression": "t.app_coupon_count_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_amount_180d",
+          "expression": "t.app_coupon_amount_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_cost_180d",
+          "expression": "t.app_coupon_cost_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_bubble_rate_180d",
+          "expression": "t.app_bubble_rate_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_call_order_rate_180d",
+          "expression": "t.app_call_order_rate_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_finish_order_rate_180d",
+          "expression": "t.app_finish_order_rate_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_order_rate_180d",
+          "expression": "t.app_coupon_order_rate_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "app_coupon_cost_order_rate_180d",
+          "expression": "t.app_coupon_cost_order_rate_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_dau_label_180d",
+          "expression": "t.xcx_dau_label_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_num_180d",
+          "expression": "t.xcx_bubble_num_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_call_order_num_180d",
+          "expression": "t.xcx_call_order_num_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_finish_order_num_180d",
+          "expression": "t.xcx_finish_order_num_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_max_180d",
+          "expression": "t.xcx_bubble_dis_max_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_min_180d",
+          "expression": "t.xcx_bubble_dis_min_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_dis_avg_180d",
+          "expression": "t.xcx_bubble_dis_avg_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_max_180d",
+          "expression": "t.xcx_order_dis_max_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_min_180d",
+          "expression": "t.xcx_order_dis_min_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_order_dis_avg_180d",
+          "expression": "t.xcx_order_dis_avg_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_count_180d",
+          "expression": "t.xcx_coupon_count_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_amount_180d",
+          "expression": "t.xcx_coupon_amount_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_cost_180d",
+          "expression": "t.xcx_coupon_cost_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_bubble_rate_180d",
+          "expression": "t.xcx_bubble_rate_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_call_order_rate_180d",
+          "expression": "t.xcx_call_order_rate_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_finish_order_rate_180d",
+          "expression": "t.xcx_finish_order_rate_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_order_rate_180d",
+          "expression": "t.xcx_coupon_order_rate_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "xcx_coupon_cost_order_rate_180d",
+          "expression": "t.xcx_coupon_cost_order_rate_180d",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        }
+      ]
+    },
+    {
+      "id": "client_score",
+      "name": "有端",
+      "aliases": [],
+      "source_table": "dm.ut_alg_flowback_msg_outcall_feature_train_di",
+      "source_evidence": "offline_bigdata/script/sqls/v6/feature_v6_train.sql",
+      "lineage_status": "直接来源已核实；上游生产口径及历史可用范围待核实",
+      "snapshot_offset_days": 0,
+      "fields": [
+        {
+          "name": "clue_score",
+          "expression": "t.clue_score",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        },
+        {
+          "name": "clue_score_rank",
+          "expression": "t.clue_score_rank",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        }
+      ]
+    },
+    {
+      "id": "coupon_sensitivity",
+      "name": "券敏感",
+      "aliases": [],
+      "source_table": "dm.ut_alg_flowback_msg_outcall_feature_train_di",
+      "source_evidence": "offline_bigdata/script/sqls/v6/feature_v6_train.sql",
+      "lineage_status": "直接来源已核实；上游生产口径及历史可用范围待核实",
+      "snapshot_offset_days": 0,
+      "fields": [
+        {
+          "name": "coupon_sensitive",
+          "expression": "t.coupon_sensitive",
+          "encoding": "lisan",
+          "missing": "preserve NULL; legacy S_slice_binning"
+        }
+      ]
+    }
+  ],
+  "fields": [
+    "sirius_city_id",
+    "dm_user_base_oneid_info_didi_silent_days",
+    "dm_user_base_oneid_info_didi_active_days",
+    "dm_user_base_oneid_info_last_use_htm",
+    "dm_user_base_oneid_info_last_use_btls",
+    "dm_user_base_oneid_info_car_days",
+    "dm_user_base_oneid_info_phone_os_type",
+    "dm_user_base_oneid_info_phone_model",
+    "dm_user_base_oneid_info_oneid_create_days",
+    "dm_user_base_oneid_info_oneid_openid_num",
+    "dm_user_base_oneid_info_oneid_record_num",
+    "dm_user_base_oneid_info_oneid_has_rnid",
+    "dm_user_base_oneid_info_oneid_status",
+    "dm_user_vzt_pub_rfmpeat_flag",
+    "dm_user_vzt_pub_rfmpeat_r_score",
+    "dm_user_vzt_pub_rfmpeat_f_score",
+    "dm_user_vzt_pub_rfmpeat_m_score",
+    "dm_user_vzt_pub_rfmpeat_p_score",
+    "dm_user_vzt_pub_rfmpeat_e_score",
+    "dm_user_vzt_pub_rfmpeat_a_score",
+    "dm_user_vzt_pub_rfmpeat_t_score",
+    "dm_user_vzt_pub_rfmpeat_synth_score",
+    "dm_user_vzt_pub_rfmpeat_r_rank",
+    "dm_user_vzt_pub_rfmpeat_f_rank",
+    "dm_user_vzt_pub_rfmpeat_m_rank",
+    "dm_user_vzt_pub_rfmpeat_p_rank",
+    "dm_user_vzt_pub_rfmpeat_e_rank",
+    "dm_user_vzt_pub_rfmpeat_a_rank",
+    "dm_user_vzt_pub_rfmpeat_t_rank",
+    "dm_user_vzt_pub_rfmpeat_ut_r",
+    "dm_user_vzt_pub_rfmpeat_ut_f",
+    "dm_user_vzt_pub_rfmpeat_ut_p",
+    "dm_user_vzt_pub_rfmpeat_ut_a",
+    "dm_user_vzt_pub_rfmpeat_ut_t",
+    "dm_user_vzt_pub_rfmpeat_ut_synth",
+    "dm_user_vzt_pub_rfmpeat_kflw_r",
+    "dm_user_vzt_pub_rfmpeat_kflw_f",
+    "dm_user_vzt_pub_rfmpeat_kflw_p",
+    "dm_user_vzt_pub_rfmpeat_kflw_a",
+    "dm_user_vzt_pub_rfmpeat_kflw_t",
+    "dm_user_vzt_pub_rfmpeat_kflw_synth",
+    "dm_user_vzt_pub_rfmpeat_taxi_r",
+    "dm_user_vzt_pub_rfmpeat_taxi_f",
+    "dm_user_vzt_pub_rfmpeat_taxi_m",
+    "dm_user_vzt_pub_rfmpeat_taxi_e",
+    "dm_user_vzt_pub_rfmpeat_taxi_a",
+    "dm_user_vzt_pub_rfmpeat_taxi_t",
+    "dm_user_vzt_pub_rfmpeat_taxi_synth",
+    "dm_user_vzt_pub_rfmpeat_netcar_r",
+    "dm_user_vzt_pub_rfmpeat_netcar_f",
+    "dm_user_vzt_pub_rfmpeat_netcar_m",
+    "dm_user_vzt_pub_rfmpeat_netcar_p",
+    "dm_user_vzt_pub_rfmpeat_netcar_e",
+    "dm_user_vzt_pub_rfmpeat_netcar_a",
+    "dm_user_vzt_pub_rfmpeat_netcar_t",
+    "dm_user_vzt_pub_rfmpeat_netcar_synth",
+    "dm_user_vzt_pub_rfmpeat_btls_r",
+    "dm_user_vzt_pub_rfmpeat_btls_f",
+    "dm_user_vzt_pub_rfmpeat_btls_m",
+    "dm_user_vzt_pub_rfmpeat_btls_p",
+    "dm_user_vzt_pub_rfmpeat_btls_e",
+    "dm_user_vzt_pub_rfmpeat_btls_a",
+    "dm_user_vzt_pub_rfmpeat_btls_t",
+    "dm_user_vzt_pub_rfmpeat_btls_synth",
+    "dm_user_vzt_pub_rfmpeat_htm_r",
+    "dm_user_vzt_pub_rfmpeat_htm_f",
+    "dm_user_vzt_pub_rfmpeat_htm_p",
+    "dm_user_vzt_pub_rfmpeat_htm_e",
+    "dm_user_vzt_pub_rfmpeat_htm_a",
+    "dm_user_vzt_pub_rfmpeat_htm_t",
+    "dm_user_vzt_pub_rfmpeat_htm_synth",
+    "dm_user_vzt_pub_rfmpeat_dj_r",
+    "dm_user_vzt_pub_rfmpeat_dj_f",
+    "dm_user_vzt_pub_rfmpeat_dj_m",
+    "dm_user_vzt_pub_rfmpeat_dj_p",
+    "dm_user_vzt_pub_rfmpeat_dj_e",
+    "dm_user_vzt_pub_rfmpeat_dj_a",
+    "dm_user_vzt_pub_rfmpeat_dj_t",
+    "dm_user_vzt_pub_rfmpeat_dj_synth",
+    "dm_user_vzt_pub_rfmpeat_other_r",
+    "dm_user_vzt_pub_rfmpeat_other_p",
+    "dm_user_vzt_pub_rfmpeat_other_a",
+    "dm_user_vzt_pub_rfmpeat_other_t",
+    "dm_user_deal_pub_rfm_flag",
+    "dm_user_deal_pub_rfm_r_score",
+    "dm_user_deal_pub_rfm_m_score",
+    "dm_user_deal_pub_rfm_r_rank",
+    "dm_user_deal_pub_rfm_f_rank",
+    "dm_user_deal_pub_rfm_rfm_importance",
+    "dm_user_deal_pub_rfm_rfm_value",
+    "dm_user_deal_pub_rfm_first_pref_name",
+    "dm_user_deal_pub_rfm_first_pref_score",
+    "dm_user_deal_pub_rfm_second_pref_score",
+    "dm_user_deal_pub_rfm_netcar_f",
+    "dm_user_deal_pub_rfm_netcar_m",
+    "dm_user_deal_pub_rfm_netcar_rfm_score",
+    "dm_user_deal_pub_rfm_netcar_score_rank",
+    "dm_user_deal_pub_rfm_taxi_f",
+    "dm_user_deal_pub_rfm_taxi_m",
+    "dm_user_deal_pub_rfm_taxi_rfm_score",
+    "dm_user_deal_pub_rfm_taxi_score_rank",
+    "dm_user_deal_pub_rfm_btls_r",
+    "dm_user_deal_pub_rfm_btls_f",
+    "dm_user_deal_pub_rfm_btls_m",
+    "dm_user_deal_pub_rfm_btls_rfm_score",
+    "dm_user_deal_pub_rfm_btls_rfm_class",
+    "dm_user_deal_pub_rfm_btls_score_rank",
+    "dm_user_deal_pub_rfm_htm_f",
+    "dm_user_deal_pub_rfm_htm_m",
+    "dm_user_deal_pub_rfm_htm_rfm_score",
+    "dm_user_deal_pub_rfm_bus_r",
+    "dm_user_deal_pub_rfm_bus_f",
+    "dm_user_deal_pub_rfm_bus_rfm_score",
+    "dm_user_deal_pub_rfm_bus_rfm_class",
+    "dm_user_deal_pub_rfm_bus_score_rank",
+    "dm_user_mkt_netcar_ordacc_flag",
+    "dm_user_mkt_netcar_ordacc_jie_call_decay",
+    "dm_user_mkt_netcar_ordacc_jie_finish_order_ratio",
+    "dm_user_mkt_netcar_ordacc_jie_last_second_call_day",
+    "dm_user_mkt_netcar_ordacc_jie_pay_finish_time_diff_max",
+    "dm_user_mkt_netcar_ordacc_jie_pay_finish_time_diff_mean",
+    "dm_user_mkt_netcar_ordacc_jie_spend_per_kilo_min",
+    "dm_user_mkt_netcar_ordacc_jie_actual_amt_max",
+    "dm_user_mkt_netcar_ordacc_jie_actual_amt_mean",
+    "dm_user_mkt_netcar_ordacc_jie_fee_diff_max",
+    "dm_user_mkt_netcar_ordacc_jie_fee_diff_mean",
+    "dm_user_mkt_netcar_ordacc_jie_subsidy_c_order_ratio",
+    "dm_user_mkt_netcar_ordacc_jie_subsidy_c_max",
+    "dm_user_mkt_netcar_ordacc_jie_subsidy_c_mean",
+    "dm_user_mkt_netcar_ordacc_jie_gmv_max",
+    "dm_user_mkt_netcar_ordacc_jie_gmv_mean",
+    "dm_user_mkt_netcar_ordacc_jie_real_time_order_charge_dis_max",
+    "dm_user_mkt_netcar_ordacc_jie_real_time_charge_dur_mean",
+    "dm_user_mkt_netcar_ordacc_jie_real_time_driver_wait_get_on_time_mean",
+    "dm_user_mkt_netcar_ordacc_jie_real_time_order_charge_dis_sub_mean",
+    "dm_user_mkt_netcar_ordacc_jie_real_time_start_distance_mean",
+    "dm_user_mkt_netcar_ordacc_jie_real_time_end_distance_mean",
+    "dm_user_mkt_netcar_ordacc_jie_real_time_answer_dur_mean",
+    "dm_user_mkt_netcar_ordacc_jie_interval_week_mean",
+    "dm_user_mkt_netcar_ordacc_gcsv2_recored_days",
+    "dm_user_mkt_netcar_ordacc_gcsv2_gmv_with_subsidy_cnt",
+    "dm_user_mkt_netcar_ordacc_gcsv2_gmv_std",
+    "dm_user_mkt_netcar_ordacc_gcsv2_cost_mean",
+    "dm_user_mkt_netcar_ordacc_gcsv2_gmv_with_subsidy_mean",
+    "dm_user_mkt_netcar_ordacc_gcsv2_gmv_with_subsidy_std",
+    "dm_user_mkt_netcar_ordacc_gcsv2_subsidy_rate_mean",
+    "dm_user_mkt_netcar_ordacc_gcsv2_subsidy_rate_std",
+    "dm_user_mkt_netcar_ordacc_gcsv2_gmv_with_no_subsidy_mean",
+    "dm_user_mkt_netcar_ordacc_gcsv2_gmv_with_no_subsidy_std",
+    "dm_user_mkt_netcar_ordacc_gcsv2_subsidy_rate",
+    "dm_user_mkt_netcar_ordacc_gcsv2_wilson_left",
+    "dm_user_mkt_netcar_ordacc_gcsv2_wilson_right",
+    "dm_user_mkt_netcar_ordacc_gcsv2_gcs_rank_level",
+    "dm_user_behv_netcar_htpp_flag",
+    "dm_user_behv_netcar_htpp_pas2dri_prob",
+    "dm_user_behv_netcar_htpp_car_ewma",
+    "dm_user_behv_netcar_htpp_car_avg",
+    "dm_user_behv_netcar_htpp_car_d4",
+    "dm_user_behv_netcar_htpp_car_d3",
+    "dm_user_behv_netcar_htpp_car_d2",
+    "dm_user_behv_netcar_htpp_car_d1",
+    "dm_user_behv_netcar_htpp_car_is_churn",
+    "dm_user_behv_netcar_htpp_taxi_score",
+    "dm_user_behv_netcar_htpp_kflw_score",
+    "dm_user_behv_netcar_htpp_fast_score",
+    "dm_user_behv_netcar_htpp_aplus_score",
+    "dm_user_behv_netcar_htpp_tehui_score",
+    "dm_user_behv_netcar_htpp_pc_score",
+    "dm_user_behv_netcar_htpp_uber_score",
+    "dm_user_behv_netcar_htpp_gulf_score",
+    "dm_user_behv_netcar_htpp_luxr_score",
+    "dm_user_behv_netcar_htpp_yc_score",
+    "dm_user_behv_netcar_htpp_first_pd_score",
+    "dm_user_behv_netcar_htpp_second_pd_score",
+    "dm_user_behv_netcar_htpp_low_price",
+    "dm_user_behv_netcar_htpp_up_price",
+    "dm_user_behv_netcar_htpp_d7_desc",
+    "dm_user_behv_netcar_htpp_d30_call_rank",
+    "dm_user_behv_netcar_htpp_d90_call_rank",
+    "dm_user_behv_netcar_htpp_d180_call_rank",
+    "dm_user_behv_netcar_htpp_d370_call_rank",
+    "dm_user_behv_netcar_htpp_prefer_hour",
+    "dm_user_mkt_biz_abst_flag",
+    "dm_user_mkt_biz_abst_hy_amt_mean",
+    "dm_user_mkt_biz_abst_hy_car_types_divg",
+    "dm_user_mkt_biz_abst_htm_hm_used",
+    "dm_user_mkt_biz_abst_netcar_call_finish_ratio",
+    "dm_user_mkt_biz_abst_netcar_call_time_divg",
+    "dm_user_mkt_biz_abst_netcar_start_grid_divg",
+    "dm_user_mkt_biz_abst_netcar_end_grid_divg",
+    "dm_user_mkt_biz_abst_netcar_dist_types_divg",
+    "dm_user_mkt_biz_abst_netcar_pd_ctgs_divg",
+    "dm_user_mkt_biz_abst_netcar_agency_used",
+    "dm_user_mkt_biz_abst_netcar_appt_used",
+    "user_pref_weekend_prefer_score",
+    "user_base_home_company_distance",
+    "user_pref_prefer_end",
+    "user_behv_mixin_native_pct",
+    "user_behv_mixin_mini_pct",
+    "user_behv_native_pct",
+    "user_behv_mini_pct",
+    "user_behv_native_pct_91d",
+    "user_behv_mini_pct_91d",
+    "user_behv_g_cnt",
+    "user_behv_g_native_cnt",
+    "user_behv_g_mini_cnt",
+    "user_behv_cnt_91d",
+    "user_behv_native_cnt_91d",
+    "user_behv_mini_cnt_91d",
+    "user_behv_coupon_spend_cn",
+    "user_behv_coupon_spend_ratio",
+    "user_behv_coupon_coupon_cn",
+    "user_behv_coupon_max_amount",
+    "user_behv_coupon_amount_span",
+    "user_behv_coupon_min_discount",
+    "user_behv_coupon_discount_span",
+    "user_behv_avg_bubble_dist",
+    "user_behv_min_bubble_dist",
+    "app_dau_label_1d",
+    "app_bubble_num_1d",
+    "app_call_order_num_1d",
+    "app_finish_order_num_1d",
+    "app_bubble_dis_max_1d",
+    "app_bubble_dis_min_1d",
+    "app_bubble_dis_avg_1d",
+    "app_order_dis_max_1d",
+    "app_order_dis_min_1d",
+    "app_order_dis_avg_1d",
+    "app_coupon_count_1d",
+    "app_coupon_amount_1d",
+    "app_coupon_cost_1d",
+    "app_bubble_rate_1d",
+    "app_call_order_rate_1d",
+    "app_finish_order_rate_1d",
+    "app_coupon_order_rate_1d",
+    "app_coupon_cost_order_rate_1d",
+    "xcx_dau_label_1d",
+    "xcx_bubble_num_1d",
+    "xcx_call_order_num_1d",
+    "xcx_finish_order_num_1d",
+    "xcx_bubble_dis_max_1d",
+    "xcx_bubble_dis_min_1d",
+    "xcx_bubble_dis_avg_1d",
+    "xcx_order_dis_max_1d",
+    "xcx_order_dis_min_1d",
+    "xcx_order_dis_avg_1d",
+    "xcx_coupon_count_1d",
+    "xcx_coupon_amount_1d",
+    "xcx_coupon_cost_1d",
+    "xcx_bubble_rate_1d",
+    "xcx_call_order_rate_1d",
+    "xcx_finish_order_rate_1d",
+    "xcx_coupon_order_rate_1d",
+    "xcx_coupon_cost_order_rate_1d",
+    "app_dau_label_7d",
+    "app_bubble_num_7d",
+    "app_call_order_num_7d",
+    "app_finish_order_num_7d",
+    "app_bubble_dis_max_7d",
+    "app_bubble_dis_min_7d",
+    "app_bubble_dis_avg_7d",
+    "app_order_dis_max_7d",
+    "app_order_dis_min_7d",
+    "app_order_dis_avg_7d",
+    "app_coupon_count_7d",
+    "app_coupon_amount_7d",
+    "app_coupon_cost_7d",
+    "app_bubble_rate_7d",
+    "app_call_order_rate_7d",
+    "app_finish_order_rate_7d",
+    "app_coupon_order_rate_7d",
+    "app_coupon_cost_order_rate_7d",
+    "xcx_dau_label_7d",
+    "xcx_bubble_num_7d",
+    "xcx_call_order_num_7d",
+    "xcx_finish_order_num_7d",
+    "xcx_bubble_dis_max_7d",
+    "xcx_bubble_dis_min_7d",
+    "xcx_bubble_dis_avg_7d",
+    "xcx_order_dis_max_7d",
+    "xcx_order_dis_min_7d",
+    "xcx_order_dis_avg_7d",
+    "xcx_coupon_count_7d",
+    "xcx_coupon_amount_7d",
+    "xcx_coupon_cost_7d",
+    "xcx_bubble_rate_7d",
+    "xcx_call_order_rate_7d",
+    "xcx_finish_order_rate_7d",
+    "xcx_coupon_order_rate_7d",
+    "xcx_coupon_cost_order_rate_7d",
+    "app_dau_label_14d",
+    "app_bubble_num_14d",
+    "app_call_order_num_14d",
+    "app_finish_order_num_14d",
+    "app_bubble_dis_max_14d",
+    "app_bubble_dis_min_14d",
+    "app_bubble_dis_avg_14d",
+    "app_order_dis_max_14d",
+    "app_order_dis_min_14d",
+    "app_order_dis_avg_14d",
+    "app_coupon_count_14d",
+    "app_coupon_amount_14d",
+    "app_coupon_cost_14d",
+    "app_bubble_rate_14d",
+    "app_call_order_rate_14d",
+    "app_finish_order_rate_14d",
+    "app_coupon_order_rate_14d",
+    "app_coupon_cost_order_rate_14d",
+    "xcx_dau_label_14d",
+    "xcx_bubble_num_14d",
+    "xcx_call_order_num_14d",
+    "xcx_finish_order_num_14d",
+    "xcx_bubble_dis_max_14d",
+    "xcx_bubble_dis_min_14d",
+    "xcx_bubble_dis_avg_14d",
+    "xcx_order_dis_max_14d",
+    "xcx_order_dis_min_14d",
+    "xcx_order_dis_avg_14d",
+    "xcx_coupon_count_14d",
+    "xcx_coupon_amount_14d",
+    "xcx_coupon_cost_14d",
+    "xcx_bubble_rate_14d",
+    "xcx_call_order_rate_14d",
+    "xcx_finish_order_rate_14d",
+    "xcx_coupon_order_rate_14d",
+    "xcx_coupon_cost_order_rate_14d",
+    "app_dau_label_28d",
+    "app_bubble_num_28d",
+    "app_call_order_num_28d",
+    "app_finish_order_num_28d",
+    "app_bubble_dis_max_28d",
+    "app_bubble_dis_min_28d",
+    "app_bubble_dis_avg_28d",
+    "app_order_dis_max_28d",
+    "app_order_dis_min_28d",
+    "app_order_dis_avg_28d",
+    "app_coupon_count_28d",
+    "app_coupon_amount_28d",
+    "app_coupon_cost_28d",
+    "app_bubble_rate_28d",
+    "app_call_order_rate_28d",
+    "app_finish_order_rate_28d",
+    "app_coupon_order_rate_28d",
+    "app_coupon_cost_order_rate_28d",
+    "xcx_dau_label_28d",
+    "xcx_bubble_num_28d",
+    "xcx_call_order_num_28d",
+    "xcx_finish_order_num_28d",
+    "xcx_bubble_dis_max_28d",
+    "xcx_bubble_dis_min_28d",
+    "xcx_bubble_dis_avg_28d",
+    "xcx_order_dis_max_28d",
+    "xcx_order_dis_min_28d",
+    "xcx_order_dis_avg_28d",
+    "xcx_coupon_count_28d",
+    "xcx_coupon_amount_28d",
+    "xcx_coupon_cost_28d",
+    "xcx_bubble_rate_28d",
+    "xcx_call_order_rate_28d",
+    "xcx_finish_order_rate_28d",
+    "xcx_coupon_order_rate_28d",
+    "xcx_coupon_cost_order_rate_28d",
+    "app_dau_label_60d",
+    "app_bubble_num_60d",
+    "app_call_order_num_60d",
+    "app_finish_order_num_60d",
+    "app_bubble_dis_max_60d",
+    "app_bubble_dis_min_60d",
+    "app_bubble_dis_avg_60d",
+    "app_order_dis_max_60d",
+    "app_order_dis_min_60d",
+    "app_order_dis_avg_60d",
+    "app_coupon_count_60d",
+    "app_coupon_amount_60d",
+    "app_coupon_cost_60d",
+    "app_bubble_rate_60d",
+    "app_call_order_rate_60d",
+    "app_finish_order_rate_60d",
+    "app_coupon_order_rate_60d",
+    "app_coupon_cost_order_rate_60d",
+    "xcx_dau_label_60d",
+    "xcx_bubble_num_60d",
+    "xcx_call_order_num_60d",
+    "xcx_finish_order_num_60d",
+    "xcx_bubble_dis_max_60d",
+    "xcx_bubble_dis_min_60d",
+    "xcx_bubble_dis_avg_60d",
+    "xcx_order_dis_max_60d",
+    "xcx_order_dis_min_60d",
+    "xcx_order_dis_avg_60d",
+    "xcx_coupon_count_60d",
+    "xcx_coupon_amount_60d",
+    "xcx_coupon_cost_60d",
+    "xcx_bubble_rate_60d",
+    "xcx_call_order_rate_60d",
+    "xcx_finish_order_rate_60d",
+    "xcx_coupon_order_rate_60d",
+    "xcx_coupon_cost_order_rate_60d",
+    "app_dau_label_120d",
+    "app_bubble_num_120d",
+    "app_call_order_num_120d",
+    "app_finish_order_num_120d",
+    "app_bubble_dis_max_120d",
+    "app_bubble_dis_min_120d",
+    "app_bubble_dis_avg_120d",
+    "app_order_dis_max_120d",
+    "app_order_dis_min_120d",
+    "app_order_dis_avg_120d",
+    "app_coupon_count_120d",
+    "app_coupon_amount_120d",
+    "app_coupon_cost_120d",
+    "app_bubble_rate_120d",
+    "app_call_order_rate_120d",
+    "app_finish_order_rate_120d",
+    "app_coupon_order_rate_120d",
+    "app_coupon_cost_order_rate_120d",
+    "xcx_dau_label_120d",
+    "xcx_bubble_num_120d",
+    "xcx_call_order_num_120d",
+    "xcx_finish_order_num_120d",
+    "xcx_bubble_dis_max_120d",
+    "xcx_bubble_dis_min_120d",
+    "xcx_bubble_dis_avg_120d",
+    "xcx_order_dis_max_120d",
+    "xcx_order_dis_min_120d",
+    "xcx_order_dis_avg_120d",
+    "xcx_coupon_count_120d",
+    "xcx_coupon_amount_120d",
+    "xcx_coupon_cost_120d",
+    "xcx_bubble_rate_120d",
+    "xcx_call_order_rate_120d",
+    "xcx_finish_order_rate_120d",
+    "xcx_coupon_order_rate_120d",
+    "xcx_coupon_cost_order_rate_120d",
+    "app_dau_label_180d",
+    "app_bubble_num_180d",
+    "app_call_order_num_180d",
+    "app_finish_order_num_180d",
+    "app_bubble_dis_max_180d",
+    "app_bubble_dis_min_180d",
+    "app_bubble_dis_avg_180d",
+    "app_order_dis_max_180d",
+    "app_order_dis_min_180d",
+    "app_order_dis_avg_180d",
+    "app_coupon_count_180d",
+    "app_coupon_amount_180d",
+    "app_coupon_cost_180d",
+    "app_bubble_rate_180d",
+    "app_call_order_rate_180d",
+    "app_finish_order_rate_180d",
+    "app_coupon_order_rate_180d",
+    "app_coupon_cost_order_rate_180d",
+    "xcx_dau_label_180d",
+    "xcx_bubble_num_180d",
+    "xcx_call_order_num_180d",
+    "xcx_finish_order_num_180d",
+    "xcx_bubble_dis_max_180d",
+    "xcx_bubble_dis_min_180d",
+    "xcx_bubble_dis_avg_180d",
+    "xcx_order_dis_max_180d",
+    "xcx_order_dis_min_180d",
+    "xcx_order_dis_avg_180d",
+    "xcx_coupon_count_180d",
+    "xcx_coupon_amount_180d",
+    "xcx_coupon_cost_180d",
+    "xcx_bubble_rate_180d",
+    "xcx_call_order_rate_180d",
+    "xcx_finish_order_rate_180d",
+    "xcx_coupon_order_rate_180d",
+    "xcx_coupon_cost_order_rate_180d",
+    "clue_score",
+    "clue_score_rank",
+    "coupon_sensitive"
+  ],
+  "tokens": [
+    "fin_order_wxmini_28d",
+    "group_name_eve",
+    "pid",
+    "oneid",
+    "send_cnt",
+    "send_success_cnt",
+    "send_cost",
+    "remind_cost",
+    "coupon_cost",
+    "dau_cnt",
+    "exp_label",
+    "cost_7d",
+    "fake_treatment_id",
+    "flag",
+    "label_dt"
+  ],
+  "date_report": {
+    "train": {
+      "requested": {
+        "start": "2026-07-16",
+        "end": "2026-10-13"
+      },
+      "excluded": {
+        "2026-08-02": [
+          {
+            "id": "exclude_2026-08-02",
+            "reason": "历史 SQL 排除，具体线上故障原因待补充",
+            "evidence": "offline_bigdata/script/sqls/v5/feature_v5_train.sql"
+          }
+        ],
+        "2026-08-08": [
+          {
+            "id": "exclude_2026-08-08",
+            "reason": "历史 SQL 排除，具体线上故障原因待补充",
+            "evidence": "offline_bigdata/script/sqls/v5/feature_v5_train.sql"
+          }
+        ],
+        "2026-08-09": [
+          {
+            "id": "exclude_2026-08-08",
+            "reason": "历史 SQL 排除，具体线上故障原因待补充",
+            "evidence": "offline_bigdata/script/sqls/v5/feature_v5_train.sql"
+          }
+        ]
+      },
+      "effective_dates": [
+        "2026-07-16",
+        "2026-07-17",
+        "2026-07-18",
+        "2026-07-19",
+        "2026-07-20",
+        "2026-07-21",
+        "2026-07-22",
+        "2026-07-23",
+        "2026-07-24",
+        "2026-07-25",
+        "2026-07-26",
+        "2026-07-27",
+        "2026-07-28",
+        "2026-07-29",
+        "2026-07-30",
+        "2026-07-31",
+        "2026-08-01",
+        "2026-08-03",
+        "2026-08-04",
+        "2026-08-05",
+        "2026-08-06",
+        "2026-08-07",
+        "2026-08-10",
+        "2026-08-11",
+        "2026-08-12",
+        "2026-08-13",
+        "2026-08-14",
+        "2026-08-15",
+        "2026-08-16",
+        "2026-08-17",
+        "2026-08-18",
+        "2026-08-19",
+        "2026-08-20",
+        "2026-08-21",
+        "2026-08-22",
+        "2026-08-23",
+        "2026-08-24",
+        "2026-08-25",
+        "2026-08-26",
+        "2026-08-27",
+        "2026-08-28",
+        "2026-08-29",
+        "2026-08-30",
+        "2026-08-31",
+        "2026-09-01",
+        "2026-09-02",
+        "2026-09-03",
+        "2026-09-04",
+        "2026-09-05",
+        "2026-09-06",
+        "2026-09-07",
+        "2026-09-08",
+        "2026-09-09",
+        "2026-09-10",
+        "2026-09-11",
+        "2026-09-12",
+        "2026-09-13",
+        "2026-09-14",
+        "2026-09-15",
+        "2026-09-16",
+        "2026-09-17",
+        "2026-09-18",
+        "2026-09-19",
+        "2026-09-20",
+        "2026-09-21",
+        "2026-09-22",
+        "2026-09-23",
+        "2026-09-24",
+        "2026-09-25",
+        "2026-09-26",
+        "2026-09-27",
+        "2026-09-28",
+        "2026-09-29",
+        "2026-09-30",
+        "2026-10-01",
+        "2026-10-02",
+        "2026-10-03",
+        "2026-10-04",
+        "2026-10-05",
+        "2026-10-06",
+        "2026-10-07",
+        "2026-10-08",
+        "2026-10-09",
+        "2026-10-10",
+        "2026-10-11",
+        "2026-10-12",
+        "2026-10-13"
+      ]
+    },
+    "valid": {
+      "requested": {
+        "start": "2026-10-14",
+        "end": "2026-10-19"
+      },
+      "excluded": {},
+      "effective_dates": [
+        "2026-10-14",
+        "2026-10-15",
+        "2026-10-16",
+        "2026-10-17",
+        "2026-10-18",
+        "2026-10-19"
+      ]
+    },
+    "test": {
+      "requested": {
+        "start": "2026-10-20",
+        "end": "2026-11-02"
+      },
+      "excluded": {},
+      "effective_dates": [
+        "2026-10-20",
+        "2026-10-21",
+        "2026-10-22",
+        "2026-10-23",
+        "2026-10-24",
+        "2026-10-25",
+        "2026-10-26",
+        "2026-10-27",
+        "2026-10-28",
+        "2026-10-29",
+        "2026-10-30",
+        "2026-10-31",
+        "2026-11-01",
+        "2026-11-02"
+      ]
+    }
+  }
+}

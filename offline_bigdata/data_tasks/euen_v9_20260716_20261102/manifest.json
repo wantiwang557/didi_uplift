@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "dataset_id": "euen_v9_20260716_20261102",
+  "status": "planned",
+  "git_head": "fa8465fe2aa3c26194433162b317ef963710acc3",
+  "artifact_sha256": {
+    "sql/test.sql": "2f8793ad26a512525e3cbe835de3949f2d526f0bc45f3890ec32d1a64aaa60e6",
+    "sql/valid.sql": "c8dbb6fb4e83bcbe60c392f17259437fb9df13bf306f106cf084be0fee605780",
+    "sql/train.sql": "4d7f4c9dfbc1ba093546bcdd138076afce6c42ce0070b701f7ec055b0aa56375",
+    "runtime/fea_extract": "a9bc7b40849b7cee803d108c4db3ad591088b79dc9f8a996ed4712b28c96f1bd",
+    "runtime/feature_list_handler.py": "c3c78ed37bbb8c97d34b067e14aaa4d6ad7be3a5414a674b782f23be895edf8c",
+    "runtime/cluster_worker.py": "0572319b45de887c4dd3ddc7344375df347d2863d61c13eacabbf655da752ce8",
+    "runtime/dataset.py": "917f3646718fdc8157a4b6ca6510daaa5045d6ec4e7713fe05bf782764c1a17b",
+    "runtime/run_offline_tans2tfr.py": "31646e0cb6aa8af14d421b6380a6ea788d8a48d620502f1aabc3de87d4e79fca",
+    "runtime/fit_config.py": "63c1d83d37620d9daf35e51d486e095f16a83a49051d667663414204705a8526",
+    "definition/references/data-contract.md": "9c9647c2862fa6f3ada9d2fce20c6ea34e2607da63bd8b3b4ae8956beb9a9212",
+    "definition/references/sop.md": "593b2b3ba5989c58528e671ab3f58cc9d762b0aebf90fe02fcabcd9fddc35a5e",
+    "definition/references/feature-catalog.json": "01aba5b5b1187ad69fbf3ed450a43073a2422ffb52c5c30017e400635a70412e",
+    "definition/references/date-exclusions.json": "8fc8da623475bc312446d8fbfb545c9f8757efd2cb88bb0c24f96a54e2c75324",
+    "definition/assets/base.sql": "0e062552751086891d477f6ce9f84cd6dfecb42002df9cad9b7c4de32c254938",
+    "definition/assets/blocks/xtlx_user.sql": "7ad6e5ffc31a743499d58e3bbcabb19d5aa3e5d7f8af23d2f644d72eb9496189",
+    "definition/assets/blocks/xtlx_order.sql": "769d02433070412bb2fcf30f489aa35bf1c1f4d903427e1483bfa28b5ac17b0c",
+    "definition/assets/examples/cluster-environment.json": "92180637f0cb70d2485ffec7660f6e68322d153222faaef813f97156c31a0a0d",
+    "definition/assets/examples/v5-request.json": "875369df02ab28629329fe5c5d0db2a52b3b668554680b8bb06116df2ce3f370",
+    "definition/assets/examples/v6-request.json": "2488fc084600039b6b8ae5f9912d005c9b728591245534ed8be80cb7f7b9b5f8",
+    "request.json": "fc4322145b89c80cfdea4faa5a90bcb8a5ef40b5da3d78d7d28bc7c58cd70014",
+    "resolved_request.json": "2ed56bee829ce023949295d0bcb7146c20010520137c907f351e5ee5d5863ad8"
+  },
+  "stages": {},
+  "feature_count": 473,
+  "token_count": 15,
+  "limitations": [
+    "上游表可回刷；保存物化样本后才固定本次数据内容",
+    "同一 seed 不保证跨 Spark 版本或分区布局的分箱逐字一致；以保存的 conf 为准"
+  ]
+}

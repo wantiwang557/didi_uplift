@@ -1,0 +1,732 @@
+nohup: ignoring input
+2026-11-10 11:18:56.699575: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 AVX512F AVX512_VNNI FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-11-10 11:18:57.009219: I tensorflow/core/util/port.cc:104] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-11-10 11:18:58.207742: W tensorflow/compiler/xla/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer.so.7'; dlerror: libnvinfer.so.7: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: /usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64::/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server
+2026-11-10 11:18:58.211350: W tensorflow/compiler/xla/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer_plugin.so.7'; dlerror: libnvinfer_plugin.so.7: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: /usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64::/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server
+2026-11-10 11:18:58.211495: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Cannot dlopen some TensorRT libraries. If you would like to use Nvidia GPU with TensorRT, please make sure the missing libraries mentioned above are installed properly.
+Using GPU: 1
+Num GPUs Available: 1
+Parsed arguments:
+Namespace(BATCH_SIZE=2048, DENSE_FEA_SIZE=3500, EMBEDDING_SIZE=8, LEARNING_RATE=0.0001, PADDING_SIZE=473, act_type='relu', c_search_grid='3.5:6.5:0.1', c_search_values=[3.5, 3.6, 3.7, 3.8, 3.9, 4.0, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.0, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 6.0, 6.1, 6.2, 6.3, 6.4, 6.5], debug_batches=10, debug_mode=False, debug_token_check=False, decision_action_id_values=[0, 1, 2, 4], decision_action_ids='0,1,2,4', decision_estimator='ips', decision_loss_weight=0.05, decision_ramp_epochs=0, decision_warmup_epochs=0, dfcl_temperature=0.5, dfcl_variant='pl', early_stop_metric='mean_auuc', emb_dim=2048, eval_only=False, fromPretrained=False, gpu='1', gradient_clip_norm=0.0, hc_dim=256, hu_dim=256, l2_reg=0.1, label_size=1, lambda_search_grid='0,0.02,0.05,0.08,0.1,0.12,0.15,0.2,0.3,0.5,0.8,1.0', lambda_search_values=[0.0, 0.02, 0.05, 0.08, 0.1, 0.12, 0.15, 0.2, 0.3, 0.5, 0.8, 1.0], lambda_upper_bound=10.0, log_interval=100, model_save_path='hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_dfcl_01/v8_pl_multi_c_lambda_b005', num_epochs=100, parallel=4, parse_mode='batch_then_map', patience=2, percentage=0.1, propensities='0.4916,0.1778,0.1185,0.0935,0.1186', propensity_values=[0.4916, 0.1778, 0.1185, 0.0935, 0.1186], report_dual_lambda=False, report_valid_lambda_grid=False, saveDir=None, scheduleDt='', shuffle_seed=0, shuffle_size=20480, skip_auc=False, skip_eval=False, skip_policy_curve=False, startDate='20250102', test_dt='20250118', test_tfr_path='/nfs/dataset-ofs-385-143496/yangliu/yangliu_data/tfrecord_cache/euen_010203/wwt/v8/test_0827_0909/part-*', token_size=15, train_c_lambda_pair_values=[(3.5, 0.2105789408), (5.0, 0.0785315172), (5.6, 0.0591558529), (6.3, 0.0084450788)], train_c_lambda_pairs='3.5:0.2105789408,5.0:0.0785315172,5.6:0.0591558529,6.3:0.0084450788', train_end_dt='20250106', train_start_dt='20250106', train_tfr_path='/nfs/dataset-ofs-385-143496/yangliu/yangliu_data/tfrecord_cache/euen_010203/wwt/v8/train_0716_0819/part-*', treats_num=4, valid_tfr_path='/nfs/dataset-ofs-385-143496/yangliu/yangliu_data/tfrecord_cache/euen_010203/wwt/v8/valid_0820_0826/part-*', version='euen_dfcl_v8_pl_multi_c_lambda_b005', warm_start_model_path='')
+DFCL config: {"variant": "pl", "train_c_lambda_pairs": [{"C": 3.5, "lambda": 0.2105789408}, {"C": 5.0, "lambda": 0.0785315172}, {"C": 5.6, "lambda": 0.0591558529}, {"C": 6.3, "lambda": 0.0084450788}], "decision_pair_reduction": "mean", "temperature": 1.0, "propensities": [0.4916, 0.1778, 0.1185, 0.0935, 0.1186], "decision_action_ids": [0, 1, 2, 4]}
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+2026-11-10 11:19:03.107178: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1613] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 6180 MB memory:  -> device: 0, name: NVIDIA RTX A6000, pci bus id: 0000:36:00.0, compute capability: 8.6
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+WARNING:tensorflow:From /opt/conda-current/lib/python3.7/site-packages/tensorflow/python/autograph/pyct/static_analysis/liveness.py:83: Analyzer.lamba_check (from tensorflow.python.autograph.pyct.static_analysis.liveness) is deprecated and will be removed after 2023-09-23.
+Instructions for updating:
+Lambda fuctions will be no more assumed to be used in the statement where they are used, or at least in the same block. https://github.com/tensorflow/tensorflow/issues/56089
+WARNING:tensorflow:From /opt/conda-current/lib/python3.7/site-packages/tensorflow/python/autograph/pyct/static_analysis/liveness.py:83: Analyzer.lamba_check (from tensorflow.python.autograph.pyct.static_analysis.liveness) is deprecated and will be removed after 2023-09-23.
+Instructions for updating:
+Lambda fuctions will be no more assumed to be used in the statement where they are used, or at least in the same block. https://github.com/tensorflow/tensorflow/issues/56089
+2026-11-10 11:19:05.597913: I tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:630] TensorFloat-32 will be used for the matrix multiplication. This will only be logged once.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+[model IO preflight] 本地 SavedModel 保存、加载及输出一致性检查通过
+
+[2026-11-10 11:19:16] ========== Epoch 1 开始 ==========
+WARNING:tensorflow:5 out of the last 5 calls to <function _BaseOptimizer._update_step_xla at 0x7f8b0830d950> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:5 out of the last 5 calls to <function _BaseOptimizer._update_step_xla at 0x7f8b0830d950> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <function _BaseOptimizer._update_step_xla at 0x7f8b0830d950> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <function _BaseOptimizer._update_step_xla at 0x7f8b0830d950> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+[Epoch 1 train] batch=100 samples/sec=3401 total=1.126877 pred=1.129631 decision=-0.055085 weighted_decision=-0.002754 decision/pred=0.0024 beta=0.0500
+[Epoch 1 train] batch=200 samples/sec=4386 total=1.969738 pred=1.972052 decision=-0.046293 weighted_decision=-0.002315 decision/pred=0.0012 beta=0.0500
+[Epoch 1 train] batch=300 samples/sec=5167 total=1.033813 pred=1.038914 decision=-0.102017 weighted_decision=-0.005101 decision/pred=0.0049 beta=0.0500
+[Epoch 1 train] batch=400 samples/sec=5727 total=1.283032 pred=1.286529 decision=-0.069937 weighted_decision=-0.003497 decision/pred=0.0027 beta=0.0500
+[Epoch 1 train] batch=500 samples/sec=6136 total=0.998538 pred=1.002771 decision=-0.084644 weighted_decision=-0.004232 decision/pred=0.0042 beta=0.0500
+[Epoch 1 train] batch=600 samples/sec=6434 total=1.355602 pred=1.359355 decision=-0.075063 weighted_decision=-0.003753 decision/pred=0.0028 beta=0.0500
+[Epoch 1 train] batch=700 samples/sec=6662 total=1.200982 pred=1.204719 decision=-0.074739 weighted_decision=-0.003737 decision/pred=0.0031 beta=0.0500
+[Epoch 1 train] batch=800 samples/sec=6855 total=0.945641 pred=0.949065 decision=-0.068484 weighted_decision=-0.003424 decision/pred=0.0036 beta=0.0500
+[Epoch 1 train] batch=900 samples/sec=6936 total=1.443763 pred=1.447235 decision=-0.069445 weighted_decision=-0.003472 decision/pred=0.0024 beta=0.0500
+[Epoch 1 train] batch=1000 samples/sec=7013 total=2.098743 pred=2.105677 decision=-0.138675 weighted_decision=-0.006934 decision/pred=0.0033 beta=0.0500
+[Epoch 1 train] batch=1100 samples/sec=7072 total=1.530780 pred=1.535420 decision=-0.092812 weighted_decision=-0.004641 decision/pred=0.0030 beta=0.0500
+[DFCL train summary] {"batch_count": 1157, "cost_mse": 1.1215852432680624, "decision_loss": -0.0809823872172173, "decision_to_prediction_ratio": 0.0030196594473219244, "decision_weight": 0.05000000074505806, "elapsed_seconds": 332.30530977249146, "max_importance_weight": 2.542153099434275, "max_pair_policy_value": 0.08857083285361039, "mean_importance_weight": 0.9960570434299953, "mean_policy_entropy": 1.3859057047290853, "min_pair_policy_value": 0.0702079207561556, "outcome_mse": 0.32305841140816105, "policy_value": 0.0809823872172173, "prediction_loss": 1.4446436554425321, "total_loss": 1.4405945350666343, "weighted_decision_loss": -0.004049119433205391}
+[Epoch 1 train_eval] Batch 100: 204800 samples, 15341 samples/sec
+[Epoch 1 train_eval] Batch 200: 409600 samples, 15876 samples/sec
+[Epoch 1 train_eval] Batch 300: 614400 samples, 16142 samples/sec
+[Epoch 1 train_eval] Batch 400: 819200 samples, 16115 samples/sec
+[Epoch 1 train_eval] Batch 500: 1024000 samples, 15995 samples/sec
+[Epoch 1 train_eval] Batch 600: 1228800 samples, 15973 samples/sec
+[Epoch 1 train_eval] Batch 700: 1433600 samples, 15991 samples/sec
+[Epoch 1 train_eval] Batch 800: 1638400 samples, 16005 samples/sec
+[Epoch 1 train_eval] Batch 900: 1843200 samples, 16074 samples/sec
+[Epoch 1 train_eval] Batch 1000: 2048000 samples, 16111 samples/sec
+[Epoch 1 train_eval] Batch 1100: 2252800 samples, 16137 samples/sec
+
+======================================================================
+[Epoch 1 train_eval] Epoch Summary
+======================================================================
+Total batches: 1157, Total time: 146.87s
+Throughput: 16133 samples/sec
+======================================================================
+
+[1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157]
+
+======================================================================
+[Epoch 1 train_eval] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_train_eval_predict_delta_cvr_1: 0.8983862084372622
+auuc_train_eval_predict_delta_cvr_2: 0.9058834229163313
+auuc_train_eval_predict_delta_cvr_3: 0.8827536272405163
+auuc_train_eval_predict_delta_cvr_4: 0.8601231738515869
+mean_auuc_train_eval: 0.8867866081114242
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_train_eval_predict_cost_7d_1: 0.8418171991503602
+  auc_train_eval_predict_cost_7d_2: 0.8404878935782908
+  auc_train_eval_predict_cost_7d_3: 0.7879288296334523
+  auc_train_eval_predict_cost_7d_4: 0.7983357350753486
+[2026-11-10 11:28:07] [Epoch 1 train_eval] 指标评估完成
+======================================================================
+
+[train policy by C/lambda] [{"lambda": 0.2105789408, "target_cac": 3.5, "hard": {"outcome": 0.06915895925948835, "cost": 0.08097281191131311, "delta_outcome": 0.022616537464552465, "delta_cost": 0.08097281191131311, "incremental_cac": 3.580247950784866, "incremental_utility": 0.022234351262141943, "mean_weight": 1.0137367845977363, "effective_sample_size": 757779.5308880912, "action_share": {"0": 0.6848664949032544, "1": 0.31345302726680835, "2": 1.5200301979332657e-05, "3": 0.0, "4": 0.001665277527958}}, "soft": {"outcome": 0.06782057582141479, "cost": 0.13781736322420396, "delta_outcome": 0.021278154026478903, "delta_cost": 0.13781736322420396, "incremental_cac": 6.47694170522037, "incremental_utility": 0.007939278634640296, "mean_weight": 0.9962844113124021, "effective_sample_size": 1550004.6263018851, "action_share": {"0": 0.2509908134420453, "1": 0.2531662183269833, "2": 0.24937055067667216, "3": 0.0, "4": 0.24647241755429833}}}, {"lambda": 0.0785315172, "target_cac": 5.0, "hard": {"outcome": 0.07450141138507559, "cost": 0.1397860761896016, "delta_outcome": 0.027958989590139698, "delta_cost": 0.1397860761896016, "incremental_cac": 4.999682686633997, "incremental_utility": 0.027959686302998873, "mean_weight": 1.0119601490643648, "effective_sample_size": 596918.1122395181, "action_share": {"0": 0.6052506909803942, "1": 0.19040616051349998, "2": 0.17105533163258843, "3": 0.0, "4": 0.033287816873517444}}, "soft": {"outcome": 0.0681348025388961, "cost": 0.1404645753443659, "delta_outcome": 0.021592380743960214, "delta_cost": 0.1404645753443659, "incremental_cac": 6.505284294954665, "incremental_utility": 0.019039896628229747, "mean_weight": 0.996262226188496, "effective_sample_size": 1536971.487349876, "action_share": {"0": 0.24764719736261617, "1": 0.2516609326754451, "2": 0.2505564860983553, "3": 0.0, "4": 0.25013538386358347}}}, {"lambda": 0.0591558529, "target_cac": 5.6, "hard": {"outcome": 0.07554603190187165, "cost": 0.15719162609050266, "delta_outcome": 0.029003610106935758, "delta_cost": 0.15719162609050266, "incremental_cac": 5.419726217217103, "incremental_utility": 0.029312911837921316, "mean_weight": 1.0113888301746232, "effective_sample_size": 556820.1222132357, "action_share": {"0": 0.5882656202103215, "1": 0.12598221395776174, "2": 0.23963867193272684, "3": 0.0, "4": 0.04611349389918991}}, "soft": {"outcome": 0.06817053780406612, "cost": 0.14079931986700023, "delta_outcome": 0.021628116009130234, "delta_cost": 0.14079931986700023, "incremental_cac": 6.510013160996653, "incremental_utility": 0.020463818189843285, "mean_weight": 0.9962558208976408, "effective_sample_size": 1535145.0773721621, "action_share": {"0": 0.24719500672263367, "1": 0.2514328540803585, "2": 0.25071637643562067, "3": 0.0, "4": 0.250655762761387}}}, {"lambda": 0.0084450788, "target_cac": 6.3, "hard": {"outcome": 0.07619328934755017, "cost": 0.1921649172170472, "delta_outcome": 0.029650867552614278, "delta_cost": 0.1921649172170472, "incremental_cac": 6.480920562477919, "incremental_utility": 0.02960556433583304, "mean_weight": 1.0075959190873547, "effective_sample_size": 482189.21481748566, "action_share": {"0": 0.5329170983974659, "1": 0.01907004552490443, "2": 0.33561126747718056, "3": 0.0, "4": 0.11240158860044909}}, "soft": {"outcome": 0.06815032346023932, "cost": 0.141086281549453, "delta_outcome": 0.02160790166530343, "delta_cost": 0.141086281549453, "incremental_cac": 6.529383728916177, "incremental_utility": 0.021566043623295984, "mean_weight": 0.9962061092329734, "effective_sample_size": 1531723.9022258176, "action_share": {"0": 0.2464129036267598, "1": 0.2507734864825929, "2": 0.2510205680528976, "3": 0.0, "4": 0.25179304183774953}}}]
+[Epoch 1 val] Batch 100: 204800 samples, 15707 samples/sec
+[Epoch 1 val] Batch 200: 409600 samples, 16050 samples/sec
+
+======================================================================
+[Epoch 1 val] Epoch Summary
+======================================================================
+Total batches: 241, Total time: 30.70s
+Throughput: 16079 samples/sec
+======================================================================
+
+[241, 241, 241, 241, 241, 241, 241, 241, 241, 241, 241]
+
+======================================================================
+[Epoch 1 val] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_val_predict_delta_cvr_1: 0.8681709986083195
+auuc_val_predict_delta_cvr_2: 0.8871106777251028
+auuc_val_predict_delta_cvr_3: 0.8735759115699546
+auuc_val_predict_delta_cvr_4: 0.8162383353593079
+mean_auuc_val: 0.8612739808156711
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_val_predict_cost_7d_1: 0.8424989074901926
+  auc_val_predict_cost_7d_2: 0.8411589246779152
+  auc_val_predict_cost_7d_3: 0.7859060485525612
+  auc_val_predict_cost_7d_4: 0.7999321791437993
+[2026-11-10 11:28:50] [Epoch 1 val] 指标评估完成
+======================================================================
+
+[valid policy by C/lambda] [{"lambda": 0.2105789408, "target_cac": 3.5, "hard": {"outcome": 0.060943593041408846, "cost": 0.07182954057428989, "delta_outcome": 0.01889500593901902, "delta_cost": 0.07182954057428989, "incremental_cac": 3.801509288015555, "incremental_utility": 0.017695333546403604, "mean_weight": 1.0118495248112374, "effective_sample_size": 156664.83868560847, "action_share": {"0": 0.6785772940444159, "1": 0.319754015097293, "2": 1.419299636456536e-05, "3": 0.0, "4": 0.0016544978619264762}}, "soft": {"outcome": 0.06155996166386698, "cost": 0.1305842918733254, "delta_outcome": 0.019511374561477154, "delta_cost": 0.1305842918733254, "incremental_cac": 6.692726412579269, "incremental_utility": 0.006393468754151973, "mean_weight": 0.9948583212821688, "effective_sample_size": 322454.33296011976, "action_share": {"0": 0.25090245797254807, "1": 0.2531897549576664, "2": 0.24947673615725455, "3": 0.0, "4": 0.24643105091253079}}}, {"lambda": 0.0785315172, "target_cac": 5.0, "hard": {"outcome": 0.06406912185501158, "cost": 0.12111920199664807, "delta_outcome": 0.022020534752621758, "delta_cost": 0.12111920199664807, "incremental_cac": 5.500284319036696, "incremental_utility": 0.02115539007616528, "mean_weight": 1.0099018437314855, "effective_sample_size": 122628.11237429928, "action_share": {"0": 0.5973791618427375, "1": 0.1888013203541761, "2": 0.18136621783005305, "3": 0.0, "4": 0.032453299973033305}}, "soft": {"outcome": 0.061804444012945055, "cost": 0.13284023881382098, "delta_outcome": 0.01975585691055523, "delta_cost": 0.13284023881382098, "incremental_cac": 6.724093994771071, "incremental_utility": 0.017080998495155573, "mean_weight": 0.9948455571738781, "effective_sample_size": 319735.2618810082, "action_share": {"0": 0.2475503976258618, "1": 0.251684137203447, "2": 0.25065836171768985, "3": 0.0, "4": 0.2501071034530014}}}, {"lambda": 0.0591558529, "target_cac": 5.6, "hard": {"outcome": 0.06373213844737162, "cost": 0.13797007677755965, "delta_outcome": 0.021683551344981795, "delta_cost": 0.13797007677755965, "incremental_cac": 6.362891141883451, "incremental_utility": 0.02070498403132148, "mean_weight": 1.011246200794839, "effective_sample_size": 114386.55147615598, "action_share": {"0": 0.5801995535288857, "1": 0.12232538052437039, "2": 0.25239202678015654, "3": 0.0, "4": 0.045083039166587256}}, "soft": {"outcome": 0.061832652951596005, "cost": 0.13312814675982898, "delta_outcome": 0.01978406584920618, "delta_cost": 0.13312814675982898, "incremental_cac": 6.729059020250412, "incremental_utility": 0.01846267920181363, "mean_weight": 0.9948408269371706, "effective_sample_size": 319354.80585812207, "action_share": {"0": 0.24709789635596052, "1": 0.2514557818788859, "2": 0.25081674377889424, "3": 0.0, "4": 0.2506295779862593}}}, {"lambda": 0.0084450788, "target_cac": 6.3, "hard": {"outcome": 0.06657593778581807, "cost": 0.17634080691330417, "delta_outcome": 0.02452735068342824, "delta_cost": 0.17634080691330417, "incremental_cac": 7.18955786090863, "incremental_utility": 0.024343091751833548, "mean_weight": 1.003442055413226, "effective_sample_size": 99130.36126897628, "action_share": {"0": 0.5250029906670911, "1": 0.016591612750176905, "2": 0.34939710179014233, "3": 0.0, "4": 0.10900829479258964}}, "soft": {"outcome": 0.06182330838928854, "cost": 0.13341014775778534, "delta_outcome": 0.019774721286898715, "delta_cost": 0.13341014775778534, "incremental_cac": 6.746499524429361, "incremental_utility": 0.019700156277314727, "mean_weight": 0.9947986174974591, "effective_sample_size": 318645.89417769783, "action_share": {"0": 0.2463252091330775, "1": 0.2507932449753611, "2": 0.2511069746041618, "3": 0.0, "4": 0.2517745712873995}}}]
+early_stop_metric=mean_auuc, value=0.8612739808156711
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Epoch 1 model saved to: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_dfcl_01/v8_pl_multi_c_lambda_b005_epoch1
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Best model updated at epoch 1
+
+[2026-11-10 11:29:48] ========== Epoch 2 开始 ==========
+[Epoch 2 train] batch=100 samples/sec=8066 total=2.054663 pred=2.059406 decision=-0.094861 weighted_decision=-0.004743 decision/pred=0.0023 beta=0.0500
+[Epoch 2 train] batch=200 samples/sec=7820 total=1.657604 pred=1.661173 decision=-0.071372 weighted_decision=-0.003569 decision/pred=0.0021 beta=0.0500
+[Epoch 2 train] batch=300 samples/sec=8039 total=0.868906 pred=0.872174 decision=-0.065350 weighted_decision=-0.003267 decision/pred=0.0037 beta=0.0500
+[Epoch 2 train] batch=400 samples/sec=7979 total=1.277267 pred=1.281796 decision=-0.090576 weighted_decision=-0.004529 decision/pred=0.0035 beta=0.0500
+[Epoch 2 train] batch=500 samples/sec=7915 total=1.231684 pred=1.234524 decision=-0.056783 weighted_decision=-0.002839 decision/pred=0.0023 beta=0.0500
+[Epoch 2 train] batch=600 samples/sec=7998 total=1.371492 pred=1.375231 decision=-0.074775 weighted_decision=-0.003739 decision/pred=0.0027 beta=0.0500
+[Epoch 2 train] batch=700 samples/sec=8081 total=1.337460 pred=1.342045 decision=-0.091683 weighted_decision=-0.004584 decision/pred=0.0034 beta=0.0500
+[Epoch 2 train] batch=800 samples/sec=8130 total=1.785154 pred=1.788413 decision=-0.065189 weighted_decision=-0.003259 decision/pred=0.0018 beta=0.0500
+[Epoch 2 train] batch=900 samples/sec=8060 total=1.484949 pred=1.489119 decision=-0.083411 weighted_decision=-0.004171 decision/pred=0.0028 beta=0.0500
+[Epoch 2 train] batch=1000 samples/sec=8046 total=1.256301 pred=1.261276 decision=-0.099513 weighted_decision=-0.004976 decision/pred=0.0039 beta=0.0500
+[Epoch 2 train] batch=1100 samples/sec=8072 total=1.037966 pred=1.040870 decision=-0.058082 weighted_decision=-0.002904 decision/pred=0.0028 beta=0.0500
+[DFCL train summary] {"batch_count": 1157, "cost_mse": 1.1047234462578954, "decision_loss": -0.08148405822146887, "decision_to_prediction_ratio": 0.0030879767795955453, "decision_weight": 0.05000000074505806, "elapsed_seconds": 294.1549024581909, "max_importance_weight": 2.6329970598839023, "max_pair_policy_value": 0.0891290289126884, "mean_importance_weight": 0.9961216317340024, "mean_policy_entropy": 1.3857774132783802, "min_pair_policy_value": 0.07062403235967651, "outcome_mse": 0.32007821880493476, "policy_value": 0.08148405822146887, "prediction_loss": 1.4248016665954475, "total_loss": 1.4207274632249913, "weighted_decision_loss": -0.0040742029851888505}
+[Epoch 2 train_eval] Batch 100: 204800 samples, 16301 samples/sec
+[Epoch 2 train_eval] Batch 200: 409600 samples, 16404 samples/sec
+[Epoch 2 train_eval] Batch 300: 614400 samples, 16581 samples/sec
+[Epoch 2 train_eval] Batch 400: 819200 samples, 16511 samples/sec
+[Epoch 2 train_eval] Batch 500: 1024000 samples, 16491 samples/sec
+[Epoch 2 train_eval] Batch 600: 1228800 samples, 16434 samples/sec
+[Epoch 2 train_eval] Batch 700: 1433600 samples, 16436 samples/sec
+[Epoch 2 train_eval] Batch 800: 1638400 samples, 16431 samples/sec
+[Epoch 2 train_eval] Batch 900: 1843200 samples, 16413 samples/sec
+[Epoch 2 train_eval] Batch 1000: 2048000 samples, 16425 samples/sec
+[Epoch 2 train_eval] Batch 1100: 2252800 samples, 16445 samples/sec
+
+======================================================================
+[Epoch 2 train_eval] Epoch Summary
+======================================================================
+Total batches: 1157, Total time: 143.88s
+Throughput: 16469 samples/sec
+======================================================================
+
+[1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157]
+
+======================================================================
+[Epoch 2 train_eval] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_train_eval_predict_delta_cvr_1: 0.9767882337031991
+auuc_train_eval_predict_delta_cvr_2: 0.969957888535907
+auuc_train_eval_predict_delta_cvr_3: 0.9400244398082651
+auuc_train_eval_predict_delta_cvr_4: 0.9205501004811502
+mean_auuc_train_eval: 0.9518301656321303
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_train_eval_predict_cost_7d_1: 0.8453267563767979
+  auc_train_eval_predict_cost_7d_2: 0.8442767116142312
+  auc_train_eval_predict_cost_7d_3: 0.7908117815580848
+  auc_train_eval_predict_cost_7d_4: 0.8081485740547834
+[2026-11-10 11:37:56] [Epoch 2 train_eval] 指标评估完成
+======================================================================
+
+[train policy by C/lambda] [{"lambda": 0.2105789408, "target_cac": 3.5, "hard": {"outcome": 0.07439809630210005, "cost": 0.1185554801561572, "delta_outcome": 0.027855674507164162, "delta_cost": 0.1185554801561572, "incremental_cac": 4.256062086224697, "incremental_utility": 0.02342075158530383, "mean_weight": 0.9950191047488477, "effective_sample_size": 430362.4332828712, "action_share": {"0": 0.04866503347866511, "1": 0.9419745361163397, "2": 0.0006971027379966171, "3": 0.0, "4": 0.00866332766699854}}, "soft": {"outcome": 0.06823005112102265, "cost": 0.13903973651383286, "delta_outcome": 0.02168762932608676, "delta_cost": 0.13903973651383286, "incremental_cac": 6.411015903273034, "incremental_utility": 0.008393141923719039, "mean_weight": 0.9962567971666447, "effective_sample_size": 1539971.2258363767, "action_share": {"0": 0.24641750622453415, "1": 0.2571535662948705, "2": 0.2524909914785752, "3": 0.0, "4": 0.24393793600202046}}}, {"lambda": 0.0785315172, "target_cac": 5.0, "hard": {"outcome": 0.07809978636988575, "cost": 0.17782059467962139, "delta_outcome": 0.03155736457494986, "delta_cost": 0.17782059467962139, "incremental_cac": 5.634836656188167, "incremental_utility": 0.02998408207987467, "mean_weight": 0.9939619754298624, "effective_sample_size": 388657.3909242643, "action_share": {"0": 0.038192447645515444, "1": 0.7645211440422839, "2": 0.16602740952231362, "3": 0.0, "4": 0.03125899878988707}}, "soft": {"outcome": 0.06857488818439993, "cost": 0.14201393497062104, "delta_outcome": 0.022032466389464038, "delta_cost": 0.14201393497062104, "incremental_cac": 6.445666702050767, "incremental_utility": 0.019531111678792117, "mean_weight": 0.9962276150451387, "effective_sample_size": 1527123.623111631, "action_share": {"0": 0.2434539213184066, "1": 0.2547476277684147, "2": 0.25332570338580096, "3": 0.0, "4": 0.24847274752737797}}}, {"lambda": 0.0591558529, "target_cac": 5.6, "hard": {"outcome": 0.07824328481497575, "cost": 0.1873720425778814, "delta_outcome": 0.03170086302003986, "delta_cost": 0.1873720425778814, "incremental_cac": 5.910629072130725, "incremental_utility": 0.031118342933582725, "mean_weight": 0.9938951511350125, "effective_sample_size": 374034.25135926733, "action_share": {"0": 0.03650563635642006, "1": 0.6840811459676555, "2": 0.24453781370678787, "3": 0.0, "4": 0.03487540396913663}}, "soft": {"outcome": 0.06861116875183806, "cost": 0.14238112940463954, "delta_outcome": 0.022068746956902176, "delta_cost": 0.14238112940463954, "incremental_cac": 6.451708820745199, "incremental_utility": 0.020956844882656492, "mean_weight": 0.996220548250538, "effective_sample_size": 1525401.1482738885, "action_share": {"0": 0.2430924689804286, "1": 0.2543642050954827, "2": 0.25340945043081925, "3": 0.0, "4": 0.24913387549326946}}}, {"lambda": 0.0084450788, "target_cac": 6.3, "hard": {"outcome": 0.07756445168463123, "cost": 0.1966584101021914, "delta_outcome": 0.031022029889695345, "delta_cost": 0.1966584101021914, "incremental_cac": 6.339314699955074, "incremental_utility": 0.031011730087512544, "mean_weight": 0.9930774027766125, "effective_sample_size": 351547.9404885169, "action_share": {"0": 0.03136835651801616, "1": 0.5538124468517219, "2": 0.3700272845420529, "3": 0.0, "4": 0.04479191208820904}}, "soft": {"outcome": 0.06854912641666845, "cost": 0.14258474424497183, "delta_outcome": 0.022006704621732563, "delta_cost": 0.14258474424497183, "incremental_cac": 6.479150181538916, "incremental_utility": 0.021973409855256722, "mean_weight": 0.9961731526065554, "effective_sample_size": 1523228.7932146909, "action_share": {"0": 0.24293375101663175, "1": 0.2530485157750294, "2": 0.2532614693428343, "3": 0.0, "4": 0.25075626386550454}}}]
+[Epoch 2 val] Batch 100: 204800 samples, 15758 samples/sec
+[Epoch 2 val] Batch 200: 409600 samples, 16044 samples/sec
+
+======================================================================
+[Epoch 2 val] Epoch Summary
+======================================================================
+Total batches: 241, Total time: 30.60s
+Throughput: 16130 samples/sec
+======================================================================
+
+[241, 241, 241, 241, 241, 241, 241, 241, 241, 241, 241]
+
+======================================================================
+[Epoch 2 val] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_val_predict_delta_cvr_1: 0.90519492454517
+auuc_val_predict_delta_cvr_2: 0.9120734618426473
+auuc_val_predict_delta_cvr_3: 0.8795132951661752
+auuc_val_predict_delta_cvr_4: 0.8646047920269937
+mean_auuc_val: 0.8903466183952465
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_val_predict_cost_7d_1: 0.8463653714311437
+  auc_val_predict_cost_7d_2: 0.845050743564934
+  auc_val_predict_cost_7d_3: 0.7881478791610507
+  auc_val_predict_cost_7d_4: 0.809498177714502
+[2026-11-10 11:38:39] [Epoch 2 val] 指标评估完成
+======================================================================
+
+[valid policy by C/lambda] [{"lambda": 0.2105789408, "target_cac": 3.5, "hard": {"outcome": 0.06352508710404356, "cost": 0.09775322115007892, "delta_outcome": 0.021476500001653735, "delta_cost": 0.09775322115007892, "incremental_cac": 4.551636493029671, "incremental_utility": 0.016720475410620002, "mean_weight": 0.9929079428602076, "effective_sample_size": 88973.52964516536, "action_share": {"0": 0.04054330790083556, "1": 0.9504867183967591, "2": 0.0007238428145928333, "3": 0.0, "4": 0.008246130887812474}}, "soft": {"outcome": 0.06166260474020301, "cost": 0.1311071180126867, "delta_outcome": 0.01961401763781319, "delta_cost": 0.1311071180126867, "incremental_cac": 6.684358117427702, "incremental_utility": 0.0064616663018722854, "mean_weight": 0.9947767649455735, "effective_sample_size": 320284.55969882663, "action_share": {"0": 0.24613477694883648, "1": 0.25734101850002417, "2": 0.2526808265834257, "3": 0.0, "4": 0.2438433779677135}}}, {"lambda": 0.0785315172, "target_cac": 5.0, "hard": {"outcome": 0.06543950074594607, "cost": 0.1565372960178632, "delta_outcome": 0.023390913643556242, "delta_cost": 0.1565372960178632, "incremental_cac": 6.692226665587571, "incremental_utility": 0.020282421974501186, "mean_weight": 0.9885883348605028, "effective_sample_size": 80063.19485468575, "action_share": {"0": 0.031332053260232647, "1": 0.7664015279774372, "2": 0.17195828881125544, "3": 0.0, "4": 0.030308129951074715}}, "soft": {"outcome": 0.06188531636439548, "cost": 0.13334509628937652, "delta_outcome": 0.019836729262005658, "delta_cost": 0.13334509628937652, "incremental_cac": 6.7221311804048, "incremental_utility": 0.017153978765375534, "mean_weight": 0.9947473790309836, "effective_sample_size": 317626.1715729152, "action_share": {"0": 0.24319206477423064, "1": 0.2548969818075528, "2": 0.2535028043372959, "3": 0.0, "4": 0.2484081490809206}}}, {"lambda": 0.0591558529, "target_cac": 5.6, "hard": {"outcome": 0.0655794333670469, "cost": 0.16564948729256643, "delta_outcome": 0.023530846264657075, "delta_cost": 0.16564948729256643, "incremental_cac": 7.039674027422001, "incremental_utility": 0.021526838330787182, "mean_weight": 0.9903125481124946, "effective_sample_size": 77093.20643326979, "action_share": {"0": 0.0298863952019562, "1": 0.6836604143138396, "2": 0.25273468626381534, "3": 0.0, "4": 0.03371850422038885}}, "soft": {"outcome": 0.06190973874769055, "cost": 0.1336262141456735, "delta_outcome": 0.019861151645300723, "delta_cost": 0.1336262141456735, "incremental_cac": 6.7280194286865695, "incremental_utility": 0.018535837822577776, "mean_weight": 0.9947411952053593, "effective_sample_size": 317271.0977817709, "action_share": {"0": 0.24283577886424063, "1": 0.2545068346555211, "2": 0.25358320189663963, "3": 0.0, "4": 0.24907418458359876}}}, {"lambda": 0.0084450788, "target_cac": 6.3, "hard": {"outcome": 0.06514452414739712, "cost": 0.17401938573872955, "delta_outcome": 0.023095937045007293, "delta_cost": 0.17401938573872955, "incremental_cac": 7.534631974429795, "incremental_utility": 0.022855125772037157, "mean_weight": 0.9906210351535237, "effective_sample_size": 72638.11589400728, "action_share": {"0": 0.025478456045304045, "1": 0.5534518380944078, "2": 0.37770401925381336, "3": 0.0, "4": 0.04336568660647484}}, "soft": {"outcome": 0.06188532987629473, "cost": 0.13384648914469358, "delta_outcome": 0.019836742773904903, "delta_cost": 0.13384648914469358, "incremental_cac": 6.747402568569257, "incremental_utility": 0.019761792617898653, "mean_weight": 0.9947060610123644, "effective_sample_size": 316834.2413598352, "action_share": {"0": 0.2427152298879971, "1": 0.2531608270067136, "2": 0.25340921374883785, "3": 0.0, "4": 0.2507147293564515}}}]
+early_stop_metric=mean_auuc, value=0.8903466183952465
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Epoch 2 model saved to: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_dfcl_01/v8_pl_multi_c_lambda_b005_epoch2
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+26/11/10 03:39:28 INFO hdfs.DataStreamer: Exception in createBlockOutputStream blk_60998098625_62206899348
+java.io.IOException: Got error, status message , ack with firstBadLink as 10.77.176.63:50010
+	at org.apache.hadoop.hdfs.protocol.datatransfer.DataTransferProtoUtil.checkBlockOpStatus(DataTransferProtoUtil.java:142)
+	at org.apache.hadoop.hdfs.DataStreamer.createBlockOutputStream(DataStreamer.java:1765)
+	at org.apache.hadoop.hdfs.DataStreamer.nextBlockOutputStream(DataStreamer.java:1667)
+	at org.apache.hadoop.hdfs.DataStreamer.run(DataStreamer.java:704)
+26/11/10 03:39:28 WARN hdfs.DataStreamer: Abandoning BP-1414710168-10.83.17.15-1502355913827:blk_60998098625_62206899348
+26/11/10 03:39:28 WARN hdfs.DataStreamer: Excluding datanode DatanodeInfoWithStorage[10.77.176.63:50010,DS-88518c4b-6647-4c7b-88e6-9e968ab6ca9e,DISK]
+Best model updated at epoch 2
+
+[2026-11-10 11:39:29] ========== Epoch 3 开始 ==========
+[Epoch 3 train] batch=100 samples/sec=7638 total=1.387325 pred=1.391034 decision=-0.074168 weighted_decision=-0.003708 decision/pred=0.0027 beta=0.0500
+[Epoch 3 train] batch=200 samples/sec=7535 total=1.868630 pred=1.872450 decision=-0.076397 weighted_decision=-0.003820 decision/pred=0.0020 beta=0.0500
+[Epoch 3 train] batch=300 samples/sec=7774 total=1.560844 pred=1.564793 decision=-0.078993 weighted_decision=-0.003950 decision/pred=0.0025 beta=0.0500
+[Epoch 3 train] batch=400 samples/sec=7836 total=0.920265 pred=0.923803 decision=-0.070756 weighted_decision=-0.003538 decision/pred=0.0038 beta=0.0500
+[Epoch 3 train] batch=500 samples/sec=7720 total=1.386057 pred=1.389375 decision=-0.066375 weighted_decision=-0.003319 decision/pred=0.0024 beta=0.0500
+[Epoch 3 train] batch=600 samples/sec=7666 total=1.759825 pred=1.765035 decision=-0.104194 weighted_decision=-0.005210 decision/pred=0.0030 beta=0.0500
+[Epoch 3 train] batch=700 samples/sec=7571 total=0.722998 pred=0.725895 decision=-0.057942 weighted_decision=-0.002897 decision/pred=0.0040 beta=0.0500
+[Epoch 3 train] batch=800 samples/sec=7503 total=0.677462 pred=0.680181 decision=-0.054372 weighted_decision=-0.002719 decision/pred=0.0040 beta=0.0500
+[Epoch 3 train] batch=900 samples/sec=7480 total=1.152269 pred=1.155862 decision=-0.071847 weighted_decision=-0.003592 decision/pred=0.0031 beta=0.0500
+[Epoch 3 train] batch=1000 samples/sec=7508 total=2.065852 pred=2.072330 decision=-0.129564 weighted_decision=-0.006478 decision/pred=0.0031 beta=0.0500
+[Epoch 3 train] batch=1100 samples/sec=7534 total=2.260990 pred=2.267030 decision=-0.120805 weighted_decision=-0.006040 decision/pred=0.0027 beta=0.0500
+[DFCL train summary] {"batch_count": 1157, "cost_mse": 1.0816763937215714, "decision_loss": -0.08214320046320081, "decision_to_prediction_ratio": 0.0031408681401917703, "decision_weight": 0.05000000074505806, "elapsed_seconds": 314.12095189094543, "max_importance_weight": 2.998972277447594, "max_pair_policy_value": 0.08984219757783692, "mean_importance_weight": 0.9961080200834942, "mean_policy_entropy": 1.3854757724595461, "min_pair_policy_value": 0.07117209708931484, "outcome_mse": 0.31725993530314445, "policy_value": 0.08214320046320081, "prediction_loss": 1.3989363275114173, "total_loss": 1.3948291660952177, "weighted_decision_loss": -0.0041071600914597125}
+[Epoch 3 train_eval] Batch 100: 204800 samples, 16106 samples/sec
+[Epoch 3 train_eval] Batch 200: 409600 samples, 16246 samples/sec
+[Epoch 3 train_eval] Batch 300: 614400 samples, 16396 samples/sec
+[Epoch 3 train_eval] Batch 400: 819200 samples, 16362 samples/sec
+[Epoch 3 train_eval] Batch 500: 1024000 samples, 16320 samples/sec
+[Epoch 3 train_eval] Batch 600: 1228800 samples, 16300 samples/sec
+[Epoch 3 train_eval] Batch 700: 1433600 samples, 16285 samples/sec
+[Epoch 3 train_eval] Batch 800: 1638400 samples, 16313 samples/sec
+[Epoch 3 train_eval] Batch 900: 1843200 samples, 16343 samples/sec
+[Epoch 3 train_eval] Batch 1000: 2048000 samples, 16367 samples/sec
+[Epoch 3 train_eval] Batch 1100: 2252800 samples, 16404 samples/sec
+
+======================================================================
+[Epoch 3 train_eval] Epoch Summary
+======================================================================
+Total batches: 1157, Total time: 144.32s
+Throughput: 16419 samples/sec
+======================================================================
+
+[1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157]
+
+======================================================================
+[Epoch 3 train_eval] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_train_eval_predict_delta_cvr_1: 1.0536958893945245
+auuc_train_eval_predict_delta_cvr_2: 1.0380924311281285
+auuc_train_eval_predict_delta_cvr_3: 0.9778059162365904
+auuc_train_eval_predict_delta_cvr_4: 0.9777792220926935
+mean_auuc_train_eval: 1.0118433647129843
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_train_eval_predict_cost_7d_1: 0.8447503475737147
+  auc_train_eval_predict_cost_7d_2: 0.8442199309737715
+  auc_train_eval_predict_cost_7d_3: 0.7875834890322416
+  auc_train_eval_predict_cost_7d_4: 0.8033048059375043
+[2026-11-10 11:47:58] [Epoch 3 train_eval] 指标评估完成
+======================================================================
+
+[train policy by C/lambda] [{"lambda": 0.2105789408, "target_cac": 3.5, "hard": {"outcome": 0.07786214470373884, "cost": 0.1238197306737819, "delta_outcome": 0.03131972290880295, "delta_cost": 0.1238197306737819, "incremental_cac": 3.9534107959486517, "incremental_utility": 0.02832935444037496, "mean_weight": 0.9932564091867645, "effective_sample_size": 467316.0634725271, "action_share": {"0": 0.2265098333286888, "1": 0.6927736075467811, "2": 0.010475541447423423, "3": 0.0, "4": 0.07024101767710673}}, "soft": {"outcome": 0.06977570210454696, "cost": 0.1433549836474501, "delta_outcome": 0.023233280309611075, "delta_cost": 0.1433549836474501, "incremental_cac": 6.170242933286844, "incremental_utility": 0.010169278150905597, "mean_weight": 0.9962352854055265, "effective_sample_size": 1531002.7933234212, "action_share": {"0": 0.24604643393657744, "1": 0.2531844019026599, "2": 0.2505711969325477, "3": 0.0, "4": 0.2501979672282153}}}, {"lambda": 0.0785315172, "target_cac": 5.0, "hard": {"outcome": 0.08118569235621145, "cost": 0.20009350856743635, "delta_outcome": 0.034643270561275565, "delta_cost": 0.20009350856743635, "incremental_cac": 5.775826165532476, "incremental_utility": 0.03253256674133891, "mean_weight": 0.988558019489071, "effective_sample_size": 331518.13288732746, "action_share": {"0": 0.1371700584451611, "1": 0.17527003758696896, "2": 0.1912835557221959, "3": 0.0, "4": 0.496276348245674}}, "soft": {"outcome": 0.07025880482702081, "cost": 0.14764307430125392, "delta_outcome": 0.02371638303208492, "delta_cost": 0.14764307430125392, "incremental_cac": 6.225362193784511, "incremental_utility": 0.02143416611316494, "mean_weight": 0.9962400960263267, "effective_sample_size": 1518440.2265493758, "action_share": {"0": 0.24324703045887858, "1": 0.25152539753974257, "2": 0.2512747744528581, "3": 0.0, "4": 0.25395279754852085}}}, {"lambda": 0.0591558529, "target_cac": 5.6, "hard": {"outcome": 0.0824622979523932, "cost": 0.21309432898314165, "delta_outcome": 0.03591987615745731, "delta_cost": 0.21309432898314165, "incremental_cac": 5.932490636911655, "incremental_utility": 0.035213376475184244, "mean_weight": 0.9893250266269312, "effective_sample_size": 313552.2289696226, "action_share": {"0": 0.12163957212838851, "1": 0.06431078875211432, "2": 0.18701733763332987, "3": 0.0, "4": 0.6270323014861673}}, "soft": {"outcome": 0.07029713295951044, "cost": 0.14813143687667826, "delta_outcome": 0.023754711164574553, "delta_cost": 0.14813143687667826, "incremental_cac": 6.235876153172805, "incremental_utility": 0.022861158791100074, "mean_weight": 0.9962375863448485, "effective_sample_size": 1516840.3127583081, "action_share": {"0": 0.24291051030870076, "1": 0.2512786552036538, "2": 0.25135906582533324, "3": 0.0, "4": 0.2544517686623121}}}, {"lambda": 0.0084450788, "target_cac": 6.3, "hard": {"outcome": 0.08515537386894735, "cost": 0.2354528196966132, "delta_outcome": 0.03861295207401146, "delta_cost": 0.2354528196966132, "incremental_cac": 6.097767900400583, "incremental_utility": 0.03867889782267497, "mean_weight": 0.9868562236925836, "effective_sample_size": 296185.9251221651, "action_share": {"0": 0.08417673897788103, "1": 0.0, "2": 0.08340405696059829, "3": 0.0, "4": 0.8324192040615207}}, "soft": {"outcome": 0.07010907252888046, "cost": 0.14815790228870565, "delta_outcome": 0.023566650733944573, "delta_cost": 0.14815790228870565, "incremental_cac": 6.286761065937309, "incremental_utility": 0.02356928557602526, "mean_weight": 0.9962039720086939, "effective_sample_size": 1516053.7653347985, "action_share": {"0": 0.2428063112674161, "1": 0.25060183135732683, "2": 0.251439297436294, "3": 0.0, "4": 0.2551525599389629}}}]
+[Epoch 3 val] Batch 100: 204800 samples, 16321 samples/sec
+[Epoch 3 val] Batch 200: 409600 samples, 16488 samples/sec
+
+======================================================================
+[Epoch 3 val] Epoch Summary
+======================================================================
+Total batches: 241, Total time: 30.11s
+Throughput: 16394 samples/sec
+======================================================================
+
+[241, 241, 241, 241, 241, 241, 241, 241, 241, 241, 241]
+
+======================================================================
+[Epoch 3 val] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_val_predict_delta_cvr_1: 0.923916275649667
+auuc_val_predict_delta_cvr_2: 0.9272050267007172
+auuc_val_predict_delta_cvr_3: 0.9047331126933679
+auuc_val_predict_delta_cvr_4: 0.8682084005210882
+mean_auuc_val: 0.90601570389121
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_val_predict_cost_7d_1: 0.846329103013755
+  auc_val_predict_cost_7d_2: 0.8453924529367478
+  auc_val_predict_cost_7d_3: 0.7848903507620676
+  auc_val_predict_cost_7d_4: 0.805042264179095
+[2026-11-10 11:48:40] [Epoch 3 val] 指标评估完成
+======================================================================
+
+[valid policy by C/lambda] [{"lambda": 0.2105789408, "target_cac": 3.5, "hard": {"outcome": 0.06532039329958314, "cost": 0.10205688553730062, "delta_outcome": 0.023271806197193316, "delta_cost": 0.10205688553730062, "incremental_cac": 4.385430364644801, "incremental_utility": 0.018932708387679166, "mean_weight": 0.9949446050808899, "effective_sample_size": 96059.39511042331, "action_share": {"0": 0.20554905606436322, "1": 0.716359050366889, "2": 0.010630554277059454, "3": 0.0, "4": 0.06746133929168838}}, "soft": {"outcome": 0.06186886224776276, "cost": 0.1323149103364059, "delta_outcome": 0.019820275145372934, "delta_cost": 0.1323149103364059, "incremental_cac": 6.6757352945877235, "incremental_utility": 0.006565605387355799, "mean_weight": 0.994633265500046, "effective_sample_size": 318294.9656786876, "action_share": {"0": 0.24527904535142622, "1": 0.25348177598382376, "2": 0.2509111216632916, "3": 0.0, "4": 0.2503280570014583}}}, {"lambda": 0.0785315172, "target_cac": 5.0, "hard": {"outcome": 0.06746387949540944, "cost": 0.17956946224566453, "delta_outcome": 0.025415292393019616, "delta_cost": 0.17956946224566453, "incremental_cac": 7.065410047967176, "incremental_utility": 0.021292937438606704, "mean_weight": 0.983138932032134, "effective_sample_size": 67909.49652888314, "action_share": {"0": 0.12202530002980529, "1": 0.18181025585917304, "2": 0.19767599822384788, "3": 0.0, "4": 0.4984884458871738}}, "soft": {"outcome": 0.06208855577722103, "cost": 0.1348200885669949, "delta_outcome": 0.020039968674831203, "delta_cost": 0.1348200885669949, "incremental_cac": 6.727559845755621, "incremental_utility": 0.01732118829400156, "mean_weight": 0.9946385981477284, "effective_sample_size": 315820.4658071164, "action_share": {"0": 0.24264689690343783, "1": 0.2517644585453458, "2": 0.2515601854172055, "3": 0.0, "4": 0.25402845913401106}}}, {"lambda": 0.0591558529, "target_cac": 5.6, "hard": {"outcome": 0.06878330721029738, "cost": 0.194943586955844, "delta_outcome": 0.026734720107907554, "delta_cost": 0.194943586955844, "incremental_cac": 7.291775869319233, "incremental_utility": 0.024059150906295176, "mean_weight": 0.9819773632544961, "effective_sample_size": 64079.45226136282, "action_share": {"0": 0.10751397503249183, "1": 0.06601770880432116, "2": 0.19312612910355006, "3": 0.0, "4": 0.633342187059637}}, "soft": {"outcome": 0.0621105179596196, "cost": 0.1351234629135071, "delta_outcome": 0.02006193085722978, "delta_cost": 0.1351234629135071, "incremental_cac": 6.735316948059975, "incremental_utility": 0.018714558693589182, "mean_weight": 0.9946385051657128, "effective_sample_size": 315507.3541511261, "action_share": {"0": 0.2423386049266417, "1": 0.2515077173668025, "2": 0.2516344920166527, "3": 0.0, "4": 0.2545191856899032}}}, {"lambda": 0.0084450788, "target_cac": 6.3, "hard": {"outcome": 0.0738878911744179, "cost": 0.21761793856546108, "delta_outcome": 0.03183930407202807, "delta_cost": 0.21761793856546108, "incremental_cac": 6.834883641713952, "incremental_utility": 0.031695481653049445, "mean_weight": 0.9834336400879722, "effective_sample_size": 60901.47674330145, "action_share": {"0": 0.07282020920476641, "1": 0.0, "2": 0.08461053404190177, "3": 0.0, "4": 0.8425692567533318}}, "soft": {"outcome": 0.062069475881084815, "cost": 0.1352835502047187, "delta_outcome": 0.02002088877869499, "delta_cost": 0.1352835502047187, "incremental_cac": 6.757120110905325, "incremental_utility": 0.01994359983217971, "mean_weight": 0.9946289062467396, "effective_sample_size": 315386.8762703886, "action_share": {"0": 0.24235743570855628, "1": 0.2507862321463045, "2": 0.2516639247823581, "3": 0.0, "4": 0.25519240736278115}}}]
+early_stop_metric=mean_auuc, value=0.90601570389121
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Epoch 3 model saved to: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_dfcl_01/v8_pl_multi_c_lambda_b005_epoch3
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Best model updated at epoch 3
+
+[2026-11-10 11:49:19] ========== Epoch 4 开始 ==========
+[Epoch 4 train] batch=100 samples/sec=7574 total=1.682350 pred=1.687338 decision=-0.099753 weighted_decision=-0.004988 decision/pred=0.0030 beta=0.0500
+[Epoch 4 train] batch=200 samples/sec=7485 total=1.170575 pred=1.175221 decision=-0.092919 weighted_decision=-0.004646 decision/pred=0.0040 beta=0.0500
+[Epoch 4 train] batch=300 samples/sec=7618 total=2.150604 pred=2.158225 decision=-0.152423 weighted_decision=-0.007621 decision/pred=0.0035 beta=0.0500
+[Epoch 4 train] batch=400 samples/sec=7798 total=0.711751 pred=0.715377 decision=-0.072522 weighted_decision=-0.003626 decision/pred=0.0051 beta=0.0500
+[Epoch 4 train] batch=500 samples/sec=7855 total=1.405254 pred=1.410234 decision=-0.099597 weighted_decision=-0.004980 decision/pred=0.0035 beta=0.0500
+[Epoch 4 train] batch=600 samples/sec=7950 total=2.091013 pred=2.095394 decision=-0.087627 weighted_decision=-0.004381 decision/pred=0.0021 beta=0.0500
+[Epoch 4 train] batch=700 samples/sec=7956 total=1.774124 pred=1.779374 decision=-0.104994 weighted_decision=-0.005250 decision/pred=0.0030 beta=0.0500
+[Epoch 4 train] batch=800 samples/sec=7945 total=1.865728 pred=1.869113 decision=-0.067705 weighted_decision=-0.003385 decision/pred=0.0018 beta=0.0500
+[Epoch 4 train] batch=900 samples/sec=7904 total=1.392216 pred=1.395320 decision=-0.062074 weighted_decision=-0.003104 decision/pred=0.0022 beta=0.0500
+[Epoch 4 train] batch=1000 samples/sec=7908 total=0.904836 pred=0.910356 decision=-0.110399 weighted_decision=-0.005520 decision/pred=0.0061 beta=0.0500
+[Epoch 4 train] batch=1100 samples/sec=7911 total=2.467803 pred=2.472625 decision=-0.096438 weighted_decision=-0.004822 decision/pred=0.0020 beta=0.0500
+[DFCL train summary] {"batch_count": 1157, "cost_mse": 1.0159625618001358, "decision_loss": -0.08391155231689315, "decision_to_prediction_ratio": 0.003408950927579581, "decision_weight": 0.05000000074505806, "elapsed_seconds": 298.90568566322327, "max_importance_weight": 3.690987064803378, "max_pair_policy_value": 0.0917290169472002, "mean_importance_weight": 0.9961470195004521, "mean_policy_entropy": 1.3848158527059398, "min_pair_policy_value": 0.07274401023848724, "outcome_mse": 0.3110906041276383, "policy_value": 0.08391155231689315, "prediction_loss": 1.3270531662755107, "total_loss": 1.3228575890447523, "weighted_decision_loss": -0.004195577682534437}
+[Epoch 4 train_eval] Batch 100: 204800 samples, 15562 samples/sec
+[Epoch 4 train_eval] Batch 200: 409600 samples, 15798 samples/sec
+[Epoch 4 train_eval] Batch 300: 614400 samples, 15849 samples/sec
+[Epoch 4 train_eval] Batch 400: 819200 samples, 15849 samples/sec
+[Epoch 4 train_eval] Batch 500: 1024000 samples, 15971 samples/sec
+[Epoch 4 train_eval] Batch 600: 1228800 samples, 16032 samples/sec
+[Epoch 4 train_eval] Batch 700: 1433600 samples, 16056 samples/sec
+[Epoch 4 train_eval] Batch 800: 1638400 samples, 16096 samples/sec
+[Epoch 4 train_eval] Batch 900: 1843200 samples, 16096 samples/sec
+[Epoch 4 train_eval] Batch 1000: 2048000 samples, 16092 samples/sec
+[Epoch 4 train_eval] Batch 1100: 2252800 samples, 16063 samples/sec
+
+======================================================================
+[Epoch 4 train_eval] Epoch Summary
+======================================================================
+Total batches: 1157, Total time: 147.58s
+Throughput: 16056 samples/sec
+======================================================================
+
+[1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157]
+
+======================================================================
+[Epoch 4 train_eval] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_train_eval_predict_delta_cvr_1: 1.089466653264881
+auuc_train_eval_predict_delta_cvr_2: 1.067345255122282
+auuc_train_eval_predict_delta_cvr_3: 0.999652381294118
+auuc_train_eval_predict_delta_cvr_4: 1.017404061993162
+mean_auuc_train_eval: 1.0434670879186108
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_train_eval_predict_cost_7d_1: 0.83778880670793
+  auc_train_eval_predict_cost_7d_2: 0.8377519046592034
+  auc_train_eval_predict_cost_7d_3: 0.778500306480358
+  auc_train_eval_predict_cost_7d_4: 0.8008224575550417
+[2026-11-10 11:57:36] [Epoch 4 train_eval] 指标评估完成
+======================================================================
+
+[train policy by C/lambda] [{"lambda": 0.2105789408, "target_cac": 3.5, "hard": {"outcome": 0.07921733917804971, "cost": 0.13056198700826532, "delta_outcome": 0.03267491738311382, "delta_cost": 0.13056198700826532, "incremental_cac": 3.995786293119715, "incremental_utility": 0.02926358567659261, "mean_weight": 1.0088871344763606, "effective_sample_size": 628346.629585104, "action_share": {"0": 0.5947303930882538, "1": 0.29256063442682617, "2": 0.004676204011697477, "3": 0.0, "4": 0.10803276847322256}}, "soft": {"outcome": 0.07209391137497512, "cost": 0.1487944837752406, "delta_outcome": 0.02555148958003923, "delta_cost": 0.1487944837752406, "incremental_cac": 5.823319353227788, "incremental_utility": 0.013050624430460414, "mean_weight": 0.9964459475001748, "effective_sample_size": 1538634.945421223, "action_share": {"0": 0.2496714187743704, "1": 0.25116583531728004, "2": 0.24842218704019828, "3": 0.0, "4": 0.25074055886815144}}}, {"lambda": 0.0785315172, "target_cac": 5.0, "hard": {"outcome": 0.08297539209512439, "cost": 0.19426031419414774, "delta_outcome": 0.0364329703001885, "delta_cost": 0.19426031419414774, "incremental_cac": 5.3319922200563115, "incremental_utility": 0.03548309526365509, "mean_weight": 0.9980812378621781, "effective_sample_size": 447422.68114336574, "action_share": {"0": 0.44853768872652716, "1": 0.0914065937221064, "2": 0.038645923321232206, "3": 0.0, "4": 0.42140979423013425}}, "soft": {"outcome": 0.0725820402762151, "cost": 0.1528402295033981, "delta_outcome": 0.02603961848127922, "delta_cost": 0.1528402295033981, "incremental_cac": 5.8695264530576825, "incremental_utility": 0.024261497102401247, "mean_weight": 0.996469436506767, "effective_sample_size": 1530865.8252026376, "action_share": {"0": 0.24772001467878224, "1": 0.25063437320860243, "2": 0.2492962220257799, "3": 0.0, "4": 0.25234939008683527}}}, {"lambda": 0.0591558529, "target_cac": 5.6, "hard": {"outcome": 0.08585889706785159, "cost": 0.21877257071121695, "delta_outcome": 0.0393164752729157, "delta_cost": 0.21877257071121695, "incremental_cac": 5.564399382004744, "incremental_utility": 0.039399275176998205, "mean_weight": 0.9959112901398373, "effective_sample_size": 415474.4688445988, "action_share": {"0": 0.41620960203076035, "1": 0.023777494601781645, "2": 0.04209639187054072, "3": 0.0, "4": 0.5179165114969173}}, "soft": {"outcome": 0.07260493012454038, "cost": 0.15326768328526988, "delta_outcome": 0.026062508329604488, "delta_cost": 0.15326768328526988, "incremental_cac": 5.880772539117911, "incremental_utility": 0.02562962729298348, "mean_weight": 0.9964678416367287, "effective_sample_size": 1529864.8537314667, "action_share": {"0": 0.2474626232493033, "1": 0.2505542755032393, "2": 0.24942633177723075, "3": 0.0, "4": 0.2525567694702267}}}, {"lambda": 0.0084450788, "target_cac": 6.3, "hard": {"outcome": 0.08707171995630437, "cost": 0.23738955707775378, "delta_outcome": 0.040529298161368486, "delta_cost": 0.23738955707775378, "incremental_cac": 5.857233355795625, "incremental_utility": 0.040680845280642905, "mean_weight": 0.9894397247993328, "effective_sample_size": 371846.74354086566, "action_share": {"0": 0.32895353521023285, "1": 1.3511379537184583e-05, "2": 0.03210177108851896, "3": 0.0, "4": 0.638931182321711}}, "soft": {"outcome": 0.0722568984217857, "cost": 0.15296957680326986, "delta_outcome": 0.025714476626849815, "delta_cost": 0.15296957680326986, "incremental_cac": 5.948772709748501, "incremental_utility": 0.02579074941965493, "mean_weight": 0.9964251981872588, "effective_sample_size": 1529081.397137505, "action_share": {"0": 0.24708700334708278, "1": 0.2503203265073779, "2": 0.24980836291867778, "3": 0.0, "4": 0.2527843072268618}}}]
+[Epoch 4 val] Batch 100: 204800 samples, 15722 samples/sec
+[Epoch 4 val] Batch 200: 409600 samples, 15983 samples/sec
+
+======================================================================
+[Epoch 4 val] Epoch Summary
+======================================================================
+Total batches: 241, Total time: 31.02s
+Throughput: 15911 samples/sec
+======================================================================
+
+[241, 241, 241, 241, 241, 241, 241, 241, 241, 241, 241]
+
+======================================================================
+[Epoch 4 val] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_val_predict_delta_cvr_1: 0.918527107012459
+auuc_val_predict_delta_cvr_2: 0.8999136874985225
+auuc_val_predict_delta_cvr_3: 0.8909270262201059
+auuc_val_predict_delta_cvr_4: 0.8434913817616384
+mean_auuc_val: 0.8882148006231815
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_val_predict_cost_7d_1: 0.8397198252688611
+  auc_val_predict_cost_7d_2: 0.8391747613243362
+  auc_val_predict_cost_7d_3: 0.7765854961959457
+  auc_val_predict_cost_7d_4: 0.8024851813054763
+[2026-11-10 11:58:19] [Epoch 4 val] 指标评估完成
+======================================================================
+
+[valid policy by C/lambda] [{"lambda": 0.2105789408, "target_cac": 3.5, "hard": {"outcome": 0.06402594942771464, "cost": 0.0997168438716529, "delta_outcome": 0.021977362325324816, "delta_cost": 0.0997168438716529, "incremental_cac": 4.537252578156197, "incremental_utility": 0.017176988843069712, "mean_weight": 1.0063190770703578, "effective_sample_size": 129226.30271472454, "action_share": {"0": 0.5774521949468878, "1": 0.3128683842895696, "2": 0.004632999527575978, "3": 0.0, "4": 0.10504642123596668}}, "soft": {"outcome": 0.061713688953673726, "cost": 0.13153682883044573, "delta_outcome": 0.019665101851283902, "delta_cost": 0.13153682883044573, "incremental_cac": 6.688845540958026, "incremental_utility": 0.006459912874963929, "mean_weight": 0.9946261416196214, "effective_sample_size": 320172.0550196361, "action_share": {"0": 0.24882712099983303, "1": 0.25152358679937253, "2": 0.24877583904519832, "3": 0.0, "4": 0.25087345315559617}}}, {"lambda": 0.0785315172, "target_cac": 5.0, "hard": {"outcome": 0.06908797364475533, "cost": 0.17318164253284704, "delta_outcome": 0.027039386542365505, "delta_cost": 0.17318164253284704, "incremental_cac": 6.40479184916066, "incremental_utility": 0.024056389649719102, "mean_weight": 0.9998490340593755, "effective_sample_size": 91932.0985438894, "action_share": {"0": 0.4330161536574338, "1": 0.09684084176633867, "2": 0.03902060214800862, "3": 0.0, "4": 0.4311224024282189}}, "soft": {"outcome": 0.06177775179852179, "cost": 0.1328566367466384, "delta_outcome": 0.019729164696131965, "delta_cost": 0.1328566367466384, "incremental_cac": 6.734022387307954, "incremental_utility": 0.01704253762570878, "mean_weight": 0.9945993940716323, "effective_sample_size": 318772.4787053172, "action_share": {"0": 0.2470872654509757, "1": 0.2509281294965152, "2": 0.24958830133289278, "3": 0.0, "4": 0.2523963037196162}}}, {"lambda": 0.0591558529, "target_cac": 5.6, "hard": {"outcome": 0.07074917403408237, "cost": 0.19284146799264293, "delta_outcome": 0.02870058693169255, "delta_cost": 0.19284146799264293, "incremental_cac": 6.719077503592731, "incremental_utility": 0.026800608530678963, "mean_weight": 0.9950755020681363, "effective_sample_size": 85149.17662392592, "action_share": {"0": 0.4014326816044574, "1": 0.02449711172523981, "2": 0.04208020665002707, "3": 0.0, "4": 0.5319900000202757}}, "soft": {"outcome": 0.06178168622224726, "cost": 0.13301464663779033, "delta_outcome": 0.019733099119857433, "delta_cost": 0.13301464663779033, "incremental_cac": 6.740687097848588, "incremental_utility": 0.018401542779061104, "mean_weight": 0.99459516823274, "effective_sample_size": 318591.1613700883, "action_share": {"0": 0.24686558746415688, "1": 0.25083663756137015, "2": 0.24970692403606876, "3": 0.0, "4": 0.25259085093840433}}}, {"lambda": 0.0084450788, "target_cac": 6.3, "hard": {"outcome": 0.07340422493096585, "cost": 0.2117903355982799, "delta_outcome": 0.031355637828576026, "delta_cost": 0.2117903355982799, "incremental_cac": 6.754457898645083, "incremental_utility": 0.031235296998775596, "mean_weight": 0.9914460796225085, "effective_sample_size": 76551.39663881043, "action_share": {"0": 0.3155123367551972, "1": 8.110283636894491e-06, "2": 0.0321349713402852, "3": 0.0, "4": 0.6523445816208807}}, "soft": {"outcome": 0.061732563756663125, "cost": 0.13305577238297425, "delta_outcome": 0.0196839766542733, "delta_cost": 0.13305577238297425, "incremental_cac": 6.759598160470713, "incremental_utility": 0.019607576395543218, "mean_weight": 0.9945796910840439, "effective_sample_size": 318445.20414667117, "action_share": {"0": 0.24663857040048445, "1": 0.25055101502868965, "2": 0.2500310455880088, "3": 0.0, "4": 0.2527793689828168}}}]
+early_stop_metric=mean_auuc, value=0.8882148006231815
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Epoch 4 model saved to: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_dfcl_01/v8_pl_multi_c_lambda_b005_epoch4
+
+[2026-11-10 11:58:50] ========== Epoch 5 开始 ==========
+[Epoch 5 train] batch=100 samples/sec=7945 total=0.595320 pred=0.597719 decision=-0.047994 weighted_decision=-0.002400 decision/pred=0.0040 beta=0.0500
+[Epoch 5 train] batch=200 samples/sec=7965 total=0.781281 pred=0.784116 decision=-0.056695 weighted_decision=-0.002835 decision/pred=0.0036 beta=0.0500
+[Epoch 5 train] batch=300 samples/sec=8001 total=1.885057 pred=1.889878 decision=-0.096416 weighted_decision=-0.004821 decision/pred=0.0026 beta=0.0500
+[Epoch 5 train] batch=400 samples/sec=8069 total=1.222837 pred=1.228556 decision=-0.114376 weighted_decision=-0.005719 decision/pred=0.0047 beta=0.0500
+[Epoch 5 train] batch=500 samples/sec=8146 total=1.478566 pred=1.483722 decision=-0.103124 weighted_decision=-0.005156 decision/pred=0.0035 beta=0.0500
+[Epoch 5 train] batch=600 samples/sec=8207 total=0.978268 pred=0.982312 decision=-0.080872 weighted_decision=-0.004044 decision/pred=0.0041 beta=0.0500
+[Epoch 5 train] batch=700 samples/sec=8222 total=1.602810 pred=1.608408 decision=-0.111966 weighted_decision=-0.005598 decision/pred=0.0035 beta=0.0500
+[Epoch 5 train] batch=800 samples/sec=8274 total=1.303082 pred=1.306743 decision=-0.073229 weighted_decision=-0.003661 decision/pred=0.0028 beta=0.0500
+[Epoch 5 train] batch=900 samples/sec=8284 total=1.332057 pred=1.335535 decision=-0.069549 weighted_decision=-0.003477 decision/pred=0.0026 beta=0.0500
+[Epoch 5 train] batch=1000 samples/sec=8321 total=0.956516 pred=0.961870 decision=-0.107081 weighted_decision=-0.005354 decision/pred=0.0056 beta=0.0500
+[Epoch 5 train] batch=1100 samples/sec=8311 total=0.664421 pred=0.667934 decision=-0.070262 weighted_decision=-0.003513 decision/pred=0.0053 beta=0.0500
+[DFCL train summary] {"batch_count": 1157, "cost_mse": 0.9071475929204719, "decision_loss": -0.08766515175960861, "decision_to_prediction_ratio": 0.003940378416868131, "decision_weight": 0.05000000074505806, "elapsed_seconds": 285.51631116867065, "max_importance_weight": 4.27230727044075, "max_pair_policy_value": 0.0957928328946323, "mean_importance_weight": 0.9964570744138601, "mean_policy_entropy": 1.3840608829656549, "min_pair_policy_value": 0.07596958260709546, "outcome_mse": 0.3002594954872708, "policy_value": 0.08766515175960861, "prediction_loss": 1.2074070887361608, "total_loss": 1.2030238314703197, "weighted_decision_loss": -0.00438325766117015}
+[Epoch 5 train_eval] Batch 100: 204800 samples, 14656 samples/sec
+[Epoch 5 train_eval] Batch 200: 409600 samples, 15044 samples/sec
+[Epoch 5 train_eval] Batch 300: 614400 samples, 15383 samples/sec
+[Epoch 5 train_eval] Batch 400: 819200 samples, 15499 samples/sec
+[Epoch 5 train_eval] Batch 500: 1024000 samples, 15626 samples/sec
+[Epoch 5 train_eval] Batch 600: 1228800 samples, 15725 samples/sec
+[Epoch 5 train_eval] Batch 700: 1433600 samples, 15653 samples/sec
+[Epoch 5 train_eval] Batch 800: 1638400 samples, 15708 samples/sec
+[Epoch 5 train_eval] Batch 900: 1843200 samples, 15613 samples/sec
+[Epoch 5 train_eval] Batch 1000: 2048000 samples, 15625 samples/sec
+[Epoch 5 train_eval] Batch 1100: 2252800 samples, 15618 samples/sec
+
+======================================================================
+[Epoch 5 train_eval] Epoch Summary
+======================================================================
+Total batches: 1157, Total time: 151.55s
+Throughput: 15636 samples/sec
+======================================================================
+
+[1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157]
+
+======================================================================
+[Epoch 5 train_eval] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_train_eval_predict_delta_cvr_1: 1.1173360083752184
+auuc_train_eval_predict_delta_cvr_2: 1.0981742796812948
+auuc_train_eval_predict_delta_cvr_3: 1.0608238352247805
+auuc_train_eval_predict_delta_cvr_4: 1.0864282710108533
+mean_auuc_train_eval: 1.0906905985730366
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_train_eval_predict_cost_7d_1: 0.8406647025180168
+  auc_train_eval_predict_cost_7d_2: 0.8382023448893064
+  auc_train_eval_predict_cost_7d_3: 0.7808185130942752
+  auc_train_eval_predict_cost_7d_4: 0.796273746973428
+[2026-11-10 12:06:57] [Epoch 5 train_eval] 指标评估完成
+======================================================================
+
+[train policy by C/lambda] [{"lambda": 0.2105789408, "target_cac": 3.5, "hard": {"outcome": 0.08866999828824647, "cost": 0.15405791276636335, "delta_outcome": 0.04212757649331058, "delta_cost": 0.15405791276636335, "incremental_cac": 3.6569374644854338, "incremental_utility": 0.0407353559286241, "mean_weight": 0.9988967414938229, "effective_sample_size": 578407.61096449, "action_share": {"0": 0.4392469263722706, "1": 0.5447488445659343, "2": 0.007932868710769498, "3": 0.0, "4": 0.00807136035102564}}, "soft": {"outcome": 0.07642423136332312, "cost": 0.1594122919614739, "delta_outcome": 0.02988180956838723, "delta_cost": 0.1594122919614739, "incremental_cac": 5.3347603195397, "incremental_utility": 0.018336617304983704, "mean_weight": 0.997069431591049, "effective_sample_size": 1538827.923723703, "action_share": {"0": 0.24995183469871324, "1": 0.25382324523282035, "2": 0.25072479701784267, "3": 0.0, "4": 0.24550012305062363}}}, {"lambda": 0.0785315172, "target_cac": 5.0, "hard": {"outcome": 0.09066700578850342, "cost": 0.1884018818760202, "delta_outcome": 0.044124583993567536, "delta_cost": 0.1884018818760202, "incremental_cac": 4.269771289027571, "incremental_utility": 0.04665495100067695, "mean_weight": 0.9913387068700251, "effective_sample_size": 500080.46844339895, "action_share": {"0": 0.3117548157512285, "1": 0.6202318552728581, "2": 0.040574250519554766, "3": 0.0, "4": 0.027439078456358665}}, "soft": {"outcome": 0.0768613128017343, "cost": 0.16443547490505178, "delta_outcome": 0.030318891006798417, "delta_cost": 0.16443547490505178, "incremental_cac": 5.423531977742205, "incremental_utility": 0.029310466233928748, "mean_weight": 0.9969852165718084, "effective_sample_size": 1529491.2420472691, "action_share": {"0": 0.24759435158556367, "1": 0.252609149860056, "2": 0.2512436834358277, "3": 0.0, "4": 0.2485528151185524}}}, {"lambda": 0.0591558529, "target_cac": 5.6, "hard": {"outcome": 0.0908137019997972, "cost": 0.19577658300799133, "delta_outcome": 0.04427128020486131, "delta_cost": 0.19577658300799133, "incremental_cac": 4.422202884173511, "incremental_utility": 0.0473558193603393, "mean_weight": 0.9908765070254621, "effective_sample_size": 489324.8078933183, "action_share": {"0": 0.29796983077841593, "1": 0.616272176607242, "2": 0.052716758417378336, "3": 0.0, "4": 0.03304123419696382}}, "soft": {"outcome": 0.07685609510607241, "cost": 0.164963178853373, "delta_outcome": 0.030313673311136526, "delta_cost": 0.164963178853373, "incremental_cac": 5.441873611297693, "incremental_utility": 0.030597230484782592, "mean_weight": 0.9969659110614257, "effective_sample_size": 1528248.2032727706, "action_share": {"0": 0.247276905937551, "1": 0.2524146657047734, "2": 0.25130451817561716, "3": 0.0, "4": 0.2490039101820582}}}, {"lambda": 0.0084450788, "target_cac": 6.3, "hard": {"outcome": 0.09130901483069503, "cost": 0.2078593468893506, "delta_outcome": 0.044766593035759146, "delta_cost": 0.2078593468893506, "incremental_cac": 4.643179942760318, "incremental_utility": 0.0453929661284675, "mean_weight": 0.9884714522085448, "effective_sample_size": 459976.28631485224, "action_share": {"0": 0.2643049619696889, "1": 0.5877656991674457, "2": 0.07702668581904716, "3": 0.0, "4": 0.07090265304381825}}, "soft": {"outcome": 0.07624878574442423, "cost": 0.16448417068455076, "delta_outcome": 0.02970636394948834, "delta_cost": 0.16448417068455076, "incremental_cac": 5.537001127577709, "incremental_utility": 0.02989777944851858, "mean_weight": 0.9968683204429315, "effective_sample_size": 1526990.6046828525, "action_share": {"0": 0.24676005730968187, "1": 0.2517203737321829, "2": 0.2513464792168692, "3": 0.0, "4": 0.25017308974126634}}}]
+[Epoch 5 val] Batch 100: 204800 samples, 14860 samples/sec
+[Epoch 5 val] Batch 200: 409600 samples, 15547 samples/sec
+
+======================================================================
+[Epoch 5 val] Epoch Summary
+======================================================================
+Total batches: 241, Total time: 31.87s
+Throughput: 15489 samples/sec
+======================================================================
+
+[241, 241, 241, 241, 241, 241, 241, 241, 241, 241, 241]
+
+======================================================================
+[Epoch 5 val] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_val_predict_delta_cvr_1: 0.8757682825471342
+auuc_val_predict_delta_cvr_2: 0.917531468002835
+auuc_val_predict_delta_cvr_3: 0.8703162344468413
+auuc_val_predict_delta_cvr_4: 0.8320469878493654
+mean_auuc_val: 0.873915743211544
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_val_predict_cost_7d_1: 0.8419134038745123
+  auc_val_predict_cost_7d_2: 0.8393573431964639
+  auc_val_predict_cost_7d_3: 0.7783251434856941
+  auc_val_predict_cost_7d_4: 0.7964750243582276
+[2026-11-10 12:07:41] [Epoch 5 val] 指标评估完成
+======================================================================
+
+[valid policy by C/lambda] [{"lambda": 0.2105789408, "target_cac": 3.5, "hard": {"outcome": 0.06139722782405213, "cost": 0.08446373464142833, "delta_outcome": 0.019348640721662307, "delta_cost": 0.08446373464142833, "incremental_cac": 4.3653575388820265, "incremental_utility": 0.01582281388666395, "mean_weight": 0.9951334298352336, "effective_sample_size": 117494.14504418538, "action_share": {"0": 0.41155634315421097, "1": 0.5736322513539105, "2": 0.007727072735051226, "3": 0.0, "4": 0.007084332756827338}}, "soft": {"outcome": 0.06156528565714138, "cost": 0.1302704909010843, "delta_outcome": 0.019516698554751556, "delta_cost": 0.1302704909010843, "incremental_cac": 6.674822103524702, "incremental_utility": 0.006468796546808844, "mean_weight": 0.9945289103431605, "effective_sample_size": 320747.16992187686, "action_share": {"0": 0.24894870535207056, "1": 0.2543353815425872, "2": 0.2510731974567845, "3": 0.0, "4": 0.2456427156485578}}}, {"lambda": 0.0785315172, "target_cac": 5.0, "hard": {"outcome": 0.06168899132404218, "cost": 0.11507061229265936, "delta_outcome": 0.019640404221652356, "delta_cost": 0.11507061229265936, "incremental_cac": 5.85887189459171, "incremental_utility": 0.018315688162915067, "mean_weight": 0.9910344412803292, "effective_sample_size": 102436.49507460227, "action_share": {"0": 0.28998319143716256, "1": 0.6427460609366161, "2": 0.040851498679037555, "3": 0.0, "4": 0.026419248947183806}}, "soft": {"outcome": 0.06172455345136699, "cost": 0.13230578397523043, "delta_outcome": 0.019675966348977163, "delta_cost": 0.13230578397523043, "incremental_cac": 6.724233088663939, "incremental_utility": 0.017011709847873473, "mean_weight": 0.9945029695195411, "effective_sample_size": 318975.43242857687, "action_share": {"0": 0.24680957554692376, "1": 0.2530275630796073, "2": 0.25153622547314525, "3": 0.0, "4": 0.24862663590032388}}}, {"lambda": 0.0591558529, "target_cac": 5.6, "hard": {"outcome": 0.06331362436910215, "cost": 0.12366033827301023, "delta_outcome": 0.021265037266712326, "delta_cost": 0.12366033827301023, "incremental_cac": 5.815194994583177, "incremental_utility": 0.020994332418460746, "mean_weight": 0.9899966939590977, "effective_sample_size": 100216.80671641651, "action_share": {"0": 0.27691955206903474, "1": 0.6375412864126391, "2": 0.05364141597442017, "3": 0.0, "4": 0.031897745543906036}}, "soft": {"outcome": 0.06174260885034051, "cost": 0.13257204202282014, "delta_outcome": 0.019694021747950687, "delta_cost": 0.13257204202282014, "incremental_cac": 6.731588078834902, "incremental_utility": 0.018375702791170682, "mean_weight": 0.9944995765972506, "effective_sample_size": 318732.55454272183, "action_share": {"0": 0.24653136446212098, "1": 0.2528168889742865, "2": 0.2515855244975375, "3": 0.0, "4": 0.249066222066055}}}, {"lambda": 0.0084450788, "target_cac": 6.3, "hard": {"outcome": 0.06400780553265174, "cost": 0.13901817119536908, "delta_outcome": 0.02195921843026192, "delta_cost": 0.13901817119536908, "incremental_cac": 6.330743128989902, "incremental_utility": 0.02195351719907397, "mean_weight": 0.9880302059133204, "effective_sample_size": 94361.92771846503, "action_share": {"0": 0.2455023408306147, "1": 0.6045020184468402, "2": 0.07957607547429953, "3": 0.0, "4": 0.07041956524824565}}, "soft": {"outcome": 0.06173048460482827, "cost": 0.132917486129869, "delta_outcome": 0.01968189750243845, "delta_cost": 0.132917486129869, "incremental_cac": 6.75328616630594, "incremental_utility": 0.019606554462825977, "mean_weight": 0.9944944087313925, "effective_sample_size": 318420.7045334723, "action_share": {"0": 0.2461934355372681, "1": 0.2520546632805671, "2": 0.25156085092348573, "3": 0.0, "4": 0.250191050258679}}}]
+early_stop_metric=mean_auuc, value=0.873915743211544
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Epoch 5 model saved to: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_dfcl_01/v8_pl_multi_c_lambda_b005_epoch5
+Early stopping at epoch 5; best epoch=3
+Best model: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_dfcl_01/v8_pl_multi_c_lambda_b005, best epoch=3
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+[ test] Batch 100: 204800 samples, 15563 samples/sec
+[ test] Batch 200: 409600 samples, 15757 samples/sec
+[ test] Batch 300: 614400 samples, 15697 samples/sec
+[ test] Batch 400: 819200 samples, 15748 samples/sec
+
+======================================================================
+[ test] Epoch Summary
+======================================================================
+Total batches: 449, Total time: 58.27s
+Throughput: 15781 samples/sec
+======================================================================
+
+[449, 449, 449, 449, 449, 449, 449, 449, 449, 449, 449]
+
+======================================================================
+[ test] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_test_predict_delta_cvr_1: 0.9703763521215022
+auuc_test_predict_delta_cvr_2: 0.9413867059279066
+auuc_test_predict_delta_cvr_3: 0.8830687138156776
+auuc_test_predict_delta_cvr_4: 0.8798644438376653
+mean_auuc_test: 0.918674053925688
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_test_predict_cost_7d_1: 0.8489338586996442
+  auc_test_predict_cost_7d_2: 0.8486534180928732
+  auc_test_predict_cost_7d_3: 0.7833494685120047
+  auc_test_predict_cost_7d_4: 0.8118026029100784
+[2026-11-10 12:09:37] [ test] 指标评估完成
+======================================================================
+
+test_mean_auuc: 0.918674053925688
+[test policy by C/lambda] [{"lambda": 0.2105789408, "target_cac": 3.5, "hard": {"outcome": 0.056638655779133025, "cost": 0.07966678064193311, "delta_outcome": 0.01719146282499899, "delta_cost": 0.07966678064193311, "incremental_cac": 4.634089690499493, "incremental_utility": 0.013085876654192793, "mean_weight": 0.9984646262478438, "effective_sample_size": 180284.36003938748, "action_share": {"0": 0.20988377282256362, "1": 0.7138697619944314, "2": 0.010815070565723105, "3": 0.0, "4": 0.06543139461728191}}, "soft": {"outcome": 0.05377916969826796, "cost": 0.10503095920736803, "delta_outcome": 0.014331976744133924, "delta_cost": 0.10503095920736803, "incremental_cac": 7.328434945330008, "incremental_utility": 0.0027777122912631957, "mean_weight": 0.9971604595788464, "effective_sample_size": 594496.8951917534, "action_share": {"0": 0.24574111364851992, "1": 0.25334199759440074, "2": 0.250841343907885, "3": 0.0, "4": 0.2500755448491944}}}, {"lambda": 0.0785315172, "target_cac": 5.0, "hard": {"outcome": 0.06050926169427141, "cost": 0.14315293253353303, "delta_outcome": 0.021062068740137378, "delta_cost": 0.14315293253353303, "incremental_cac": 6.796717563680277, "incremental_utility": 0.018090232824318195, "mean_weight": 0.9938144708264959, "effective_sample_size": 128009.36401531863, "action_share": {"0": 0.12250549134772586, "1": 0.18511556320873218, "2": 0.19059493772844333, "3": 0.0, "4": 0.5017840077150987}}, "soft": {"outcome": 0.05390559231176127, "cost": 0.10694549568564468, "delta_outcome": 0.014458399357627237, "delta_cost": 0.10694549568564468, "incremental_cac": 7.396772840503105, "incremental_utility": 0.011737007512917366, "mean_weight": 0.9971809145876879, "effective_sample_size": 590194.9178750591, "action_share": {"0": 0.2432597786824263, "1": 0.2517570134173867, "2": 0.25146735537073056, "3": 0.0, "4": 0.2535158525294564}}}, {"lambda": 0.0591558529, "target_cac": 5.6, "hard": {"outcome": 0.06210213215469455, "cost": 0.15609466128787022, "delta_outcome": 0.02265493920056052, "delta_cost": 0.15609466128787022, "incremental_cac": 6.890094027884577, "incremental_utility": 0.020925990983458036, "mean_weight": 0.9905944094286404, "effective_sample_size": 120482.28719908648, "action_share": {"0": 0.10720046847890212, "1": 0.06818305508327908, "2": 0.18805444107985259, "3": 0.0, "4": 0.6365620353579662}}, "soft": {"outcome": 0.05391728340705122, "cost": 0.10717800566574774, "delta_outcome": 0.014470090452917188, "delta_cost": 0.10717800566574774, "incremental_cac": 7.406864940788295, "incremental_utility": 0.012923431152420643, "mean_weight": 0.9971813310350176, "effective_sample_size": 589649.5500580748, "action_share": {"0": 0.24296803632799627, "1": 0.2515183281016711, "2": 0.25153942796913653, "3": 0.0, "4": 0.25397420760119604}}}, {"lambda": 0.0084450788, "target_cac": 6.3, "hard": {"outcome": 0.0627822867069259, "cost": 0.17429428400574484, "delta_outcome": 0.023335093752791865, "delta_cost": 0.17429428400574484, "incremental_cac": 7.469191504100637, "incremental_utility": 0.023104685034924376, "mean_weight": 0.9880851616977149, "effective_sample_size": 113822.37328822853, "action_share": {"0": 0.07098043142727148, "1": 0.0, "2": 0.08573904070672393, "3": 0.0, "4": 0.8432805278660046}}, "soft": {"outcome": 0.05387648203453913, "cost": 0.10729855827739213, "delta_outcome": 0.014429289080405097, "delta_cost": 0.10729855827739213, "incremental_cac": 7.436163880249862, "incremental_utility": 0.014290840145491732, "mean_weight": 0.997157836195299, "effective_sample_size": 589397.7426151962, "action_share": {"0": 0.24297133901443094, "1": 0.2508322457359967, "2": 0.25156736689480846, "3": 0.0, "4": 0.2546290483547639}}}]
+
+======================================================================
+[test original EUEN diagnostics] PCOC / Cal-N
+======================================================================
+
+============================================================
+PCOC指标计算结果
+============================================================
+  PCOC: 2.1983
+  PCOC偏离度: 1.198284
+============================================================
+
+
+============================================================
+Cal-N指标计算结果
+============================================================
+  分桶数: 10
+  有效桶数: 10
+  Cal-N (对称误差RMS): 1.918722
+============================================================
+
+
+============================================================
+PCOC指标计算结果
+============================================================
+  PCOC: 1.9579
+  PCOC偏离度: 0.957859
+============================================================
+
+
+============================================================
+Cal-N指标计算结果
+============================================================
+  分桶数: 10
+  有效桶数: 10
+  Cal-N (对称误差RMS): 4.041696
+============================================================
+
+
+============================================================
+PCOC指标计算结果
+============================================================
+  PCOC: 1.9323
+  PCOC偏离度: 0.932315
+============================================================
+
+
+============================================================
+Cal-N指标计算结果
+============================================================
+  分桶数: 10
+  有效桶数: 10
+  Cal-N (对称误差RMS): 1.867647
+============================================================
+
+
+============================================================
+PCOC指标计算结果
+============================================================
+  PCOC: 1.9920
+  PCOC偏离度: 0.991972
+============================================================
+
+
+============================================================
+Cal-N指标计算结果
+============================================================
+  分桶数: 10
+  有效桶数: 10
+  Cal-N (对称误差RMS): 2.232034
+============================================================
+
+[test original EUEN diagnostics summary] [{"treatment": 1, "control": 0, "pred_col": "predict_delta_cvr_1", "pcoc": 2.198284183484991, "predicted_uplift": 0.03276430815458298, "actual_uplift": 0.014904491603374481, "cal_n": 1.9187221710007674}, {"treatment": 2, "control": 0, "pred_col": "predict_delta_cvr_2", "pcoc": 1.957859312016283, "predicted_uplift": 0.03592010587453842, "actual_uplift": 0.018346622586250305, "cal_n": 4.041695880533259}, {"treatment": 3, "control": 0, "pred_col": "predict_delta_cvr_3", "pcoc": 1.932315392344334, "predicted_uplift": 0.04289988428354263, "actual_uplift": 0.022201284766197205, "cal_n": 1.8676472168213758}, {"treatment": 4, "control": 0, "pred_col": "predict_delta_cvr_4", "pcoc": 1.991972442908355, "predicted_uplift": 0.04684028401970863, "actual_uplift": 0.023514524102211, "cal_n": 2.2320340024841787}]
+======================================================================
+
+[ curve_train] Batch 100: 204800 samples, 15532 samples/sec
+[ curve_train] Batch 200: 409600 samples, 15888 samples/sec
+[ curve_train] Batch 300: 614400 samples, 16033 samples/sec
+[ curve_train] Batch 400: 819200 samples, 16234 samples/sec
+[ curve_train] Batch 500: 1024000 samples, 16138 samples/sec
+[ curve_train] Batch 600: 1228800 samples, 16055 samples/sec
+[ curve_train] Batch 700: 1433600 samples, 15930 samples/sec
+[ curve_train] Batch 800: 1638400 samples, 15892 samples/sec
+[ curve_train] Batch 900: 1843200 samples, 15891 samples/sec
+[ curve_train] Batch 1000: 2048000 samples, 15945 samples/sec
+[ curve_train] Batch 1100: 2252800 samples, 15990 samples/sec
+
+======================================================================
+[ curve_train] Epoch Summary
+======================================================================
+Total batches: 1157, Total time: 148.11s
+Throughput: 15999 samples/sec
+======================================================================
+
+[1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157, 1157]
+[ curve_valid] Batch 100: 204800 samples, 16333 samples/sec
+[ curve_valid] Batch 200: 409600 samples, 16073 samples/sec
+
+======================================================================
+[ curve_valid] Epoch Summary
+======================================================================
+Total batches: 241, Total time: 30.79s
+Throughput: 16029 samples/sec
+======================================================================
+
+[241, 241, 241, 241, 241, 241, 241, 241, 241, 241, 241]
+[policy curve row] {"C": 3.5, "action_share": {"0": 0.20017193801310215, "1": 0.7068416325189932, "2": 0.01302308794994333, "3": 0.0, "4": 0.07996334151796124}, "alpha": 0.11716183535202895, "lambda": 0.19860174105232453, "model": "D1_DFCL_PL", "posterior_cac": 4.431665490486929, "posterior_delta_cost": 0.10438998853643291, "posterior_delta_outcome": 0.023555475646913744, "posterior_ess": 94907.05857326744, "split": "valid", "train_constraint_residual": 0.36604095809161663, "train_predicted_cac": 3.5000034183841424}
+[policy curve row] {"C": 3.6, "action_share": {"0": 0.18829848276868863, "1": 0.6756048750914941, "2": 0.021169867863203847, "3": 0.0, "4": 0.1149267742766134}, "alpha": 0.10784462190486598, "lambda": 0.17628601825309592, "model": "D1_DFCL_PL", "posterior_cac": 4.63495739409732, "posterior_delta_cost": 0.11169018411465119, "posterior_delta_outcome": 0.024097348609264484, "posterior_ess": 91943.45097856973, "split": "valid", "train_constraint_residual": -0.007280497637111694, "train_predicted_cac": 3.5999999332665915}
+[policy curve row] {"C": 3.7, "action_share": {"0": 0.17900815286262597, "1": 0.6402927001364556, "2": 0.031897745543906036, "3": 0.0, "4": 0.14880140145701246}, "alpha": 0.10054096491378704, "lambda": 0.16009747817803718, "model": "D1_DFCL_PL", "posterior_cac": 4.961937578991348, "posterior_delta_cost": 0.11734942713526482, "posterior_delta_outcome": 0.023649920069957704, "posterior_ess": 89247.0456457533, "split": "valid", "train_constraint_residual": 0.1510285788681358, "train_predicted_cac": 3.700001361306488}
+[policy curve row] {"C": 3.8, "action_share": {"0": 0.17157305033850295, "1": 0.6024845853921627, "2": 0.0458677091084568, "3": 0.0, "4": 0.18007465516087762}, "alpha": 0.09468776048995886, "lambda": 0.14790652253750963, "model": "D1_DFCL_PL", "posterior_cac": 5.190290899956339, "posterior_delta_cost": 0.12199113168816644, "posterior_delta_outcome": 0.023503717621914534, "posterior_ess": 86584.10204018862, "split": "valid", "train_constraint_residual": -0.8892719952855259, "train_predicted_cac": 3.799992106730883}
+[policy curve row] {"C": 3.9, "action_share": {"0": 0.16559982643993018, "1": 0.563346384131419, "2": 0.06276751263683569, "3": 0.0, "4": 0.2082862767918151}, "alpha": 0.08998080438774639, "lambda": 0.13862931617381413, "model": "D1_DFCL_PL", "posterior_cac": 5.570385931307113, "posterior_delta_cost": 0.12830280036599298, "posterior_delta_outcome": 0.023033018169332876, "posterior_ess": 84359.10771246433, "split": "valid", "train_constraint_residual": 0.02219084824901074, "train_predicted_cac": 3.9000001941705755}
+[policy curve row] {"C": 4.0, "action_share": {"0": 0.16063025014142307, "1": 0.5233809339397122, "2": 0.08302497359088891, "3": 0.0, "4": 0.23296384232797582}, "alpha": 0.08616923419067413, "lambda": 0.13149122779991462, "model": "D1_DFCL_PL", "posterior_cac": 5.637111930729402, "posterior_delta_cost": 0.1378682882228207, "posterior_delta_outcome": 0.024457255757378858, "posterior_ess": 82217.95514464368, "split": "valid", "train_constraint_residual": -0.09004151169210672, "train_predicted_cac": 3.9999992226933023}
+[policy curve row] {"C": 4.1, "action_share": {"0": 0.15641087507932872, "1": 0.4825578212534038, "2": 0.10526742646507205, "3": 0.0, "4": 0.25576387720219546}, "alpha": 0.0828878415365003, "lambda": 0.12555722916824413, "model": "D1_DFCL_PL", "posterior_cac": 5.849073423855463, "posterior_delta_cost": 0.14399836739388988, "posterior_delta_outcome": 0.024619004919068398, "posterior_ess": 80282.2446497972, "split": "valid", "train_constraint_residual": -0.9062085209880024, "train_predicted_cac": 4.099992276765467}
+[policy curve row] {"C": 4.2, "action_share": {"0": 0.15224421686087417, "1": 0.44002749386152906, "2": 0.12857638163750681, "3": 0.0, "4": 0.27915190764008996}, "alpha": 0.0797201460129063, "lambda": 0.1198483100869343, "model": "D1_DFCL_PL", "posterior_cac": 6.24490492896339, "posterior_delta_cost": 0.15128531672095905, "posterior_delta_outcome": 0.024225399496365325, "posterior_ess": 78282.13743065913, "split": "valid", "train_constraint_residual": 0.07747146021574736, "train_predicted_cac": 4.200000652203004}
+[policy curve row] {"C": 4.3, "action_share": {"0": 0.14785655341331425, "1": 0.3942672460112611, "2": 0.15192588822812605, "3": 0.0, "4": 0.3059503123472986}, "alpha": 0.07627310015812193, "lambda": 0.11349730172553006, "model": "D1_DFCL_PL", "posterior_cac": 6.4266815963933706, "posterior_delta_cost": 0.15637679416134911, "posterior_delta_outcome": 0.024332432191616148, "posterior_ess": 76179.44412020489, "split": "valid", "train_constraint_residual": 0.2095135694835335, "train_predicted_cac": 4.300001743342678}
+[policy curve row] {"C": 4.4, "action_share": {"0": 0.14253417977660224, "1": 0.344678944284379, "2": 0.17226850716036668, "3": 0.0, "4": 0.3405183687786521}, "alpha": 0.07210550004517247, "lambda": 0.10561259577447663, "model": "D1_DFCL_PL", "posterior_cac": 6.781258266514296, "posterior_delta_cost": 0.15854079558334874, "posterior_delta_outcome": 0.02337925932805416, "posterior_ess": 74034.58602728532, "split": "valid", "train_constraint_residual": -0.20787464850582182, "train_predicted_cac": 4.399998289169644}
+[policy curve row] {"C": 4.5, "action_share": {"0": 0.13561610783433123, "1": 0.2899446675898873, "2": 0.18644731052856747, "3": 0.0, "4": 0.387991914047214}, "alpha": 0.06689486013385404, "lambda": 0.09570448035892452, "model": "D1_DFCL_PL", "posterior_cac": 6.869902245970861, "posterior_delta_cost": 0.16561739085089885, "posterior_delta_outcome": 0.02410767794374833, "posterior_ess": 71906.91964776361, "split": "valid", "train_constraint_residual": -0.08824228076264262, "train_predicted_cac": 4.499999281039202}
+[policy curve row] {"C": 4.6, "action_share": {"0": 0.1284729755211364, "1": 0.23489206226264747, "2": 0.19385199948905213, "3": 0.0, "4": 0.442782962727164}, "alpha": 0.06146844450897035, "lambda": 0.08570074549586387, "model": "D1_DFCL_PL", "posterior_cac": 7.013672109142764, "posterior_delta_cost": 0.17204621068598763, "posterior_delta_outcome": 0.024530118889035966, "posterior_ess": 69756.46997635372, "split": "valid", "train_constraint_residual": -0.01077594340313226, "train_predicted_cac": 4.599999912994389}
+[policy curve row] {"C": 4.7, "action_share": {"0": 0.12207598930253588, "1": 0.18221982518283622, "2": 0.19765572251475566, "3": 0.0, "4": 0.49804846299987227}, "alpha": 0.05642853252830484, "lambda": 0.076795884011533, "model": "D1_DFCL_PL", "posterior_cac": 7.07011000945111, "posterior_delta_cost": 0.1792052302416416, "posterior_delta_outcome": 0.0253468800346933, "posterior_ess": 67916.92659711067, "split": "valid", "train_constraint_residual": 0.18803135433699936, "train_predicted_cac": 4.700001505907057}
+[policy curve row] {"C": 4.8, "action_share": {"0": 0.11644745245853111, "1": 0.13494092672155977, "2": 0.19838564804207615, "3": 0.0, "4": 0.550225972777833}, "alpha": 0.05183851700437743, "lambda": 0.0690098962759087, "model": "D1_DFCL_PL", "posterior_cac": 7.04612316733177, "posterior_delta_cost": 0.18483635583596894, "posterior_delta_outcome": 0.026232348122004638, "posterior_ess": 66354.87118861315, "split": "valid", "train_constraint_residual": -0.3709372285520658, "train_predicted_cac": 4.7999970507911875}
+[policy curve row] {"C": 4.9, "action_share": {"0": 0.11105411383999626, "1": 0.09238424090786515, "2": 0.19632766356921416, "3": 0.0, "4": 0.6002339816829244}, "alpha": 0.04746898537425193, "lambda": 0.061856741482157473, "model": "D1_DFCL_PL", "posterior_cac": 7.211241101138581, "posterior_delta_cost": 0.18884482531650215, "posterior_delta_outcome": 0.026187562261187673, "posterior_ess": 64912.00421630508, "split": "valid", "train_constraint_residual": -0.16817399335559458, "train_predicted_cac": 4.899998671615265}
+[policy curve row] {"C": 5.0, "action_share": {"0": 0.10612508895967364, "1": 0.0559873155163919, "2": 0.1914128316852561, "3": 0.0, "4": 0.6464747638386783}, "alpha": 0.043161672307452756, "lambda": 0.05503969972450012, "model": "D1_DFCL_PL", "posterior_cac": 7.3308180720756555, "posterior_delta_cost": 0.1955676559774494, "posterior_delta_outcome": 0.026677466833121964, "posterior_ess": 63782.275734045674, "split": "valid", "train_constraint_residual": 0.13315919903106987, "train_predicted_cac": 5.000001045677212}
+[policy curve row] {"C": 5.1, "action_share": {"0": 0.10070741949022813, "1": 0.02597926605988228, "2": 0.18306329468107324, "3": 0.0, "4": 0.6902500197688164}, "alpha": 0.03852006973476895, "lambda": 0.047937505641995795, "model": "D1_DFCL_PL", "posterior_cac": 7.11653601941596, "posterior_delta_cost": 0.2017842838122174, "posterior_delta_outcome": 0.028354284059223724, "posterior_ess": 62749.73946974044, "split": "valid", "train_constraint_residual": -0.08902025362476707, "train_predicted_cac": 5.0999993045318694}
+[policy curve row] {"C": 5.2, "action_share": {"0": 0.09475041615892912, "1": 0.005806963084016456, "2": 0.1678767885709883, "3": 0.0, "4": 0.7315658321860661}, "alpha": 0.0328489628946057, "lambda": 0.03961594496716337, "model": "D1_DFCL_PL", "posterior_cac": 7.264478839186575, "posterior_delta_cost": 0.20388811360077974, "posterior_delta_outcome": 0.028066447451254424, "posterior_ess": 62030.71839962195, "split": "valid", "train_constraint_residual": -0.042510072235018015, "train_predicted_cac": 5.1999996693475365}
+[policy curve row] {"C": 5.3, "action_share": {"0": 0.08660971895839627, "1": 1.2165425455341736e-05, "2": 0.1394157757182163, "3": 0.0, "4": 0.7739623398979321}, "alpha": 0.02429183277007737, "lambda": 0.027881481942777554, "model": "D1_DFCL_PL", "posterior_cac": 7.148489857730977, "posterior_delta_cost": 0.20896311373863735, "posterior_delta_outcome": 0.029231784320522904, "posterior_ess": 61547.860702205566, "split": "valid", "train_constraint_residual": 0.2046719859354198, "train_predicted_cac": 5.300001586569437}
+[policy curve row] {"C": 5.4, "action_share": {"0": 0.07796415660146674, "1": 0.0, "2": 0.10653465828333682, "3": 0.0, "4": 0.8155011851151964}, "alpha": 0.014649327102388955, "lambda": 0.015907729804116335, "model": "D1_DFCL_PL", "posterior_cac": 6.965088674651187, "posterior_delta_cost": 0.21335482157567678, "posterior_delta_outcome": 0.030632032346144054, "posterior_ess": 61115.95193767074, "split": "valid", "train_constraint_residual": 0.11600638763047755, "train_predicted_cac": 5.400000897299978}
+[policy curve row] {"C": 5.5, "action_share": {"0": 0.07065679104462481, "1": 0.0, "2": 0.07587373099405718, "3": 0.0, "4": 0.853469477961318}, "alpha": 0.005205506241224915, "lambda": 0.005358934046669289, "model": "D1_DFCL_PL", "posterior_cac": 6.7294865849545875, "posterior_delta_cost": 0.22170279970906737, "posterior_delta_outcome": 0.03294497981536038, "posterior_ess": 60831.34655783297, "split": "valid", "train_constraint_residual": 0.0326097997603938, "train_predicted_cac": 5.500000251968449}
+[policy curve row] {"C": 5.6, "action_share": {"0": 0.06686523344437663, "1": 0.0, "2": 0.06061625990214943, "3": 0.0, "4": 0.872518506653474}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 6.763258178660003, "posterior_delta_cost": 0.22409757399639818, "posterior_delta_outcome": 0.03313455853326575, "posterior_ess": 60629.90450311021, "split": "valid", "train_constraint_residual": -6094.152503831778, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 5.7, "action_share": {"0": 0.06686523344437663, "1": 0.0, "2": 0.06061625990214943, "3": 0.0, "4": 0.872518506653474}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 6.763258178660003, "posterior_delta_cost": 0.22409757399639818, "posterior_delta_outcome": 0.03313455853326575, "posterior_ess": 60629.90450311021, "split": "valid", "train_constraint_residual": -19038.003934818902, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 5.8, "action_share": {"0": 0.06686523344437663, "1": 0.0, "2": 0.06061625990214943, "3": 0.0, "4": 0.872518506653474}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 6.763258178660003, "posterior_delta_cost": 0.22409757399639818, "posterior_delta_outcome": 0.03313455853326575, "posterior_ess": 60629.90450311021, "split": "valid", "train_constraint_residual": -31981.855365805794, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 5.9, "action_share": {"0": 0.06686523344437663, "1": 0.0, "2": 0.06061625990214943, "3": 0.0, "4": 0.872518506653474}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 6.763258178660003, "posterior_delta_cost": 0.22409757399639818, "posterior_delta_outcome": 0.03313455853326575, "posterior_ess": 60629.90450311021, "split": "valid", "train_constraint_residual": -44925.70679679292, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 6.0, "action_share": {"0": 0.06686523344437663, "1": 0.0, "2": 0.06061625990214943, "3": 0.0, "4": 0.872518506653474}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 6.763258178660003, "posterior_delta_cost": 0.22409757399639818, "posterior_delta_outcome": 0.03313455853326575, "posterior_ess": 60629.90450311021, "split": "valid", "train_constraint_residual": -57869.55822777981, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 6.1, "action_share": {"0": 0.06686523344437663, "1": 0.0, "2": 0.06061625990214943, "3": 0.0, "4": 0.872518506653474}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 6.763258178660003, "posterior_delta_cost": 0.22409757399639818, "posterior_delta_outcome": 0.03313455853326575, "posterior_ess": 60629.90450311021, "split": "valid", "train_constraint_residual": -70813.4096587667, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 6.2, "action_share": {"0": 0.06686523344437663, "1": 0.0, "2": 0.06061625990214943, "3": 0.0, "4": 0.872518506653474}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 6.763258178660003, "posterior_delta_cost": 0.22409757399639818, "posterior_delta_outcome": 0.03313455853326575, "posterior_ess": 60629.90450311021, "split": "valid", "train_constraint_residual": -83757.26108975383, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 6.3, "action_share": {"0": 0.06686523344437663, "1": 0.0, "2": 0.06061625990214943, "3": 0.0, "4": 0.872518506653474}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 6.763258178660003, "posterior_delta_cost": 0.22409757399639818, "posterior_delta_outcome": 0.03313455853326575, "posterior_ess": 60629.90450311021, "split": "valid", "train_constraint_residual": -96701.11252074072, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 6.4, "action_share": {"0": 0.06686523344437663, "1": 0.0, "2": 0.06061625990214943, "3": 0.0, "4": 0.872518506653474}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 6.763258178660003, "posterior_delta_cost": 0.22409757399639818, "posterior_delta_outcome": 0.03313455853326575, "posterior_ess": 60629.90450311021, "split": "valid", "train_constraint_residual": -109644.96395172784, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 6.5, "action_share": {"0": 0.06686523344437663, "1": 0.0, "2": 0.06061625990214943, "3": 0.0, "4": 0.872518506653474}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 6.763258178660003, "posterior_delta_cost": 0.22409757399639818, "posterior_delta_outcome": 0.03313455853326575, "posterior_ess": 60629.90450311021, "split": "valid", "train_constraint_residual": -122588.81538271473, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 3.5, "action_share": {"0": 0.20422153479087163, "1": 0.7042955509742924, "2": 0.013405636985451466, "3": 0.0, "4": 0.07807727724938447}, "alpha": 0.11716183535202895, "lambda": 0.19860174105232453, "model": "D1_DFCL_PL", "posterior_cac": 4.602885471108789, "posterior_delta_cost": 0.08155881817856576, "posterior_delta_outcome": 0.0177190631160586, "posterior_ess": 177982.65629703255, "split": "test", "train_constraint_residual": 0.36604095809161663, "train_predicted_cac": 3.5000034183841424}
+[policy curve row] {"C": 3.6, "action_share": {"0": 0.19168449948732907, "1": 0.6728060188218801, "2": 0.02169327258201102, "3": 0.0, "4": 0.11381620910877985}, "alpha": 0.10784462190486598, "lambda": 0.17628601825309592, "model": "D1_DFCL_PL", "posterior_cac": 4.948930003322877, "posterior_delta_cost": 0.08322010603295225, "posterior_delta_outcome": 0.01681577754728305, "posterior_ess": 172186.55004966076, "split": "test", "train_constraint_residual": -0.007280497637111694, "train_predicted_cac": 3.5999999332665915}
+[policy curve row] {"C": 3.7, "action_share": {"0": 0.18201776823791413, "1": 0.6371726688711878, "2": 0.03215785474977088, "3": 0.0, "4": 0.1486517081411271}, "alpha": 0.10054096491378704, "lambda": 0.16009747817803718, "model": "D1_DFCL_PL", "posterior_cac": 5.155566942732174, "posterior_delta_cost": 0.08941491006594424, "posterior_delta_outcome": 0.01734337097338884, "posterior_ess": 167037.08018558903, "split": "test", "train_constraint_residual": 0.1510285788681358, "train_predicted_cac": 3.700001361306488}
+[policy curve row] {"C": 3.8, "action_share": {"0": 0.17429505027658107, "1": 0.5990565113560418, "2": 0.04589547608733039, "3": 0.0, "4": 0.18075296228004675}, "alpha": 0.09468776048995886, "lambda": 0.14790652253750963, "model": "D1_DFCL_PL", "posterior_cac": 5.251366985019441, "posterior_delta_cost": 0.09686541865985063, "posterior_delta_outcome": 0.018445753065093017, "posterior_ess": 162340.23475953532, "split": "test", "train_constraint_residual": -0.8892719952855259, "train_predicted_cac": 3.799992106730883}
+[policy curve row] {"C": 3.9, "action_share": {"0": 0.16802762109809538, "1": 0.5599237197921452, "2": 0.06270368056356793, "3": 0.0, "4": 0.20934497854619155}, "alpha": 0.08998080438774639, "lambda": 0.13862931617381413, "model": "D1_DFCL_PL", "posterior_cac": 5.583966235879581, "posterior_delta_cost": 0.10275673252692172, "posterior_delta_outcome": 0.018402104917229246, "posterior_ess": 158144.85293676698, "split": "test", "train_constraint_residual": 0.02219084824901074, "train_predicted_cac": 3.9000001941705755}
+[policy curve row] {"C": 4.0, "action_share": {"0": 0.16296077795362668, "1": 0.5205917376169836, "2": 0.08204149695554022, "3": 0.0, "4": 0.23440598747384944}, "alpha": 0.08616923419067413, "lambda": 0.13149122779991462, "model": "D1_DFCL_PL", "posterior_cac": 5.818903133806546, "posterior_delta_cost": 0.10824218714520008, "posterior_delta_outcome": 0.018601819734089885, "posterior_ess": 154182.5945978126, "split": "test", "train_constraint_residual": -0.09004151169210672, "train_predicted_cac": 3.9999992226933023}
+[policy curve row] {"C": 4.1, "action_share": {"0": 0.15866130847550608, "1": 0.4813141791061022, "2": 0.10267241961080549, "3": 0.0, "4": 0.2573520928075862}, "alpha": 0.0828878415365003, "lambda": 0.12555722916824413, "model": "D1_DFCL_PL", "posterior_cac": 5.947989704567976, "posterior_delta_cost": 0.11327488473856293, "posterior_delta_outcome": 0.01904423012897439, "posterior_ess": 150645.7357846615, "split": "test", "train_constraint_residual": -0.9062085209880024, "train_predicted_cac": 4.099992276765467}
+[policy curve row] {"C": 4.2, "action_share": {"0": 0.1542856458673935, "1": 0.4404017337202493, "2": 0.1242426947115437, "3": 0.0, "4": 0.2810699257008135}, "alpha": 0.0797201460129063, "lambda": 0.1198483100869343, "model": "D1_DFCL_PL", "posterior_cac": 6.028081898761868, "posterior_delta_cost": 0.11830219661704795, "posterior_delta_outcome": 0.019625180713179514, "posterior_ess": 147139.57875578717, "split": "test", "train_constraint_residual": 0.07747146021574736, "train_predicted_cac": 4.200000652203004}
+[policy curve row] {"C": 4.3, "action_share": {"0": 0.14954969860174722, "1": 0.3965329948907064, "2": 0.14567908759815307, "3": 0.0, "4": 0.3082382189093933}, "alpha": 0.07627310015812193, "lambda": 0.11349730172553006, "model": "D1_DFCL_PL", "posterior_cac": 6.274134020525151, "posterior_delta_cost": 0.1239786568820245, "posterior_delta_outcome": 0.01976028189331655, "posterior_ess": 143540.67802539296, "split": "test", "train_constraint_residual": 0.2095135694835335, "train_predicted_cac": 4.300001743342678}
+[policy curve row] {"C": 4.4, "action_share": {"0": 0.1438003827072072, "1": 0.3489438543709822, "2": 0.16409170169736526, "3": 0.0, "4": 0.34316406122444537}, "alpha": 0.07210550004517247, "lambda": 0.10561259577447663, "model": "D1_DFCL_PL", "posterior_cac": 6.42442895913454, "posterior_delta_cost": 0.12934528885502433, "posterior_delta_outcome": 0.020133351878864725, "posterior_ess": 139641.55738890334, "split": "test", "train_constraint_residual": -0.20787464850582182, "train_predicted_cac": 4.399998289169644}
+[policy curve row] {"C": 4.5, "action_share": {"0": 0.13683741909922303, "1": 0.2944222274952706, "2": 0.17799585944762158, "3": 0.0, "4": 0.3907444939578848}, "alpha": 0.06689486013385404, "lambda": 0.09570448035892452, "model": "D1_DFCL_PL", "posterior_cac": 6.408041846833596, "posterior_delta_cost": 0.13474564102600411, "posterior_delta_outcome": 0.02102758443947833, "posterior_ess": 135562.44759880524, "split": "test", "train_constraint_residual": -0.08824228076264262, "train_predicted_cac": 4.499999281039202}
+[policy curve row] {"C": 4.6, "action_share": {"0": 0.12951525930699082, "1": 0.23835388008072117, "2": 0.18631070687632115, "3": 0.0, "4": 0.44582015373596684}, "alpha": 0.06146844450897035, "lambda": 0.08570074549586387, "model": "D1_DFCL_PL", "posterior_cac": 6.579662361361862, "posterior_delta_cost": 0.13842842302441585, "posterior_delta_outcome": 0.02103883382182606, "posterior_ess": 131624.0513040421, "split": "test", "train_constraint_residual": -0.01077594340313226, "train_predicted_cac": 4.599999912994389}
+[policy curve row] {"C": 4.7, "action_share": {"0": 0.12255773806543466, "1": 0.18553571389697382, "2": 0.19057534520930253, "3": 0.0, "4": 0.501331202828289}, "alpha": 0.05642853252830484, "lambda": 0.076795884011533, "model": "D1_DFCL_PL", "posterior_cac": 6.792372798813385, "posterior_delta_cost": 0.1432069955813054, "posterior_delta_outcome": 0.021083500541419546, "posterior_ess": 128048.32534962542, "split": "test", "train_constraint_residual": 0.18803135433699936, "train_predicted_cac": 4.700001505907057}
+[policy curve row] {"C": 4.8, "action_share": {"0": 0.11651344591049702, "1": 0.13762329681142635, "2": 0.1919587947553003, "3": 0.0, "4": 0.5539044625227763}, "alpha": 0.05183851700437743, "lambda": 0.0690098962759087, "model": "D1_DFCL_PL", "posterior_cac": 6.742494785195349, "posterior_delta_cost": 0.1493181502223828, "posterior_delta_outcome": 0.022145831028337476, "posterior_ess": 124998.5178332593, "split": "test", "train_constraint_residual": -0.3709372285520658, "train_predicted_cac": 4.7999970507911875}
+[policy curve row] {"C": 4.9, "action_share": {"0": 0.11090345459651384, "1": 0.094792961496346, "2": 0.19071902368300175, "3": 0.0, "4": 0.6035845602241384}, "alpha": 0.04746898537425193, "lambda": 0.061856741482157473, "model": "D1_DFCL_PL", "posterior_cac": 6.74303150733912, "posterior_delta_cost": 0.15382162349693285, "posterior_delta_outcome": 0.022811939011335373, "posterior_ess": 122192.01961120541, "split": "test", "train_constraint_residual": -0.16817399335559458, "train_predicted_cac": 4.899998671615265}
+[policy curve row] {"C": 5.0, "action_share": {"0": 0.10565157099349311, "1": 0.05806243047376888, "2": 0.18647833176230355, "3": 0.0, "4": 0.6498076667704344}, "alpha": 0.043161672307452756, "lambda": 0.05503969972450012, "model": "D1_DFCL_PL", "posterior_cac": 6.931850048234527, "posterior_delta_cost": 0.1578970388358632, "posterior_delta_outcome": 0.022778484493627786, "posterior_ess": 119745.33444044834, "split": "test", "train_constraint_residual": 0.13315919903106987, "train_predicted_cac": 5.000001045677212}
+[policy curve row] {"C": 5.1, "action_share": {"0": 0.10025492044348755, "1": 0.027617832675532646, "2": 0.17880786051867928, "3": 0.0, "4": 0.6933193863623005}, "alpha": 0.03852006973476895, "lambda": 0.047937505641995795, "model": "D1_DFCL_PL", "posterior_cac": 7.201471383258996, "posterior_delta_cost": 0.16096753724114554, "posterior_delta_outcome": 0.02235203455995688, "posterior_ess": 117838.75050201602, "split": "test", "train_constraint_residual": -0.08902025362476707, "train_predicted_cac": 5.0999993045318694}
+[policy curve row] {"C": 5.2, "action_share": {"0": 0.09403973798271069, "1": 0.006068238567220845, "2": 0.16478397070700693, "3": 0.0, "4": 0.7351080527430616}, "alpha": 0.0328489628946057, "lambda": 0.03961594496716337, "model": "D1_DFCL_PL", "posterior_cac": 7.636208827552322, "posterior_delta_cost": 0.16342794758971926, "posterior_delta_outcome": 0.021401712719019993, "posterior_ess": 116273.94492945401, "split": "test", "train_constraint_residual": -0.042510072235018015, "train_predicted_cac": 5.1999996693475365}
+[policy curve row] {"C": 5.3, "action_share": {"0": 0.08523616604877667, "1": 2.3946412283203333e-05, "2": 0.13809351727080563, "3": 0.0, "4": 0.7766463702681345}, "alpha": 0.02429183277007737, "lambda": 0.027881481942777554, "model": "D1_DFCL_PL", "posterior_cac": 7.508767078397903, "posterior_delta_cost": 0.16693576431347065, "posterior_delta_outcome": 0.022232113817157936, "posterior_ess": 115124.04005946762, "split": "test", "train_constraint_residual": 0.2046719859354198, "train_predicted_cac": 5.300001586569437}
+[policy curve row] {"C": 5.4, "action_share": {"0": 0.07648048693940905, "1": 0.0, "2": 0.10692290779107408, "3": 0.0, "4": 0.8165966052695168}, "alpha": 0.014649327102388955, "lambda": 0.015907729804116335, "model": "D1_DFCL_PL", "posterior_cac": 7.5159491271237115, "posterior_delta_cost": 0.17003684390646925, "posterior_delta_outcome": 0.022623469242605276, "posterior_ess": 114405.0189348324, "split": "test", "train_constraint_residual": 0.11600638763047755, "train_predicted_cac": 5.400000897299978}
+[policy curve row] {"C": 5.5, "action_share": {"0": 0.06879042317664398, "1": 0.0, "2": 0.07706826251363313, "3": 0.0, "4": 0.8541413143097228}, "alpha": 0.005205506241224915, "lambda": 0.005358934046669289, "model": "D1_DFCL_PL", "posterior_cac": 7.406326066018987, "posterior_delta_cost": 0.17538850583918747, "posterior_delta_outcome": 0.02368090525259057, "posterior_ess": 113630.08046225444, "split": "test", "train_constraint_residual": 0.0326097997603938, "train_predicted_cac": 5.500000251968449}
+[policy curve row] {"C": 5.6, "action_share": {"0": 0.06485014988277142, "1": 0.0, "2": 0.06188623712608222, "3": 0.0, "4": 0.8732636129911464}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 7.355950593922207, "posterior_delta_cost": 0.1761804890421261, "posterior_delta_outcome": 0.02395074393072919, "posterior_ess": 113395.81553787248, "split": "test", "train_constraint_residual": -6094.152503831778, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 5.7, "action_share": {"0": 0.06485014988277142, "1": 0.0, "2": 0.06188623712608222, "3": 0.0, "4": 0.8732636129911464}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 7.355950593922207, "posterior_delta_cost": 0.1761804890421261, "posterior_delta_outcome": 0.02395074393072919, "posterior_ess": 113395.81553787248, "split": "test", "train_constraint_residual": -19038.003934818902, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 5.8, "action_share": {"0": 0.06485014988277142, "1": 0.0, "2": 0.06188623712608222, "3": 0.0, "4": 0.8732636129911464}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 7.355950593922207, "posterior_delta_cost": 0.1761804890421261, "posterior_delta_outcome": 0.02395074393072919, "posterior_ess": 113395.81553787248, "split": "test", "train_constraint_residual": -31981.855365805794, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 5.9, "action_share": {"0": 0.06485014988277142, "1": 0.0, "2": 0.06188623712608222, "3": 0.0, "4": 0.8732636129911464}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 7.355950593922207, "posterior_delta_cost": 0.1761804890421261, "posterior_delta_outcome": 0.02395074393072919, "posterior_ess": 113395.81553787248, "split": "test", "train_constraint_residual": -44925.70679679292, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 6.0, "action_share": {"0": 0.06485014988277142, "1": 0.0, "2": 0.06188623712608222, "3": 0.0, "4": 0.8732636129911464}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 7.355950593922207, "posterior_delta_cost": 0.1761804890421261, "posterior_delta_outcome": 0.02395074393072919, "posterior_ess": 113395.81553787248, "split": "test", "train_constraint_residual": -57869.55822777981, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 6.1, "action_share": {"0": 0.06485014988277142, "1": 0.0, "2": 0.06188623712608222, "3": 0.0, "4": 0.8732636129911464}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 7.355950593922207, "posterior_delta_cost": 0.1761804890421261, "posterior_delta_outcome": 0.02395074393072919, "posterior_ess": 113395.81553787248, "split": "test", "train_constraint_residual": -70813.4096587667, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 6.2, "action_share": {"0": 0.06485014988277142, "1": 0.0, "2": 0.06188623712608222, "3": 0.0, "4": 0.8732636129911464}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 7.355950593922207, "posterior_delta_cost": 0.1761804890421261, "posterior_delta_outcome": 0.02395074393072919, "posterior_ess": 113395.81553787248, "split": "test", "train_constraint_residual": -83757.26108975383, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 6.3, "action_share": {"0": 0.06485014988277142, "1": 0.0, "2": 0.06188623712608222, "3": 0.0, "4": 0.8732636129911464}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 7.355950593922207, "posterior_delta_cost": 0.1761804890421261, "posterior_delta_outcome": 0.02395074393072919, "posterior_ess": 113395.81553787248, "split": "test", "train_constraint_residual": -96701.11252074072, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 6.4, "action_share": {"0": 0.06485014988277142, "1": 0.0, "2": 0.06188623712608222, "3": 0.0, "4": 0.8732636129911464}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 7.355950593922207, "posterior_delta_cost": 0.1761804890421261, "posterior_delta_outcome": 0.02395074393072919, "posterior_ess": 113395.81553787248, "split": "test", "train_constraint_residual": -109644.96395172784, "train_predicted_cac": 5.5529185533662515}
+[policy curve row] {"C": 6.5, "action_share": {"0": 0.06485014988277142, "1": 0.0, "2": 0.06188623712608222, "3": 0.0, "4": 0.8732636129911464}, "alpha": 0.0, "lambda": 0.0, "model": "D1_DFCL_PL", "posterior_cac": 7.355950593922207, "posterior_delta_cost": 0.1761804890421261, "posterior_delta_outcome": 0.02395074393072919, "posterior_ess": 113395.81553787248, "split": "test", "train_constraint_residual": -122588.81538271473, "train_predicted_cac": 5.5529185533662515}
+[policy curve summary] rows=62
+[policy curve plot] /nfs/dataset-ofs-385-143496/yangliu/lite-fea-workspace/wwt/demo/DFCL/plot_log/euen_dfcl_v8_pl_multi_c_lambda_b005/d1_cac_cvr_curve.png

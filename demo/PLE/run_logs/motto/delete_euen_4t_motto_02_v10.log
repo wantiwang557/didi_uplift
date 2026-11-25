@@ -1,0 +1,958 @@
+nohup: ignoring input
+2026-11-17 14:22:26.770335: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 AVX512F AVX512_VNNI FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-11-17 14:22:26.920220: I tensorflow/core/util/port.cc:104] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-11-17 14:22:27.728360: W tensorflow/compiler/xla/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer.so.7'; dlerror: libnvinfer.so.7: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: /usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64::/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server
+2026-11-17 14:22:27.732797: W tensorflow/compiler/xla/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer_plugin.so.7'; dlerror: libnvinfer_plugin.so.7: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: /usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64::/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server
+2026-11-17 14:22:27.733007: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Cannot dlopen some TensorRT libraries. If you would like to use Nvidia GPU with TensorRT, please make sure the missing libraries mentioned above are installed properly.
+load metric func from causalml...
+Using GPU: 1
+Num GPUs Available: 1
+Parsed arguments:
+Namespace(BATCH_SIZE=2048, DENSE_FEA_SIZE=3500, EMBEDDING_SIZE=8, LEARNING_RATE=0.0001, PADDING_SIZE=473, act_type='relu', debug_batches=10, debug_mode=False, debug_token_check=False, expert_units=[512, 512], fromPretrained=False, gate_diagnostic_batches=0, gate_hidden_dim=128, gpu='1', hc_dim=256, hu_dim=256, l2_reg=1e-06, label_size=1, log_interval=100, model_save_path='hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_4t_motto_02/v10_train_0716_1013', num_epochs=100, parallel=4, parse_mode='batch_then_map', patience=2, percentage=0.1, saveDir=None, scheduleDt='', shuffle_seed=0, shuffle_size=20480, skip_auc=False, skip_eval=False, startDate='20250102', test_dt='20250118', test_tfr_path='/nfs/dataset-ofs-385-143496/yangliu/yangliu_data/tfrecord_cache/euen_010203/wwt/v10/test_1027_1109/part-*', token_size=15, train_end_dt='20250106', train_start_dt='20250106', train_tfr_path='/nfs/dataset-ofs-385-143496/yangliu/yangliu_data/tfrecord_cache/euen_010203/wwt/v9/train_0716_1013/part-*', treats_num=4, valid_tfr_path='/nfs/dataset-ofs-385-143496/yangliu/yangliu_data/tfrecord_cache/euen_010203/wwt/v9/valid_1014_1019/part-*', version='euen_4t_motto_02_v10')
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+2026-11-17 14:22:31.171457: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1613] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 5518 MB memory:  -> device: 0, name: NVIDIA RTX A6000, pci bus id: 0000:36:00.0, compute capability: 8.6
+Train dataset loaded
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+Train eval dataset loaded (fixed order, no shuffle)
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+Valid dataset loaded
+WARNING:tensorflow:From /opt/conda-current/lib/python3.7/site-packages/tensorflow/python/autograph/pyct/static_analysis/liveness.py:83: Analyzer.lamba_check (from tensorflow.python.autograph.pyct.static_analysis.liveness) is deprecated and will be removed after 2023-09-23.
+Instructions for updating:
+Lambda fuctions will be no more assumed to be used in the statement where they are used, or at least in the same block. https://github.com/tensorflow/tensorflow/issues/56089
+WARNING:tensorflow:From /opt/conda-current/lib/python3.7/site-packages/tensorflow/python/autograph/pyct/static_analysis/liveness.py:83: Analyzer.lamba_check (from tensorflow.python.autograph.pyct.static_analysis.liveness) is deprecated and will be removed after 2023-09-23.
+Instructions for updating:
+Lambda fuctions will be no more assumed to be used in the statement where they are used, or at least in the same block. https://github.com/tensorflow/tensorflow/issues/56089
+Model built
+
+[2026-11-17 14:22:33] ========== Epoch 1 开始 ==========
+2026-11-17 14:22:36.925153: I tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:630] TensorFloat-32 will be used for the matrix multiplication. This will only be logged once.
+WARNING:tensorflow:5 out of the last 5 calls to <function _BaseOptimizer._update_step_xla at 0x7fabb2546cb0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:5 out of the last 5 calls to <function _BaseOptimizer._update_step_xla at 0x7fabb2546cb0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <function _BaseOptimizer._update_step_xla at 0x7fabb2546cb0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <function _BaseOptimizer._update_step_xla at 0x7fabb2546cb0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+[Epoch 1 train] Batch 100: 204800 samples, 2497 samples/sec | data_loss=1.019919 | l2_loss=0.056659 | total_loss=1.076578
+[Epoch 1 train] Batch 200: 409600 samples, 3213 samples/sec | data_loss=0.669848 | l2_loss=0.054114 | total_loss=0.723962
+[Epoch 1 train] Batch 300: 614400 samples, 3648 samples/sec | data_loss=1.030249 | l2_loss=0.051609 | total_loss=1.081858
+[Epoch 1 train] Batch 400: 819200 samples, 3906 samples/sec | data_loss=0.645068 | l2_loss=0.049201 | total_loss=0.694269
+[Epoch 1 train] Batch 500: 1024000 samples, 4083 samples/sec | data_loss=0.595277 | l2_loss=0.046897 | total_loss=0.642174
+[Epoch 1 train] Batch 600: 1228800 samples, 4203 samples/sec | data_loss=0.258973 | l2_loss=0.044714 | total_loss=0.303687
+[Epoch 1 train] Batch 700: 1433600 samples, 4291 samples/sec | data_loss=0.199531 | l2_loss=0.042667 | total_loss=0.242199
+[Epoch 1 train] Batch 800: 1638400 samples, 4383 samples/sec | data_loss=0.651751 | l2_loss=0.040737 | total_loss=0.692488
+[Epoch 1 train] Batch 900: 1843200 samples, 4447 samples/sec | data_loss=0.375242 | l2_loss=0.038927 | total_loss=0.414169
+[Epoch 1 train] Batch 1000: 2048000 samples, 4500 samples/sec | data_loss=0.276905 | l2_loss=0.037234 | total_loss=0.314139
+[Epoch 1 train] Batch 1100: 2252800 samples, 4589 samples/sec | data_loss=0.498429 | l2_loss=0.035645 | total_loss=0.534074
+[Epoch 1 train] Batch 1200: 2457600 samples, 4667 samples/sec | data_loss=0.540959 | l2_loss=0.034157 | total_loss=0.575117
+[Epoch 1 train] Batch 1300: 2662400 samples, 4738 samples/sec | data_loss=0.703517 | l2_loss=0.032775 | total_loss=0.736292
+[Epoch 1 train] Batch 1400: 2867200 samples, 4785 samples/sec | data_loss=1.044803 | l2_loss=0.031491 | total_loss=1.076294
+[Epoch 1 train] Batch 1500: 3072000 samples, 4825 samples/sec | data_loss=0.478381 | l2_loss=0.030292 | total_loss=0.508674
+[Epoch 1 train] Batch 1600: 3276800 samples, 4870 samples/sec | data_loss=0.716126 | l2_loss=0.029167 | total_loss=0.745293
+[Epoch 1 train] Batch 1700: 3481600 samples, 4893 samples/sec | data_loss=0.247494 | l2_loss=0.028124 | total_loss=0.275618
+[Epoch 1 train] Batch 1800: 3686400 samples, 4898 samples/sec | data_loss=0.441566 | l2_loss=0.027164 | total_loss=0.468730
+[Epoch 1 train] Batch 1900: 3891200 samples, 4923 samples/sec | data_loss=1.034038 | l2_loss=0.026271 | total_loss=1.060309
+[Epoch 1 train] Batch 2000: 4096000 samples, 4937 samples/sec | data_loss=0.507816 | l2_loss=0.025437 | total_loss=0.533253
+[Epoch 1 train] Batch 2100: 4300800 samples, 4956 samples/sec | data_loss=0.799836 | l2_loss=0.024650 | total_loss=0.824487
+[Epoch 1 train] Batch 2200: 4505600 samples, 4966 samples/sec | data_loss=0.931261 | l2_loss=0.023913 | total_loss=0.955175
+[Epoch 1 train] Batch 2300: 4710400 samples, 4977 samples/sec | data_loss=0.994186 | l2_loss=0.023225 | total_loss=1.017411
+[Epoch 1 train] Batch 2400: 4915200 samples, 4984 samples/sec | data_loss=0.598498 | l2_loss=0.022571 | total_loss=0.621069
+[Epoch 1 train] Batch 2500: 5120000 samples, 5001 samples/sec | data_loss=0.613721 | l2_loss=0.021964 | total_loss=0.635685
+[Epoch 1 train] Batch 2600: 5324800 samples, 5023 samples/sec | data_loss=0.880181 | l2_loss=0.021377 | total_loss=0.901558
+[Epoch 1 train] Batch 2700: 5529600 samples, 5052 samples/sec | data_loss=0.900168 | l2_loss=0.020828 | total_loss=0.920996
+[Epoch 1 train] Batch 2800: 5734400 samples, 5078 samples/sec | data_loss=0.693360 | l2_loss=0.020318 | total_loss=0.713677
+[Epoch 1 train] Batch 2900: 5939200 samples, 5093 samples/sec | data_loss=0.913799 | l2_loss=0.019822 | total_loss=0.933622
+[Epoch 1 train] Batch 3000: 6144000 samples, 5103 samples/sec | data_loss=0.573167 | l2_loss=0.019356 | total_loss=0.592523
+[Epoch 1 train] Batch 3100: 6348800 samples, 5116 samples/sec | data_loss=0.384345 | l2_loss=0.018912 | total_loss=0.403257
+[Epoch 1 train] Batch 3200: 6553600 samples, 5141 samples/sec | data_loss=0.571644 | l2_loss=0.018491 | total_loss=0.590135
+[Epoch 1 train] Batch 3300: 6758400 samples, 5164 samples/sec | data_loss=0.153014 | l2_loss=0.018092 | total_loss=0.171106
+[Epoch 1 train] Batch 3400: 6963200 samples, 5172 samples/sec | data_loss=0.650309 | l2_loss=0.017708 | total_loss=0.668017
+[Epoch 1 train] Batch 3500: 7168000 samples, 5183 samples/sec | data_loss=1.086840 | l2_loss=0.017350 | total_loss=1.104190
+[Epoch 1 train] Batch 3600: 7372800 samples, 5193 samples/sec | data_loss=0.731394 | l2_loss=0.017010 | total_loss=0.748404
+[Epoch 1 train] Batch 3700: 7577600 samples, 5206 samples/sec | data_loss=0.864452 | l2_loss=0.016687 | total_loss=0.881139
+[Epoch 1 train] Batch 3800: 7782400 samples, 5212 samples/sec | data_loss=0.518050 | l2_loss=0.016387 | total_loss=0.534437
+[Epoch 1 train] Batch 3900: 7987200 samples, 5219 samples/sec | data_loss=0.955866 | l2_loss=0.016099 | total_loss=0.971965
+[Epoch 1 train] Batch 4000: 8192000 samples, 5221 samples/sec | data_loss=0.191143 | l2_loss=0.015825 | total_loss=0.206968
+[Epoch 1 train] Batch 4100: 8396800 samples, 5227 samples/sec | data_loss=0.581423 | l2_loss=0.015561 | total_loss=0.596984
+[Epoch 1 train] Batch 4200: 8601600 samples, 5235 samples/sec | data_loss=0.536602 | l2_loss=0.015311 | total_loss=0.551913
+[Epoch 1 train] Batch 4300: 8806400 samples, 5238 samples/sec | data_loss=0.552265 | l2_loss=0.015073 | total_loss=0.567338
+[Epoch 1 train] Batch 4400: 9011200 samples, 5242 samples/sec | data_loss=0.531890 | l2_loss=0.014850 | total_loss=0.546741
+[Epoch 1 train] Batch 4500: 9216000 samples, 5245 samples/sec | data_loss=0.666954 | l2_loss=0.014630 | total_loss=0.681584
+[Epoch 1 train] Batch 4600: 9420800 samples, 5239 samples/sec | data_loss=0.628131 | l2_loss=0.014426 | total_loss=0.642557
+[Epoch 1 train] Batch 4700: 9625600 samples, 5237 samples/sec | data_loss=0.314794 | l2_loss=0.014215 | total_loss=0.329010
+[Epoch 1 train] Batch 4800: 9830400 samples, 5239 samples/sec | data_loss=0.997546 | l2_loss=0.014025 | total_loss=1.011571
+[Epoch 1 train] Batch 4900: 10035200 samples, 5240 samples/sec | data_loss=0.381467 | l2_loss=0.013842 | total_loss=0.395309
+[Epoch 1 train] Batch 5000: 10240000 samples, 5239 samples/sec | data_loss=0.013980 | l2_loss=0.013659 | total_loss=0.027639
+
+======================================================================
+[Epoch 1 train] Epoch Summary
+======================================================================
+Total batches: 5000, Total time: 1954.44s
+Throughput: 5239 samples/sec
+======================================================================
+
+total_loss_mean: 0.7176891670636832
+[2026-11-17 14:55:07] Epoch 1 训练完成
+Epoch 1, Total Loss: 0.7176891670636832
+[2026-11-17 14:55:07] Epoch 1 训练集最终模型评估开始
+[Epoch 1 train_eval] Batch 100: 204800 samples, 14556 samples/sec
+[Epoch 1 train_eval] Batch 200: 409600 samples, 14418 samples/sec
+[Epoch 1 train_eval] Batch 300: 614400 samples, 14412 samples/sec
+[Epoch 1 train_eval] Batch 400: 819200 samples, 14326 samples/sec
+[Epoch 1 train_eval] Batch 500: 1024000 samples, 14362 samples/sec
+[Epoch 1 train_eval] Batch 600: 1228800 samples, 14193 samples/sec
+[Epoch 1 train_eval] Batch 700: 1433600 samples, 14298 samples/sec
+[Epoch 1 train_eval] Batch 800: 1638400 samples, 14347 samples/sec
+[Epoch 1 train_eval] Batch 900: 1843200 samples, 14401 samples/sec
+[Epoch 1 train_eval] Batch 1000: 2048000 samples, 14329 samples/sec
+[Epoch 1 train_eval] Batch 1100: 2252800 samples, 14367 samples/sec
+[Epoch 1 train_eval] Batch 1200: 2457600 samples, 14348 samples/sec
+[Epoch 1 train_eval] Batch 1300: 2662400 samples, 14376 samples/sec
+[Epoch 1 train_eval] Batch 1400: 2867200 samples, 14284 samples/sec
+[Epoch 1 train_eval] Batch 1500: 3072000 samples, 14336 samples/sec
+[Epoch 1 train_eval] Batch 1600: 3276800 samples, 14338 samples/sec
+[Epoch 1 train_eval] Batch 1700: 3481600 samples, 14355 samples/sec
+[Epoch 1 train_eval] Batch 1800: 3686400 samples, 14362 samples/sec
+[Epoch 1 train_eval] Batch 1900: 3891200 samples, 14364 samples/sec
+[Epoch 1 train_eval] Batch 2000: 4096000 samples, 14365 samples/sec
+[Epoch 1 train_eval] Batch 2100: 4300800 samples, 14349 samples/sec
+[Epoch 1 train_eval] Batch 2200: 4505600 samples, 14348 samples/sec
+[Epoch 1 train_eval] Batch 2300: 4710400 samples, 14359 samples/sec
+[Epoch 1 train_eval] Batch 2400: 4915200 samples, 14368 samples/sec
+[Epoch 1 train_eval] Batch 2500: 5120000 samples, 14389 samples/sec
+[Epoch 1 train_eval] Batch 2600: 5324800 samples, 14392 samples/sec
+[Epoch 1 train_eval] Batch 2700: 5529600 samples, 14393 samples/sec
+[Epoch 1 train_eval] Batch 2800: 5734400 samples, 14410 samples/sec
+[Epoch 1 train_eval] Batch 2900: 5939200 samples, 14410 samples/sec
+[Epoch 1 train_eval] Batch 3000: 6144000 samples, 14435 samples/sec
+[Epoch 1 train_eval] Batch 3100: 6348800 samples, 14438 samples/sec
+[Epoch 1 train_eval] Batch 3200: 6553600 samples, 14432 samples/sec
+[Epoch 1 train_eval] Batch 3300: 6758400 samples, 14420 samples/sec
+[Epoch 1 train_eval] Batch 3400: 6963200 samples, 14428 samples/sec
+[Epoch 1 train_eval] Batch 3500: 7168000 samples, 14431 samples/sec
+[Epoch 1 train_eval] Batch 3600: 7372800 samples, 14416 samples/sec
+[Epoch 1 train_eval] Batch 3700: 7577600 samples, 14415 samples/sec
+[Epoch 1 train_eval] Batch 3800: 7782400 samples, 14412 samples/sec
+[Epoch 1 train_eval] Batch 3900: 7987200 samples, 14422 samples/sec
+[Epoch 1 train_eval] Batch 4000: 8192000 samples, 14428 samples/sec
+[Epoch 1 train_eval] Batch 4100: 8396800 samples, 14407 samples/sec
+[Epoch 1 train_eval] Batch 4200: 8601600 samples, 14420 samples/sec
+[Epoch 1 train_eval] Batch 4300: 8806400 samples, 14433 samples/sec
+[Epoch 1 train_eval] Batch 4400: 9011200 samples, 14427 samples/sec
+[Epoch 1 train_eval] Batch 4500: 9216000 samples, 14430 samples/sec
+[Epoch 1 train_eval] Batch 4600: 9420800 samples, 14427 samples/sec
+[Epoch 1 train_eval] Batch 4700: 9625600 samples, 14425 samples/sec
+[Epoch 1 train_eval] Batch 4800: 9830400 samples, 14411 samples/sec
+[Epoch 1 train_eval] Batch 4900: 10035200 samples, 14409 samples/sec
+[Epoch 1 train_eval] Batch 5000: 10240000 samples, 14400 samples/sec
+
+======================================================================
+[Epoch 1 train_eval] Epoch Summary
+======================================================================
+Total batches: 5000, Total time: 711.14s
+Throughput: 14399 samples/sec
+======================================================================
+
+[5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000]
+
+======================================================================
+[Epoch 1 train_eval] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_train_eval_predict_delta_cvr_1: 1.0111554827360822
+auuc_train_eval_predict_delta_cvr_2: 0.9855609156702221
+auuc_train_eval_predict_delta_cvr_3: 0.9440848095201888
+auuc_train_eval_predict_delta_cvr_4: 0.94085029832584
+mean_auuc_train_eval: 0.9704128765630833
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_train_eval_predict_cost_7d_1: 0.8896644766167935
+  auc_train_eval_predict_cost_7d_2: 0.8883023886381283
+  auc_train_eval_predict_cost_7d_3: 0.8352223779670023
+  auc_train_eval_predict_cost_7d_4: 0.8602979858416744
+[2026-11-17 15:11:51] [Epoch 1 train_eval] 指标评估完成
+======================================================================
+
+[2026-11-17 15:11:51] Epoch 1 训练集最终模型评估完成
+final_train_mean_auuc: 0.9704128765630833
+[Epoch 1 val] Batch 100: 204800 samples, 14297 samples/sec
+[Epoch 1 val] Batch 200: 409600 samples, 14704 samples/sec
+[Epoch 1 val] Batch 300: 614400 samples, 14657 samples/sec
+
+======================================================================
+[Epoch 1 val] Epoch Summary
+======================================================================
+Total batches: 343, Total time: 47.58s
+Throughput: 14764 samples/sec
+======================================================================
+
+[343, 343, 343, 343, 343, 343, 343, 343, 343, 343, 343]
+
+======================================================================
+[Epoch 1 val] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_val_predict_delta_cvr_1: 0.8359840930524947
+auuc_val_predict_delta_cvr_2: 0.8769272159100705
+auuc_val_predict_delta_cvr_3: 0.9183446225812254
+auuc_val_predict_delta_cvr_4: 0.8337047114509586
+mean_auuc_val: 0.8662401607486873
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_val_predict_cost_7d_1: 0.8807329758608158
+  auc_val_predict_cost_7d_2: 0.8778472137372629
+  auc_val_predict_cost_7d_3: 0.827127538930632
+  auc_val_predict_cost_7d_4: 0.8708249008712944
+[2026-11-17 15:12:50] [Epoch 1 val] 指标评估完成
+======================================================================
+
+[2026-11-17 15:12:50] Epoch 1 验证完成
+early_stop_mean_auuc: 0.8662401607486873
+[Gate 诊断] Epoch 1 | valid | 700530 样本，343 batch | 熵为逐样本熵的平均值，单位 nat，最大值 ln(3)=1.0986
+  cvr_control: global=0.2704, cvr_row=0.3757, control_private=0.3540 | entropy=1.0798
+  cvr_t1: global=0.3577, cvr_row=0.3285, treatment_1=0.3138 | entropy=1.0966
+  cvr_t2: global=0.3668, cvr_row=0.3275, treatment_2=0.3057 | entropy=1.0956
+  cvr_t3: global=0.3723, cvr_row=0.3254, treatment_3=0.3023 | entropy=1.0945
+  cvr_t4: global=0.3725, cvr_row=0.3168, treatment_4=0.3107 | entropy=1.0950
+  cost_t1: global=0.4278, cost_row=0.2841, treatment_1=0.2880 | entropy=1.0752
+  cost_t2: global=0.6325, cost_row=0.2366, treatment_2=0.1309 | entropy=0.8900
+  cost_t3: global=0.6278, cost_row=0.2505, treatment_3=0.1218 | entropy=0.8880
+  cost_t4: global=0.6786, cost_row=0.2036, treatment_4=0.1178 | entropy=0.8319
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Epoch 1 model saved to: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_4t_motto_02/v10_train_0716_1013_epoch1
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Best model updated at epoch 1
+
+[2026-11-17 15:14:39] ========== Epoch 2 开始 ==========
+[Epoch 2 train] Batch 100: 204800 samples, 5041 samples/sec | data_loss=1.148419 | l2_loss=0.013487 | total_loss=1.161906
+[Epoch 2 train] Batch 200: 409600 samples, 5340 samples/sec | data_loss=0.710831 | l2_loss=0.013334 | total_loss=0.724165
+[Epoch 2 train] Batch 300: 614400 samples, 5436 samples/sec | data_loss=0.857393 | l2_loss=0.013176 | total_loss=0.870570
+[Epoch 2 train] Batch 400: 819200 samples, 5501 samples/sec | data_loss=1.447465 | l2_loss=0.013027 | total_loss=1.460492
+[Epoch 2 train] Batch 500: 1024000 samples, 5528 samples/sec | data_loss=1.040744 | l2_loss=0.012879 | total_loss=1.053623
+[Epoch 2 train] Batch 600: 1228800 samples, 5579 samples/sec | data_loss=0.273069 | l2_loss=0.012739 | total_loss=0.285808
+[Epoch 2 train] Batch 700: 1433600 samples, 5592 samples/sec | data_loss=0.605539 | l2_loss=0.012609 | total_loss=0.618148
+[Epoch 2 train] Batch 800: 1638400 samples, 5613 samples/sec | data_loss=0.666656 | l2_loss=0.012484 | total_loss=0.679139
+[Epoch 2 train] Batch 900: 1843200 samples, 5611 samples/sec | data_loss=0.619025 | l2_loss=0.012369 | total_loss=0.631393
+[Epoch 2 train] Batch 1000: 2048000 samples, 5614 samples/sec | data_loss=0.463671 | l2_loss=0.012253 | total_loss=0.475923
+[Epoch 2 train] Batch 1100: 2252800 samples, 5621 samples/sec | data_loss=0.664874 | l2_loss=0.012133 | total_loss=0.677007
+[Epoch 2 train] Batch 1200: 2457600 samples, 5630 samples/sec | data_loss=0.604947 | l2_loss=0.012023 | total_loss=0.616969
+[Epoch 2 train] Batch 1300: 2662400 samples, 5646 samples/sec | data_loss=0.284735 | l2_loss=0.011916 | total_loss=0.296651
+[Epoch 2 train] Batch 1400: 2867200 samples, 5663 samples/sec | data_loss=1.021376 | l2_loss=0.011816 | total_loss=1.033192
+[Epoch 2 train] Batch 1500: 3072000 samples, 5668 samples/sec | data_loss=0.980620 | l2_loss=0.011720 | total_loss=0.992340
+[Epoch 2 train] Batch 1600: 3276800 samples, 5664 samples/sec | data_loss=0.770146 | l2_loss=0.011624 | total_loss=0.781771
+[Epoch 2 train] Batch 1700: 3481600 samples, 5669 samples/sec | data_loss=0.659831 | l2_loss=0.011539 | total_loss=0.671370
+[Epoch 2 train] Batch 1800: 3686400 samples, 5670 samples/sec | data_loss=1.980201 | l2_loss=0.011465 | total_loss=1.991666
+[Epoch 2 train] Batch 1900: 3891200 samples, 5673 samples/sec | data_loss=0.465310 | l2_loss=0.011392 | total_loss=0.476703
+[Epoch 2 train] Batch 2000: 4096000 samples, 5669 samples/sec | data_loss=0.316358 | l2_loss=0.011318 | total_loss=0.327676
+[Epoch 2 train] Batch 2100: 4300800 samples, 5668 samples/sec | data_loss=1.056243 | l2_loss=0.011242 | total_loss=1.067485
+[Epoch 2 train] Batch 2200: 4505600 samples, 5669 samples/sec | data_loss=0.414899 | l2_loss=0.011173 | total_loss=0.426071
+[Epoch 2 train] Batch 2300: 4710400 samples, 5670 samples/sec | data_loss=0.866115 | l2_loss=0.011106 | total_loss=0.877222
+[Epoch 2 train] Batch 2400: 4915200 samples, 5668 samples/sec | data_loss=1.468005 | l2_loss=0.011040 | total_loss=1.479045
+[Epoch 2 train] Batch 2500: 5120000 samples, 5670 samples/sec | data_loss=0.631398 | l2_loss=0.010982 | total_loss=0.642381
+[Epoch 2 train] Batch 2600: 5324800 samples, 5674 samples/sec | data_loss=0.481284 | l2_loss=0.010912 | total_loss=0.492196
+[Epoch 2 train] Batch 2700: 5529600 samples, 5678 samples/sec | data_loss=0.990629 | l2_loss=0.010847 | total_loss=1.001476
+[Epoch 2 train] Batch 2800: 5734400 samples, 5681 samples/sec | data_loss=1.206517 | l2_loss=0.010796 | total_loss=1.217314
+[Epoch 2 train] Batch 2900: 5939200 samples, 5686 samples/sec | data_loss=0.080243 | l2_loss=0.010739 | total_loss=0.090982
+[Epoch 2 train] Batch 3000: 6144000 samples, 5685 samples/sec | data_loss=1.061824 | l2_loss=0.010683 | total_loss=1.072507
+[Epoch 2 train] Batch 3100: 6348800 samples, 5687 samples/sec | data_loss=0.837413 | l2_loss=0.010629 | total_loss=0.848042
+[Epoch 2 train] Batch 3200: 6553600 samples, 5678 samples/sec | data_loss=0.413748 | l2_loss=0.010575 | total_loss=0.424323
+[Epoch 2 train] Batch 3300: 6758400 samples, 5684 samples/sec | data_loss=0.145123 | l2_loss=0.010527 | total_loss=0.155650
+[Epoch 2 train] Batch 3400: 6963200 samples, 5687 samples/sec | data_loss=0.223145 | l2_loss=0.010467 | total_loss=0.233613
+[Epoch 2 train] Batch 3500: 7168000 samples, 5689 samples/sec | data_loss=0.485428 | l2_loss=0.010419 | total_loss=0.495847
+[Epoch 2 train] Batch 3600: 7372800 samples, 5688 samples/sec | data_loss=2.285515 | l2_loss=0.010381 | total_loss=2.295896
+[Epoch 2 train] Batch 3700: 7577600 samples, 5695 samples/sec | data_loss=0.546408 | l2_loss=0.010345 | total_loss=0.556753
+[Epoch 2 train] Batch 3800: 7782400 samples, 5701 samples/sec | data_loss=0.701381 | l2_loss=0.010311 | total_loss=0.711691
+[Epoch 2 train] Batch 3900: 7987200 samples, 5706 samples/sec | data_loss=0.408120 | l2_loss=0.010270 | total_loss=0.418391
+[Epoch 2 train] Batch 4000: 8192000 samples, 5712 samples/sec | data_loss=0.963937 | l2_loss=0.010233 | total_loss=0.974170
+[Epoch 2 train] Batch 4100: 8396800 samples, 5714 samples/sec | data_loss=0.485578 | l2_loss=0.010192 | total_loss=0.495771
+[Epoch 2 train] Batch 4200: 8601600 samples, 5715 samples/sec | data_loss=0.950902 | l2_loss=0.010155 | total_loss=0.961057
+[Epoch 2 train] Batch 4300: 8806400 samples, 5719 samples/sec | data_loss=0.327856 | l2_loss=0.010125 | total_loss=0.337981
+[Epoch 2 train] Batch 4400: 9011200 samples, 5722 samples/sec | data_loss=0.825015 | l2_loss=0.010096 | total_loss=0.835111
+[Epoch 2 train] Batch 4500: 9216000 samples, 5725 samples/sec | data_loss=0.295002 | l2_loss=0.010069 | total_loss=0.305072
+[Epoch 2 train] Batch 4600: 9420800 samples, 5727 samples/sec | data_loss=0.915271 | l2_loss=0.010042 | total_loss=0.925313
+[Epoch 2 train] Batch 4700: 9625600 samples, 5730 samples/sec | data_loss=0.699238 | l2_loss=0.010001 | total_loss=0.709239
+[Epoch 2 train] Batch 4800: 9830400 samples, 5731 samples/sec | data_loss=1.688361 | l2_loss=0.009968 | total_loss=1.698329
+[Epoch 2 train] Batch 4900: 10035200 samples, 5730 samples/sec | data_loss=0.997952 | l2_loss=0.009944 | total_loss=1.007896
+[Epoch 2 train] Batch 5000: 10240000 samples, 5730 samples/sec | data_loss=0.032302 | l2_loss=0.009912 | total_loss=0.042215
+
+======================================================================
+[Epoch 2 train] Epoch Summary
+======================================================================
+Total batches: 5000, Total time: 1787.15s
+Throughput: 5730 samples/sec
+======================================================================
+
+total_loss_mean: 0.6938336602315307
+[2026-11-17 15:44:26] Epoch 2 训练完成
+Epoch 2, Total Loss: 0.6938336602315307
+[2026-11-17 15:44:26] Epoch 2 训练集最终模型评估开始
+[Epoch 2 train_eval] Batch 100: 204800 samples, 14538 samples/sec
+[Epoch 2 train_eval] Batch 200: 409600 samples, 14410 samples/sec
+[Epoch 2 train_eval] Batch 300: 614400 samples, 14272 samples/sec
+[Epoch 2 train_eval] Batch 400: 819200 samples, 14310 samples/sec
+[Epoch 2 train_eval] Batch 500: 1024000 samples, 14475 samples/sec
+[Epoch 2 train_eval] Batch 600: 1228800 samples, 14444 samples/sec
+[Epoch 2 train_eval] Batch 700: 1433600 samples, 14542 samples/sec
+[Epoch 2 train_eval] Batch 800: 1638400 samples, 14452 samples/sec
+[Epoch 2 train_eval] Batch 900: 1843200 samples, 14409 samples/sec
+[Epoch 2 train_eval] Batch 1000: 2048000 samples, 14330 samples/sec
+[Epoch 2 train_eval] Batch 1100: 2252800 samples, 14387 samples/sec
+[Epoch 2 train_eval] Batch 1200: 2457600 samples, 14410 samples/sec
+[Epoch 2 train_eval] Batch 1300: 2662400 samples, 14434 samples/sec
+[Epoch 2 train_eval] Batch 1400: 2867200 samples, 14429 samples/sec
+[Epoch 2 train_eval] Batch 1500: 3072000 samples, 14421 samples/sec
+[Epoch 2 train_eval] Batch 1600: 3276800 samples, 14385 samples/sec
+[Epoch 2 train_eval] Batch 1700: 3481600 samples, 14393 samples/sec
+[Epoch 2 train_eval] Batch 1800: 3686400 samples, 14312 samples/sec
+[Epoch 2 train_eval] Batch 1900: 3891200 samples, 14256 samples/sec
+[Epoch 2 train_eval] Batch 2000: 4096000 samples, 14266 samples/sec
+[Epoch 2 train_eval] Batch 2100: 4300800 samples, 14242 samples/sec
+[Epoch 2 train_eval] Batch 2200: 4505600 samples, 14253 samples/sec
+[Epoch 2 train_eval] Batch 2300: 4710400 samples, 14296 samples/sec
+[Epoch 2 train_eval] Batch 2400: 4915200 samples, 14349 samples/sec
+[Epoch 2 train_eval] Batch 2500: 5120000 samples, 14328 samples/sec
+[Epoch 2 train_eval] Batch 2600: 5324800 samples, 14294 samples/sec
+[Epoch 2 train_eval] Batch 2700: 5529600 samples, 14318 samples/sec
+[Epoch 2 train_eval] Batch 2800: 5734400 samples, 14346 samples/sec
+[Epoch 2 train_eval] Batch 2900: 5939200 samples, 14384 samples/sec
+[Epoch 2 train_eval] Batch 3000: 6144000 samples, 14407 samples/sec
+[Epoch 2 train_eval] Batch 3100: 6348800 samples, 14411 samples/sec
+[Epoch 2 train_eval] Batch 3200: 6553600 samples, 14402 samples/sec
+[Epoch 2 train_eval] Batch 3300: 6758400 samples, 14437 samples/sec
+[Epoch 2 train_eval] Batch 3400: 6963200 samples, 14426 samples/sec
+[Epoch 2 train_eval] Batch 3500: 7168000 samples, 14411 samples/sec
+[Epoch 2 train_eval] Batch 3600: 7372800 samples, 14394 samples/sec
+[Epoch 2 train_eval] Batch 3700: 7577600 samples, 14418 samples/sec
+[Epoch 2 train_eval] Batch 3800: 7782400 samples, 14415 samples/sec
+[Epoch 2 train_eval] Batch 3900: 7987200 samples, 14400 samples/sec
+[Epoch 2 train_eval] Batch 4000: 8192000 samples, 14376 samples/sec
+[Epoch 2 train_eval] Batch 4100: 8396800 samples, 14364 samples/sec
+[Epoch 2 train_eval] Batch 4200: 8601600 samples, 14346 samples/sec
+[Epoch 2 train_eval] Batch 4300: 8806400 samples, 14351 samples/sec
+[Epoch 2 train_eval] Batch 4400: 9011200 samples, 14333 samples/sec
+[Epoch 2 train_eval] Batch 4500: 9216000 samples, 14332 samples/sec
+[Epoch 2 train_eval] Batch 4600: 9420800 samples, 14298 samples/sec
+[Epoch 2 train_eval] Batch 4700: 9625600 samples, 14280 samples/sec
+[Epoch 2 train_eval] Batch 4800: 9830400 samples, 14263 samples/sec
+[Epoch 2 train_eval] Batch 4900: 10035200 samples, 14267 samples/sec
+[Epoch 2 train_eval] Batch 5000: 10240000 samples, 14286 samples/sec
+
+======================================================================
+[Epoch 2 train_eval] Epoch Summary
+======================================================================
+Total batches: 5000, Total time: 716.81s
+Throughput: 14285 samples/sec
+======================================================================
+
+[5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000]
+
+======================================================================
+[Epoch 2 train_eval] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_train_eval_predict_delta_cvr_1: 1.043684948840877
+auuc_train_eval_predict_delta_cvr_2: 0.988923492467401
+auuc_train_eval_predict_delta_cvr_3: 0.9636394584150044
+auuc_train_eval_predict_delta_cvr_4: 0.9719652045555867
+mean_auuc_train_eval: 0.9920532760697173
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_train_eval_predict_cost_7d_1: 0.891416582424248
+  auc_train_eval_predict_cost_7d_2: 0.8884736037335095
+  auc_train_eval_predict_cost_7d_3: 0.8350361434343675
+  auc_train_eval_predict_cost_7d_4: 0.8625889982845691
+[2026-11-17 16:01:08] [Epoch 2 train_eval] 指标评估完成
+======================================================================
+
+[2026-11-17 16:01:08] Epoch 2 训练集最终模型评估完成
+final_train_mean_auuc: 0.9920532760697173
+[Epoch 2 val] Batch 100: 204800 samples, 14368 samples/sec
+[Epoch 2 val] Batch 200: 409600 samples, 14298 samples/sec
+[Epoch 2 val] Batch 300: 614400 samples, 14453 samples/sec
+
+======================================================================
+[Epoch 2 val] Epoch Summary
+======================================================================
+Total batches: 343, Total time: 48.22s
+Throughput: 14567 samples/sec
+======================================================================
+
+[343, 343, 343, 343, 343, 343, 343, 343, 343, 343, 343]
+
+======================================================================
+[Epoch 2 val] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_val_predict_delta_cvr_1: 0.8620336207730029
+auuc_val_predict_delta_cvr_2: 0.9010317433361074
+auuc_val_predict_delta_cvr_3: 0.9144657147293984
+auuc_val_predict_delta_cvr_4: 0.8621262396099405
+mean_auuc_val: 0.8849143296121122
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_val_predict_cost_7d_1: 0.882232273195401
+  auc_val_predict_cost_7d_2: 0.877937478952788
+  auc_val_predict_cost_7d_3: 0.8262782738825585
+  auc_val_predict_cost_7d_4: 0.8725747027248826
+[2026-11-17 16:02:09] [Epoch 2 val] 指标评估完成
+======================================================================
+
+[2026-11-17 16:02:09] Epoch 2 验证完成
+early_stop_mean_auuc: 0.8849143296121122
+[Gate 诊断] Epoch 2 | valid | 700530 样本，343 batch | 熵为逐样本熵的平均值，单位 nat，最大值 ln(3)=1.0986
+  cvr_control: global=0.2507, cvr_row=0.3736, control_private=0.3757 | entropy=1.0717
+  cvr_t1: global=0.3014, cvr_row=0.3780, treatment_1=0.3206 | entropy=1.0922
+  cvr_t2: global=0.3607, cvr_row=0.3224, treatment_2=0.3169 | entropy=1.0967
+  cvr_t3: global=0.3880, cvr_row=0.3124, treatment_3=0.2996 | entropy=1.0909
+  cvr_t4: global=0.3812, cvr_row=0.3148, treatment_4=0.3039 | entropy=1.0925
+  cost_t1: global=0.3385, cost_row=0.2650, treatment_1=0.3966 | entropy=1.0766
+  cost_t2: global=0.4851, cost_row=0.2888, treatment_2=0.2261 | entropy=1.0355
+  cost_t3: global=0.5544, cost_row=0.2478, treatment_3=0.1977 | entropy=0.9733
+  cost_t4: global=0.6328, cost_row=0.1879, treatment_4=0.1793 | entropy=0.8973
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Epoch 2 model saved to: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_4t_motto_02/v10_train_0716_1013_epoch2
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Best model updated at epoch 2
+
+[2026-11-17 16:03:38] ========== Epoch 3 开始 ==========
+[Epoch 3 train] Batch 100: 204800 samples, 5252 samples/sec | data_loss=0.499398 | l2_loss=0.009886 | total_loss=0.509284
+[Epoch 3 train] Batch 200: 409600 samples, 5445 samples/sec | data_loss=0.637084 | l2_loss=0.009870 | total_loss=0.646953
+[Epoch 3 train] Batch 300: 614400 samples, 5527 samples/sec | data_loss=0.194843 | l2_loss=0.009845 | total_loss=0.204688
+[Epoch 3 train] Batch 400: 819200 samples, 5575 samples/sec | data_loss=1.389063 | l2_loss=0.009823 | total_loss=1.398886
+[Epoch 3 train] Batch 500: 1024000 samples, 5587 samples/sec | data_loss=0.483866 | l2_loss=0.009797 | total_loss=0.493663
+[Epoch 3 train] Batch 600: 1228800 samples, 5619 samples/sec | data_loss=1.116587 | l2_loss=0.009768 | total_loss=1.126354
+[Epoch 3 train] Batch 700: 1433600 samples, 5649 samples/sec | data_loss=0.673582 | l2_loss=0.009749 | total_loss=0.683332
+[Epoch 3 train] Batch 800: 1638400 samples, 5674 samples/sec | data_loss=0.183400 | l2_loss=0.009729 | total_loss=0.193129
+[Epoch 3 train] Batch 900: 1843200 samples, 5690 samples/sec | data_loss=0.969869 | l2_loss=0.009712 | total_loss=0.979580
+[Epoch 3 train] Batch 1000: 2048000 samples, 5704 samples/sec | data_loss=0.960072 | l2_loss=0.009692 | total_loss=0.969765
+[Epoch 3 train] Batch 1100: 2252800 samples, 5718 samples/sec | data_loss=0.565424 | l2_loss=0.009671 | total_loss=0.575095
+[Epoch 3 train] Batch 1200: 2457600 samples, 5727 samples/sec | data_loss=0.841251 | l2_loss=0.009650 | total_loss=0.850901
+[Epoch 3 train] Batch 1300: 2662400 samples, 5725 samples/sec | data_loss=0.232393 | l2_loss=0.009633 | total_loss=0.242026
+[Epoch 3 train] Batch 1400: 2867200 samples, 5730 samples/sec | data_loss=0.399232 | l2_loss=0.009622 | total_loss=0.408855
+[Epoch 3 train] Batch 1500: 3072000 samples, 5733 samples/sec | data_loss=0.762268 | l2_loss=0.009611 | total_loss=0.771880
+[Epoch 3 train] Batch 1600: 3276800 samples, 5736 samples/sec | data_loss=0.942983 | l2_loss=0.009594 | total_loss=0.952576
+[Epoch 3 train] Batch 1700: 3481600 samples, 5739 samples/sec | data_loss=0.413315 | l2_loss=0.009589 | total_loss=0.422904
+[Epoch 3 train] Batch 1800: 3686400 samples, 5738 samples/sec | data_loss=1.443228 | l2_loss=0.009584 | total_loss=1.452811
+[Epoch 3 train] Batch 1900: 3891200 samples, 5744 samples/sec | data_loss=0.323409 | l2_loss=0.009576 | total_loss=0.332985
+[Epoch 3 train] Batch 2000: 4096000 samples, 5749 samples/sec | data_loss=0.923582 | l2_loss=0.009569 | total_loss=0.933152
+[Epoch 3 train] Batch 2100: 4300800 samples, 5756 samples/sec | data_loss=0.688952 | l2_loss=0.009556 | total_loss=0.698508
+[Epoch 3 train] Batch 2200: 4505600 samples, 5756 samples/sec | data_loss=0.892568 | l2_loss=0.009545 | total_loss=0.902113
+[Epoch 3 train] Batch 2300: 4710400 samples, 5761 samples/sec | data_loss=0.799978 | l2_loss=0.009529 | total_loss=0.809507
+[Epoch 3 train] Batch 2400: 4915200 samples, 5767 samples/sec | data_loss=0.279196 | l2_loss=0.009522 | total_loss=0.288718
+[Epoch 3 train] Batch 2500: 5120000 samples, 5773 samples/sec | data_loss=0.500063 | l2_loss=0.009519 | total_loss=0.509582
+[Epoch 3 train] Batch 2600: 5324800 samples, 5777 samples/sec | data_loss=0.459612 | l2_loss=0.009503 | total_loss=0.469115
+[Epoch 3 train] Batch 2700: 5529600 samples, 5783 samples/sec | data_loss=1.629503 | l2_loss=0.009488 | total_loss=1.638991
+[Epoch 3 train] Batch 2800: 5734400 samples, 5785 samples/sec | data_loss=0.390231 | l2_loss=0.009490 | total_loss=0.399721
+[Epoch 3 train] Batch 2900: 5939200 samples, 5787 samples/sec | data_loss=0.203034 | l2_loss=0.009482 | total_loss=0.212516
+[Epoch 3 train] Batch 3000: 6144000 samples, 5790 samples/sec | data_loss=0.674031 | l2_loss=0.009480 | total_loss=0.683511
+[Epoch 3 train] Batch 3100: 6348800 samples, 5793 samples/sec | data_loss=0.393758 | l2_loss=0.009467 | total_loss=0.403225
+[Epoch 3 train] Batch 3200: 6553600 samples, 5794 samples/sec | data_loss=0.893659 | l2_loss=0.009458 | total_loss=0.903117
+[Epoch 3 train] Batch 3300: 6758400 samples, 5795 samples/sec | data_loss=0.659279 | l2_loss=0.009457 | total_loss=0.668735
+[Epoch 3 train] Batch 3400: 6963200 samples, 5797 samples/sec | data_loss=0.246131 | l2_loss=0.009443 | total_loss=0.255574
+[Epoch 3 train] Batch 3500: 7168000 samples, 5798 samples/sec | data_loss=1.049567 | l2_loss=0.009439 | total_loss=1.059006
+[Epoch 3 train] Batch 3600: 7372800 samples, 5800 samples/sec | data_loss=0.887888 | l2_loss=0.009441 | total_loss=0.897329
+[Epoch 3 train] Batch 3700: 7577600 samples, 5801 samples/sec | data_loss=0.356986 | l2_loss=0.009448 | total_loss=0.366434
+[Epoch 3 train] Batch 3800: 7782400 samples, 5803 samples/sec | data_loss=0.241215 | l2_loss=0.009452 | total_loss=0.250666
+[Epoch 3 train] Batch 3900: 7987200 samples, 5806 samples/sec | data_loss=0.462679 | l2_loss=0.009450 | total_loss=0.472129
+[Epoch 3 train] Batch 4000: 8192000 samples, 5810 samples/sec | data_loss=0.624243 | l2_loss=0.009447 | total_loss=0.633691
+[Epoch 3 train] Batch 4100: 8396800 samples, 5813 samples/sec | data_loss=0.498761 | l2_loss=0.009443 | total_loss=0.508204
+[Epoch 3 train] Batch 4200: 8601600 samples, 5815 samples/sec | data_loss=1.092670 | l2_loss=0.009438 | total_loss=1.102108
+[Epoch 3 train] Batch 4300: 8806400 samples, 5816 samples/sec | data_loss=0.317476 | l2_loss=0.009444 | total_loss=0.326921
+[Epoch 3 train] Batch 4400: 9011200 samples, 5818 samples/sec | data_loss=1.741401 | l2_loss=0.009453 | total_loss=1.750853
+[Epoch 3 train] Batch 4500: 9216000 samples, 5819 samples/sec | data_loss=0.522483 | l2_loss=0.009453 | total_loss=0.531936
+[Epoch 3 train] Batch 4600: 9420800 samples, 5822 samples/sec | data_loss=0.173250 | l2_loss=0.009456 | total_loss=0.182707
+[Epoch 3 train] Batch 4700: 9625600 samples, 5821 samples/sec | data_loss=0.305861 | l2_loss=0.009447 | total_loss=0.315308
+[Epoch 3 train] Batch 4800: 9830400 samples, 5823 samples/sec | data_loss=0.176487 | l2_loss=0.009446 | total_loss=0.185933
+[Epoch 3 train] Batch 4900: 10035200 samples, 5819 samples/sec | data_loss=1.391551 | l2_loss=0.009452 | total_loss=1.401003
+[Epoch 3 train] Batch 5000: 10240000 samples, 5816 samples/sec | data_loss=0.484200 | l2_loss=0.009456 | total_loss=0.493656
+
+======================================================================
+[Epoch 3 train] Epoch Summary
+======================================================================
+Total batches: 5000, Total time: 1760.72s
+Throughput: 5816 samples/sec
+======================================================================
+
+total_loss_mean: 0.6821963997110725
+[2026-11-17 16:32:59] Epoch 3 训练完成
+Epoch 3, Total Loss: 0.6821963997110725
+[2026-11-17 16:32:59] Epoch 3 训练集最终模型评估开始
+[Epoch 3 train_eval] Batch 100: 204800 samples, 14826 samples/sec
+[Epoch 3 train_eval] Batch 200: 409600 samples, 14790 samples/sec
+[Epoch 3 train_eval] Batch 300: 614400 samples, 15016 samples/sec
+[Epoch 3 train_eval] Batch 400: 819200 samples, 15249 samples/sec
+[Epoch 3 train_eval] Batch 500: 1024000 samples, 15189 samples/sec
+[Epoch 3 train_eval] Batch 600: 1228800 samples, 15082 samples/sec
+[Epoch 3 train_eval] Batch 700: 1433600 samples, 15142 samples/sec
+[Epoch 3 train_eval] Batch 800: 1638400 samples, 15161 samples/sec
+[Epoch 3 train_eval] Batch 900: 1843200 samples, 15129 samples/sec
+[Epoch 3 train_eval] Batch 1000: 2048000 samples, 15186 samples/sec
+[Epoch 3 train_eval] Batch 1100: 2252800 samples, 15206 samples/sec
+[Epoch 3 train_eval] Batch 1200: 2457600 samples, 15284 samples/sec
+[Epoch 3 train_eval] Batch 1300: 2662400 samples, 15383 samples/sec
+[Epoch 3 train_eval] Batch 1400: 2867200 samples, 15465 samples/sec
+[Epoch 3 train_eval] Batch 1500: 3072000 samples, 15521 samples/sec
+[Epoch 3 train_eval] Batch 1600: 3276800 samples, 15557 samples/sec
+[Epoch 3 train_eval] Batch 1700: 3481600 samples, 15629 samples/sec
+[Epoch 3 train_eval] Batch 1800: 3686400 samples, 15720 samples/sec
+[Epoch 3 train_eval] Batch 1900: 3891200 samples, 15792 samples/sec
+[Epoch 3 train_eval] Batch 2000: 4096000 samples, 15849 samples/sec
+[Epoch 3 train_eval] Batch 2100: 4300800 samples, 15905 samples/sec
+[Epoch 3 train_eval] Batch 2200: 4505600 samples, 15948 samples/sec
+[Epoch 3 train_eval] Batch 2300: 4710400 samples, 15987 samples/sec
+[Epoch 3 train_eval] Batch 2400: 4915200 samples, 15986 samples/sec
+[Epoch 3 train_eval] Batch 2500: 5120000 samples, 15977 samples/sec
+[Epoch 3 train_eval] Batch 2600: 5324800 samples, 15973 samples/sec
+[Epoch 3 train_eval] Batch 2700: 5529600 samples, 15967 samples/sec
+[Epoch 3 train_eval] Batch 2800: 5734400 samples, 15967 samples/sec
+[Epoch 3 train_eval] Batch 2900: 5939200 samples, 15962 samples/sec
+[Epoch 3 train_eval] Batch 3000: 6144000 samples, 15952 samples/sec
+[Epoch 3 train_eval] Batch 3100: 6348800 samples, 15936 samples/sec
+[Epoch 3 train_eval] Batch 3200: 6553600 samples, 15892 samples/sec
+[Epoch 3 train_eval] Batch 3300: 6758400 samples, 15883 samples/sec
+[Epoch 3 train_eval] Batch 3400: 6963200 samples, 15860 samples/sec
+[Epoch 3 train_eval] Batch 3500: 7168000 samples, 15879 samples/sec
+[Epoch 3 train_eval] Batch 3600: 7372800 samples, 15861 samples/sec
+[Epoch 3 train_eval] Batch 3700: 7577600 samples, 15869 samples/sec
+[Epoch 3 train_eval] Batch 3800: 7782400 samples, 15855 samples/sec
+[Epoch 3 train_eval] Batch 3900: 7987200 samples, 15858 samples/sec
+[Epoch 3 train_eval] Batch 4000: 8192000 samples, 15859 samples/sec
+[Epoch 3 train_eval] Batch 4100: 8396800 samples, 15845 samples/sec
+[Epoch 3 train_eval] Batch 4200: 8601600 samples, 15817 samples/sec
+[Epoch 3 train_eval] Batch 4300: 8806400 samples, 15804 samples/sec
+[Epoch 3 train_eval] Batch 4400: 9011200 samples, 15800 samples/sec
+[Epoch 3 train_eval] Batch 4500: 9216000 samples, 15791 samples/sec
+[Epoch 3 train_eval] Batch 4600: 9420800 samples, 15792 samples/sec
+[Epoch 3 train_eval] Batch 4700: 9625600 samples, 15808 samples/sec
+[Epoch 3 train_eval] Batch 4800: 9830400 samples, 15806 samples/sec
+[Epoch 3 train_eval] Batch 4900: 10035200 samples, 15796 samples/sec
+[Epoch 3 train_eval] Batch 5000: 10240000 samples, 15787 samples/sec
+
+======================================================================
+[Epoch 3 train_eval] Epoch Summary
+======================================================================
+Total batches: 5000, Total time: 648.63s
+Throughput: 15787 samples/sec
+======================================================================
+
+[5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000]
+
+======================================================================
+[Epoch 3 train_eval] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_train_eval_predict_delta_cvr_1: 1.0412589546826947
+auuc_train_eval_predict_delta_cvr_2: 0.9723598701091443
+auuc_train_eval_predict_delta_cvr_3: 0.9629344842875253
+auuc_train_eval_predict_delta_cvr_4: 0.9654259108869298
+mean_auuc_train_eval: 0.9854948049915735
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_train_eval_predict_cost_7d_1: 0.8884793967725519
+  auc_train_eval_predict_cost_7d_2: 0.8858150202674843
+  auc_train_eval_predict_cost_7d_3: 0.8349992934681563
+  auc_train_eval_predict_cost_7d_4: 0.8602320997662823
+[2026-11-17 16:48:24] [Epoch 3 train_eval] 指标评估完成
+======================================================================
+
+[2026-11-17 16:48:24] Epoch 3 训练集最终模型评估完成
+final_train_mean_auuc: 0.9854948049915735
+[Epoch 3 val] Batch 100: 204800 samples, 15201 samples/sec
+[Epoch 3 val] Batch 200: 409600 samples, 15599 samples/sec
+[Epoch 3 val] Batch 300: 614400 samples, 15671 samples/sec
+
+======================================================================
+[Epoch 3 val] Epoch Summary
+======================================================================
+Total batches: 343, Total time: 44.55s
+Throughput: 15767 samples/sec
+======================================================================
+
+[343, 343, 343, 343, 343, 343, 343, 343, 343, 343, 343]
+
+======================================================================
+[Epoch 3 val] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_val_predict_delta_cvr_1: 0.8241856945291469
+auuc_val_predict_delta_cvr_2: 0.8363799097014444
+auuc_val_predict_delta_cvr_3: 0.8332716029551441
+auuc_val_predict_delta_cvr_4: 0.8566360305316049
+mean_auuc_val: 0.837618309429335
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_val_predict_cost_7d_1: 0.8788508174684542
+  auc_val_predict_cost_7d_2: 0.8750018209154289
+  auc_val_predict_cost_7d_3: 0.8254569681874651
+  auc_val_predict_cost_7d_4: 0.8698589457442059
+[2026-11-17 16:49:20] [Epoch 3 val] 指标评估完成
+======================================================================
+
+[2026-11-17 16:49:20] Epoch 3 验证完成
+early_stop_mean_auuc: 0.837618309429335
+[Gate 诊断] Epoch 3 | valid | 700530 样本，343 batch | 熵为逐样本熵的平均值，单位 nat，最大值 ln(3)=1.0986
+  cvr_control: global=0.2259, cvr_row=0.3855, control_private=0.3886 | entropy=1.0595
+  cvr_t1: global=0.2528, cvr_row=0.4215, treatment_1=0.3256 | entropy=1.0731
+  cvr_t2: global=0.3539, cvr_row=0.3150, treatment_2=0.3312 | entropy=1.0965
+  cvr_t3: global=0.4336, cvr_row=0.2828, treatment_3=0.2837 | entropy=1.0733
+  cvr_t4: global=0.4005, cvr_row=0.3032, treatment_4=0.2964 | entropy=1.0863
+  cost_t1: global=0.2601, cost_row=0.2253, treatment_1=0.5147 | entropy=1.0172
+  cost_t2: global=0.3968, cost_row=0.3017, treatment_2=0.3015 | entropy=1.0761
+  cost_t3: global=0.4986, cost_row=0.2645, treatment_3=0.2370 | entropy=1.0089
+  cost_t4: global=0.5739, cost_row=0.1740, treatment_4=0.2521 | entropy=0.9430
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Epoch 3 model saved to: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_4t_motto_02/v10_train_0716_1013_epoch3
+
+[2026-11-17 16:50:25] ========== Epoch 4 开始 ==========
+[Epoch 4 train] Batch 100: 204800 samples, 5523 samples/sec | data_loss=0.712640 | l2_loss=0.009451 | total_loss=0.722091
+[Epoch 4 train] Batch 200: 409600 samples, 5660 samples/sec | data_loss=0.866781 | l2_loss=0.009457 | total_loss=0.876238
+[Epoch 4 train] Batch 300: 614400 samples, 5714 samples/sec | data_loss=0.408218 | l2_loss=0.009456 | total_loss=0.417674
+[Epoch 4 train] Batch 400: 819200 samples, 5732 samples/sec | data_loss=0.361253 | l2_loss=0.009460 | total_loss=0.370713
+[Epoch 4 train] Batch 500: 1024000 samples, 5753 samples/sec | data_loss=0.546483 | l2_loss=0.009459 | total_loss=0.555942
+[Epoch 4 train] Batch 600: 1228800 samples, 5763 samples/sec | data_loss=0.757407 | l2_loss=0.009451 | total_loss=0.766857
+[Epoch 4 train] Batch 700: 1433600 samples, 5771 samples/sec | data_loss=0.827617 | l2_loss=0.009453 | total_loss=0.837070
+[Epoch 4 train] Batch 800: 1638400 samples, 5770 samples/sec | data_loss=0.607135 | l2_loss=0.009454 | total_loss=0.616589
+[Epoch 4 train] Batch 900: 1843200 samples, 5772 samples/sec | data_loss=0.546822 | l2_loss=0.009454 | total_loss=0.556276
+[Epoch 4 train] Batch 1000: 2048000 samples, 5772 samples/sec | data_loss=0.294766 | l2_loss=0.009457 | total_loss=0.304223
+[Epoch 4 train] Batch 1100: 2252800 samples, 5781 samples/sec | data_loss=0.974017 | l2_loss=0.009459 | total_loss=0.983477
+[Epoch 4 train] Batch 1200: 2457600 samples, 5788 samples/sec | data_loss=0.492719 | l2_loss=0.009462 | total_loss=0.502181
+[Epoch 4 train] Batch 1300: 2662400 samples, 5796 samples/sec | data_loss=0.398057 | l2_loss=0.009473 | total_loss=0.407530
+[Epoch 4 train] Batch 1400: 2867200 samples, 5789 samples/sec | data_loss=1.507533 | l2_loss=0.009489 | total_loss=1.517022
+[Epoch 4 train] Batch 1500: 3072000 samples, 5796 samples/sec | data_loss=0.827557 | l2_loss=0.009493 | total_loss=0.837050
+[Epoch 4 train] Batch 1600: 3276800 samples, 5798 samples/sec | data_loss=0.156792 | l2_loss=0.009503 | total_loss=0.166295
+[Epoch 4 train] Batch 1700: 3481600 samples, 5798 samples/sec | data_loss=1.125688 | l2_loss=0.009522 | total_loss=1.135210
+[Epoch 4 train] Batch 1800: 3686400 samples, 5796 samples/sec | data_loss=0.574464 | l2_loss=0.009534 | total_loss=0.583998
+[Epoch 4 train] Batch 1900: 3891200 samples, 5796 samples/sec | data_loss=0.791206 | l2_loss=0.009545 | total_loss=0.800752
+[Epoch 4 train] Batch 2000: 4096000 samples, 5799 samples/sec | data_loss=0.869219 | l2_loss=0.009555 | total_loss=0.878774
+[Epoch 4 train] Batch 2100: 4300800 samples, 5801 samples/sec | data_loss=0.751668 | l2_loss=0.009562 | total_loss=0.761231
+[Epoch 4 train] Batch 2200: 4505600 samples, 5800 samples/sec | data_loss=0.399010 | l2_loss=0.009562 | total_loss=0.408572
+[Epoch 4 train] Batch 2300: 4710400 samples, 5795 samples/sec | data_loss=0.539899 | l2_loss=0.009564 | total_loss=0.549463
+[Epoch 4 train] Batch 2400: 4915200 samples, 5796 samples/sec | data_loss=0.366317 | l2_loss=0.009577 | total_loss=0.375894
+[Epoch 4 train] Batch 2500: 5120000 samples, 5797 samples/sec | data_loss=0.411436 | l2_loss=0.009595 | total_loss=0.421031
+[Epoch 4 train] Batch 2600: 5324800 samples, 5792 samples/sec | data_loss=0.459738 | l2_loss=0.009597 | total_loss=0.469335
+[Epoch 4 train] Batch 2700: 5529600 samples, 5797 samples/sec | data_loss=0.372936 | l2_loss=0.009604 | total_loss=0.382540
+[Epoch 4 train] Batch 2800: 5734400 samples, 5803 samples/sec | data_loss=0.414524 | l2_loss=0.009626 | total_loss=0.424150
+[Epoch 4 train] Batch 2900: 5939200 samples, 5807 samples/sec | data_loss=0.884933 | l2_loss=0.009632 | total_loss=0.894565
+[Epoch 4 train] Batch 3000: 6144000 samples, 5810 samples/sec | data_loss=0.578340 | l2_loss=0.009637 | total_loss=0.587977
+[Epoch 4 train] Batch 3100: 6348800 samples, 5816 samples/sec | data_loss=0.696455 | l2_loss=0.009633 | total_loss=0.706088
+[Epoch 4 train] Batch 3200: 6553600 samples, 5818 samples/sec | data_loss=1.628803 | l2_loss=0.009633 | total_loss=1.638435
+[Epoch 4 train] Batch 3300: 6758400 samples, 5821 samples/sec | data_loss=0.376703 | l2_loss=0.009647 | total_loss=0.386350
+[Epoch 4 train] Batch 3400: 6963200 samples, 5823 samples/sec | data_loss=0.295992 | l2_loss=0.009652 | total_loss=0.305643
+[Epoch 4 train] Batch 3500: 7168000 samples, 5824 samples/sec | data_loss=0.213633 | l2_loss=0.009664 | total_loss=0.223297
+[Epoch 4 train] Batch 3600: 7372800 samples, 5825 samples/sec | data_loss=1.024421 | l2_loss=0.009688 | total_loss=1.034109
+[Epoch 4 train] Batch 3700: 7577600 samples, 5828 samples/sec | data_loss=0.811361 | l2_loss=0.009706 | total_loss=0.821067
+[Epoch 4 train] Batch 3800: 7782400 samples, 5829 samples/sec | data_loss=1.252055 | l2_loss=0.009726 | total_loss=1.261781
+[Epoch 4 train] Batch 3900: 7987200 samples, 5832 samples/sec | data_loss=1.091143 | l2_loss=0.009740 | total_loss=1.100883
+[Epoch 4 train] Batch 4000: 8192000 samples, 5833 samples/sec | data_loss=0.909074 | l2_loss=0.009744 | total_loss=0.918818
+[Epoch 4 train] Batch 4100: 8396800 samples, 5834 samples/sec | data_loss=0.886520 | l2_loss=0.009747 | total_loss=0.896268
+[Epoch 4 train] Batch 4200: 8601600 samples, 5836 samples/sec | data_loss=0.268548 | l2_loss=0.009752 | total_loss=0.278300
+[Epoch 4 train] Batch 4300: 8806400 samples, 5836 samples/sec | data_loss=0.978318 | l2_loss=0.009765 | total_loss=0.988083
+[Epoch 4 train] Batch 4400: 9011200 samples, 5837 samples/sec | data_loss=1.331933 | l2_loss=0.009781 | total_loss=1.341714
+[Epoch 4 train] Batch 4500: 9216000 samples, 5837 samples/sec | data_loss=0.659365 | l2_loss=0.009780 | total_loss=0.669145
+[Epoch 4 train] Batch 4600: 9420800 samples, 5838 samples/sec | data_loss=0.610149 | l2_loss=0.009789 | total_loss=0.619938
+[Epoch 4 train] Batch 4700: 9625600 samples, 5840 samples/sec | data_loss=0.497835 | l2_loss=0.009796 | total_loss=0.507631
+[Epoch 4 train] Batch 4800: 9830400 samples, 5842 samples/sec | data_loss=0.885102 | l2_loss=0.009811 | total_loss=0.894913
+[Epoch 4 train] Batch 4900: 10035200 samples, 5843 samples/sec | data_loss=1.303288 | l2_loss=0.009831 | total_loss=1.313119
+[Epoch 4 train] Batch 5000: 10240000 samples, 5843 samples/sec | data_loss=0.950718 | l2_loss=0.009841 | total_loss=0.960559
+
+======================================================================
+[Epoch 4 train] Epoch Summary
+======================================================================
+Total batches: 5000, Total time: 1752.70s
+Throughput: 5842 samples/sec
+======================================================================
+
+total_loss_mean: 0.6595804105117917
+[2026-11-17 17:19:38] Epoch 4 训练完成
+Epoch 4, Total Loss: 0.6595804105117917
+[2026-11-17 17:19:38] Epoch 4 训练集最终模型评估开始
+[Epoch 4 train_eval] Batch 100: 204800 samples, 15665 samples/sec
+[Epoch 4 train_eval] Batch 200: 409600 samples, 15799 samples/sec
+[Epoch 4 train_eval] Batch 300: 614400 samples, 15743 samples/sec
+[Epoch 4 train_eval] Batch 400: 819200 samples, 15625 samples/sec
+[Epoch 4 train_eval] Batch 500: 1024000 samples, 15661 samples/sec
+[Epoch 4 train_eval] Batch 600: 1228800 samples, 15574 samples/sec
+[Epoch 4 train_eval] Batch 700: 1433600 samples, 15597 samples/sec
+[Epoch 4 train_eval] Batch 800: 1638400 samples, 15513 samples/sec
+[Epoch 4 train_eval] Batch 900: 1843200 samples, 15493 samples/sec
+[Epoch 4 train_eval] Batch 1000: 2048000 samples, 15501 samples/sec
+[Epoch 4 train_eval] Batch 1100: 2252800 samples, 15514 samples/sec
+[Epoch 4 train_eval] Batch 1200: 2457600 samples, 15468 samples/sec
+[Epoch 4 train_eval] Batch 1300: 2662400 samples, 15458 samples/sec
+[Epoch 4 train_eval] Batch 1400: 2867200 samples, 15490 samples/sec
+[Epoch 4 train_eval] Batch 1500: 3072000 samples, 15504 samples/sec
+[Epoch 4 train_eval] Batch 1600: 3276800 samples, 15497 samples/sec
+[Epoch 4 train_eval] Batch 1700: 3481600 samples, 15548 samples/sec
+[Epoch 4 train_eval] Batch 1800: 3686400 samples, 15547 samples/sec
+[Epoch 4 train_eval] Batch 1900: 3891200 samples, 15505 samples/sec
+[Epoch 4 train_eval] Batch 2000: 4096000 samples, 15475 samples/sec
+[Epoch 4 train_eval] Batch 2100: 4300800 samples, 15530 samples/sec
+[Epoch 4 train_eval] Batch 2200: 4505600 samples, 15515 samples/sec
+[Epoch 4 train_eval] Batch 2300: 4710400 samples, 15521 samples/sec
+[Epoch 4 train_eval] Batch 2400: 4915200 samples, 15518 samples/sec
+[Epoch 4 train_eval] Batch 2500: 5120000 samples, 15537 samples/sec
+[Epoch 4 train_eval] Batch 2600: 5324800 samples, 15545 samples/sec
+[Epoch 4 train_eval] Batch 2700: 5529600 samples, 15552 samples/sec
+[Epoch 4 train_eval] Batch 2800: 5734400 samples, 15519 samples/sec
+[Epoch 4 train_eval] Batch 2900: 5939200 samples, 15514 samples/sec
+[Epoch 4 train_eval] Batch 3000: 6144000 samples, 15528 samples/sec
+[Epoch 4 train_eval] Batch 3100: 6348800 samples, 15492 samples/sec
+[Epoch 4 train_eval] Batch 3200: 6553600 samples, 15458 samples/sec
+[Epoch 4 train_eval] Batch 3300: 6758400 samples, 15441 samples/sec
+[Epoch 4 train_eval] Batch 3400: 6963200 samples, 15470 samples/sec
+[Epoch 4 train_eval] Batch 3500: 7168000 samples, 15481 samples/sec
+[Epoch 4 train_eval] Batch 3600: 7372800 samples, 15461 samples/sec
+[Epoch 4 train_eval] Batch 3700: 7577600 samples, 15460 samples/sec
+[Epoch 4 train_eval] Batch 3800: 7782400 samples, 15443 samples/sec
+[Epoch 4 train_eval] Batch 3900: 7987200 samples, 15430 samples/sec
+[Epoch 4 train_eval] Batch 4000: 8192000 samples, 15390 samples/sec
+[Epoch 4 train_eval] Batch 4100: 8396800 samples, 15387 samples/sec
+[Epoch 4 train_eval] Batch 4200: 8601600 samples, 15382 samples/sec
+[Epoch 4 train_eval] Batch 4300: 8806400 samples, 15405 samples/sec
+[Epoch 4 train_eval] Batch 4400: 9011200 samples, 15412 samples/sec
+[Epoch 4 train_eval] Batch 4500: 9216000 samples, 15416 samples/sec
+[Epoch 4 train_eval] Batch 4600: 9420800 samples, 15416 samples/sec
+[Epoch 4 train_eval] Batch 4700: 9625600 samples, 15426 samples/sec
+[Epoch 4 train_eval] Batch 4800: 9830400 samples, 15434 samples/sec
+[Epoch 4 train_eval] Batch 4900: 10035200 samples, 15439 samples/sec
+[Epoch 4 train_eval] Batch 5000: 10240000 samples, 15438 samples/sec
+
+======================================================================
+[Epoch 4 train_eval] Epoch Summary
+======================================================================
+Total batches: 5000, Total time: 663.31s
+Throughput: 15438 samples/sec
+======================================================================
+
+[5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000]
+
+======================================================================
+[Epoch 4 train_eval] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_train_eval_predict_delta_cvr_1: 1.1012427090209576
+auuc_train_eval_predict_delta_cvr_2: 1.016083601454371
+auuc_train_eval_predict_delta_cvr_3: 0.9813695659826979
+auuc_train_eval_predict_delta_cvr_4: 0.9871402176520394
+mean_auuc_train_eval: 1.0214590235275165
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_train_eval_predict_cost_7d_1: 0.887483153940175
+  auc_train_eval_predict_cost_7d_2: 0.8854481383776752
+  auc_train_eval_predict_cost_7d_3: 0.8330093321419686
+  auc_train_eval_predict_cost_7d_4: 0.8595564659799282
+[2026-11-17 17:35:18] [Epoch 4 train_eval] 指标评估完成
+======================================================================
+
+[2026-11-17 17:35:18] Epoch 4 训练集最终模型评估完成
+final_train_mean_auuc: 1.0214590235275165
+[Epoch 4 val] Batch 100: 204800 samples, 15480 samples/sec
+[Epoch 4 val] Batch 200: 409600 samples, 15777 samples/sec
+[Epoch 4 val] Batch 300: 614400 samples, 15962 samples/sec
+
+======================================================================
+[Epoch 4 val] Epoch Summary
+======================================================================
+Total batches: 343, Total time: 44.03s
+Throughput: 15955 samples/sec
+======================================================================
+
+[343, 343, 343, 343, 343, 343, 343, 343, 343, 343, 343]
+
+======================================================================
+[Epoch 4 val] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_val_predict_delta_cvr_1: 0.8295312519963621
+auuc_val_predict_delta_cvr_2: 0.8480017563472567
+auuc_val_predict_delta_cvr_3: 0.8236489033887967
+auuc_val_predict_delta_cvr_4: 0.8185882157539067
+mean_auuc_val: 0.8299425318715806
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_val_predict_cost_7d_1: 0.8776775629836292
+  auc_val_predict_cost_7d_2: 0.874533508640652
+  auc_val_predict_cost_7d_3: 0.8225632078910802
+  auc_val_predict_cost_7d_4: 0.8694249284598492
+[2026-11-17 17:36:14] [Epoch 4 val] 指标评估完成
+======================================================================
+
+[2026-11-17 17:36:14] Epoch 4 验证完成
+early_stop_mean_auuc: 0.8299425318715806
+[Gate 诊断] Epoch 4 | valid | 700530 样本，343 batch | 熵为逐样本熵的平均值，单位 nat，最大值 ln(3)=1.0986
+  cvr_control: global=0.2216, cvr_row=0.3796, control_private=0.3988 | entropy=1.0528
+  cvr_t1: global=0.2321, cvr_row=0.4508, treatment_1=0.3171 | entropy=1.0550
+  cvr_t2: global=0.3940, cvr_row=0.2800, treatment_2=0.3260 | entropy=1.0850
+  cvr_t3: global=0.5537, cvr_row=0.2160, treatment_3=0.2303 | entropy=0.9876
+  cvr_t4: global=0.4730, cvr_row=0.2654, treatment_4=0.2616 | entropy=1.0490
+  cost_t1: global=0.2293, cost_row=0.1926, treatment_1=0.5781 | entropy=0.9559
+  cost_t2: global=0.3768, cost_row=0.2986, treatment_2=0.3246 | entropy=1.0744
+  cost_t3: global=0.4910, cost_row=0.3032, treatment_3=0.2058 | entropy=0.9988
+  cost_t4: global=0.5644, cost_row=0.1588, treatment_4=0.2769 | entropy=0.9347
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Epoch 4 model saved to: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_4t_motto_02/v10_train_0716_1013_epoch4
+Early stopping at Epoch 4 with best_mean_AUUC: 0.8849143296121122
+All epoch models saved to: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_4t_motto_02/v10_train_0716_1013_epochX
+Best model saved to: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_4t_motto_02/v10_train_0716_1013
+Best mean AUUC_val: 0.8849143296121122
+Best epoch: 2
+Now epoch: 4
+WARNING:tensorflow:No training configuration found in save file, so the model was *not* compiled. Compile it manually.
+WARNING:tensorflow:No training configuration found in save file, so the model was *not* compiled. Compile it manually.
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+[ test] Batch 100: 204800 samples, 15854 samples/sec
+[ test] Batch 200: 409600 samples, 16247 samples/sec
+[ test] Batch 300: 614400 samples, 16156 samples/sec
+[ test] Batch 400: 819200 samples, 16089 samples/sec
+[ test] Batch 500: 1024000 samples, 16044 samples/sec
+[ test] Batch 600: 1228800 samples, 16082 samples/sec
+[ test] Batch 700: 1433600 samples, 16111 samples/sec
+[ test] Batch 800: 1638400 samples, 16112 samples/sec
+
+======================================================================
+[ test] Epoch Summary
+======================================================================
+Total batches: 800, Total time: 101.70s
+Throughput: 16109 samples/sec
+======================================================================
+
+[800, 800, 800, 800, 800, 800, 800, 800, 800, 800, 800]
+
+======================================================================
+[ test] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_test_predict_delta_cvr_1: 0.9692148484909759
+auuc_test_predict_delta_cvr_2: 0.8900022568033821
+auuc_test_predict_delta_cvr_3: 0.8707824700270403
+auuc_test_predict_delta_cvr_4: 0.9547180834103774
+mean_auuc_test: 0.921179414682944
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_test_predict_cost_7d_1: 0.8836347415589461
+  auc_test_predict_cost_7d_2: 0.8789510674212255
+  auc_test_predict_cost_7d_3: 0.8265994708661984
+  auc_test_predict_cost_7d_4: 0.8831416682221739
+[2026-11-17 17:39:44] [ test] 指标评估完成
+======================================================================
+
+test_mean_auuc: 0.921179414682944
+WARNING:tensorflow:No training configuration found in save file, so the model was *not* compiled. Compile it manually.
+WARNING:tensorflow:No training configuration found in save file, so the model was *not* compiled. Compile it manually.
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+[ test] Batch 100: 204800 samples, 14770 samples/sec
+[ test] Batch 200: 409600 samples, 15274 samples/sec
+[ test] Batch 300: 614400 samples, 15526 samples/sec
+[ test] Batch 400: 819200 samples, 15546 samples/sec
+[ test] Batch 500: 1024000 samples, 15486 samples/sec
+[ test] Batch 600: 1228800 samples, 15572 samples/sec
+[ test] Batch 700: 1433600 samples, 15631 samples/sec
+[ test] Batch 800: 1638400 samples, 15706 samples/sec
+
+======================================================================
+[ test] Epoch Summary
+======================================================================
+Total batches: 800, Total time: 104.34s
+Throughput: 15703 samples/sec
+======================================================================
+
+[800, 800, 800, 800, 800, 800, 800, 800, 800, 800, 800]
+
+============================================================
+PCOC指标计算结果
+============================================================
+  PCOC: 0.8727
+  PCOC偏离度: 0.127340
+============================================================
+
+
+============================================================
+Cal-N指标计算结果
+============================================================
+  分桶数: 10
+  有效桶数: 10
+  Cal-N (对称误差RMS): 3.117477
+============================================================
+
+
+============================================================
+PCOC指标计算结果
+============================================================
+  PCOC: 0.7745
+  PCOC偏离度: 0.225456
+============================================================
+
+
+============================================================
+Cal-N指标计算结果
+============================================================
+  分桶数: 10
+  有效桶数: 10
+  Cal-N (对称误差RMS): 1.779296
+============================================================
+
+
+============================================================
+PCOC指标计算结果
+============================================================
+  PCOC: 0.9013
+  PCOC偏离度: 0.098730
+============================================================
+
+
+============================================================
+Cal-N指标计算结果
+============================================================
+  分桶数: 10
+  有效桶数: 10
+  Cal-N (对称误差RMS): 8.513735
+============================================================
+
+
+============================================================
+PCOC指标计算结果
+============================================================
+  PCOC: 1.6699
+  PCOC偏离度: 0.669887
+============================================================
+
+
+============================================================
+Cal-N指标计算结果
+============================================================
+  分桶数: 10
+  有效桶数: 10
+  Cal-N (对称误差RMS): 3.851983
+============================================================
+

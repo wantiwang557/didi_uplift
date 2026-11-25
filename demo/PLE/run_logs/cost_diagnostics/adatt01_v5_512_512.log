@@ -1,0 +1,84 @@
+nohup: ignoring input
+2026-11-20 15:52:02.806377: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 AVX512F AVX512_VNNI FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-11-20 15:52:03.010583: I tensorflow/core/util/util.cc:169] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-11-20 15:52:03.064706: E tensorflow/stream_executor/cuda/cuda_blas.cc:2981] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-11-20 15:52:04.081375: W tensorflow/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer.so.7'; dlerror: libnvinfer.so.7: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: /opt/conda-current/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64::/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server
+2026-11-20 15:52:04.083826: W tensorflow/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer_plugin.so.7'; dlerror: libnvinfer_plugin.so.7: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: /opt/conda-current/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64::/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server
+2026-11-20 15:52:04.083969: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Cannot dlopen some TensorRT libraries. If you would like to use Nvidia GPU with TensorRT, please make sure the missing libraries mentioned above are installed properly.
+load metric func from causalml...
+Using GPU: 0
+Num GPUs Available: 1
+2026-11-20 15:52:10.529577: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 AVX512F AVX512_VNNI FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-11-20 15:52:12.199273: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1616] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 577 MB memory:  -> device: 0, name: NVIDIA RTX A6000, pci bus id: 0000:4f:00.0, compute capability: 8.6
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+[test] Gate Usage skipped: AdaTT-sp Python layers were not found. Prediction metrics are unaffected.
+2026-11-20 15:52:20.600228: I tensorflow/stream_executor/cuda/cuda_blas.cc:1614] TensorFloat-32 will be used for the matrix multiplication. This will only be logged once.
+[ test] Batch 100: 204800 samples, 15106 samples/sec
+[ test] Batch 200: 409600 samples, 16415 samples/sec
+[ test] Batch 300: 614400 samples, 16818 samples/sec
+[ test] Batch 400: 819200 samples, 16980 samples/sec
+[ test] Batch 500: 1024000 samples, 17236 samples/sec
+[ test] Batch 600: 1228800 samples, 17338 samples/sec
+[ test] Batch 700: 1433600 samples, 17448 samples/sec
+
+======================================================================
+[ test] Epoch Summary
+======================================================================
+Total batches: 794, Total time: 92.62s
+Throughput: 17557 samples/sec
+======================================================================
+
+[794, 794, 794, 794, 794, 794, 794, 794, 794, 794, 794]
+
+按 treatment 的 cost 诊断（正值排序指标不包含 cost=0）：
+ treatment  n_all  n_positive  positive_rate  n_distinct_positive_cost  legacy_xauc_all  legacy_xauc_positive  zero_vs_positive_auc  binary_comparable_pairs  positive_cost_cindex  positive_comparable_pairs  positive_spearman
+         1 288590       80336       0.278374                        61         0.891454              0.794551              0.769453              16730293344              0.593419                 1630576562           0.169845
+         2 190305       52894       0.277943                       187         0.886856              0.793962              0.757769               7268217434              0.594122                  710111839           0.171722
+         3 150295       57074       0.379746                        66         0.832640              0.861342              0.687179               5320495354              0.662834                  669792191           0.264244
+         4 190134       63775       0.335421                       314         0.865099              0.812061              0.744844               8058545225              0.611181                  982954651           0.197031
+
+正 cost 样本按预测分数分桶：
+ treatment  decile_low_to_high    n  actual_mean_cost  actual_median_cost  predicted_mean_cost
+         1                   1 8034          0.078122               0.021             0.007360
+         1                   2 8034          0.087194               0.021             0.017884
+         1                   3 8033          0.100866               0.021             0.031929
+         1                   4 8034          0.105620               0.021             0.048189
+         1                   5 8033          0.099936               0.021             0.065788
+         1                   6 8034          0.112414               0.021             0.084274
+         1                   7 8033          0.133966               0.021             0.105596
+         1                   8 8034          0.150800               0.021             0.135663
+         1                   9 8033          0.244601               0.021             0.201403
+         1                  10 8034          0.596998               0.021             0.626191
+         2                   1 5290          0.094266               0.021             0.015214
+         2                   2 5289          0.104717               0.021             0.029874
+         2                   3 5289          0.122906               0.021             0.044626
+         2                   4 5290          0.151068               0.021             0.063851
+         2                   5 5289          0.180083               0.021             0.088679
+         2                   6 5289          0.182446               0.021             0.119446
+         2                   7 5290          0.225549               0.021             0.156519
+         2                   8 5289          0.313895               0.021             0.212936
+         2                   9 5289          0.423203               0.021             0.345567
+         2                  10 5290          1.162800               0.021             1.328130
+         3                   1 5708          0.073375               0.021             0.031411
+         3                   2 5707          0.119341               0.021             0.039508
+         3                   3 5707          0.097305               0.021             0.048415
+         3                   4 5708          0.115930               0.021             0.061244
+         3                   5 5707          0.137423               0.021             0.076304
+         3                   6 5707          0.131655               0.021             0.096060
+         3                   7 5708          0.188776               0.021             0.124714
+         3                   8 5707          0.279202               0.021             0.175050
+         3                   9 5707          0.384441               0.021             0.298801
+         3                  10 5708          1.138631               0.021             1.303495
+         4                   1 6378          0.118697               0.021             0.022850
+         4                   2 6377          0.141218               0.021             0.049709
+         4                   3 6378          0.153802               0.021             0.078159
+         4                   4 6377          0.171634               0.021             0.107006
+         4                   5 6378          0.182253               0.021             0.141758
+         4                   6 6377          0.223187               0.021             0.184185
+         4                   7 6377          0.263796               0.021             0.237936
+         4                   8 6378          0.353083               0.021             0.312092
+         4                   9 6377          0.456689               0.021             0.480747
+         4                  10 6378          1.428376               0.021             1.813757
+[DIDI] Warning: just ignore ompt_start_tool chain function, if you need ENABLE this, please contact peiwenqian@didiglobal.com

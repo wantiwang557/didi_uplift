@@ -1,0 +1,889 @@
+nohup: ignoring input
+2026-11-12 17:47:51.739702: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 AVX512F AVX512_VNNI FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-11-12 17:47:52.022710: I tensorflow/core/util/util.cc:169] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-11-12 17:47:52.091424: E tensorflow/stream_executor/cuda/cuda_blas.cc:2981] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-11-12 17:47:53.041888: W tensorflow/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer.so.7'; dlerror: libnvinfer.so.7: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: /usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64::/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server
+2026-11-12 17:47:53.043567: W tensorflow/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer_plugin.so.7'; dlerror: libnvinfer_plugin.so.7: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: /usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64::/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server
+2026-11-12 17:47:53.043642: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Cannot dlopen some TensorRT libraries. If you would like to use Nvidia GPU with TensorRT, please make sure the missing libraries mentioned above are installed properly.
+load metric func from causalml...
+Using GPU: 0
+Num GPUs Available: 1
+Parsed arguments:
+Namespace(BATCH_SIZE=2048, DENSE_FEA_SIZE=3500, EMBEDDING_SIZE=8, LEARNING_RATE=0.0001, PADDING_SIZE=473, act_type='relu', debug_batches=10, debug_mode=False, debug_token_check=False, emb_dim=2048, fromPretrained=False, gpu='0', hc_dim=256, hu_dim=256, l2_reg=0.1, label_size=1, log_interval=100, model_save_path='hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_sg_ablation/v6_sg_c_t1_train_0716_0821_valid_0822_0827_test_0828_0910_raw_auuc', num_epochs=100, parallel=4, parse_mode='batch_then_map', patience=2, percentage=0.1, saveDir=None, scheduleDt='', shuffle_seed=0, shuffle_size=20480, skip_auc=False, skip_eval=False, startDate='20250102', test_dt='20250118', test_tfr_path='/nfs/dataset-ofs-385-143496/yangliu/yangliu_data/tfrecord_cache/euen_010203/wwt/v6/test_0828_0910/part-*', token_size=15, train_end_dt='20250106', train_start_dt='20250106', train_tfr_path='/nfs/dataset-ofs-385-143496/yangliu/yangliu_data/tfrecord_cache/euen_010203/wwt/v6/train_0716_0821/part-*', treats_num=4, valid_tfr_path='/nfs/dataset-ofs-385-143496/yangliu/yangliu_data/tfrecord_cache/euen_010203/wwt/v6/valid_0822_0827/part-*', version='euen_4t_02_sg_c_t1_v6_train_0716_0821_valid_0822_0827_test_0828_0910_raw_auuc')
+Stop-gradient ablation mode: c_and_t1
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+2026-11-12 17:47:55.605315: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 AVX512F AVX512_VNNI FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-11-12 17:47:56.927902: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1616] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 3296 MB memory:  -> device: 0, name: NVIDIA RTX A6000, pci bus id: 0000:4f:00.0, compute capability: 8.6
+Train dataset loaded
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+Train eval dataset loaded (fixed order, no shuffle)
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+Valid dataset loaded
+Model built
+
+[2026-11-12 17:47:58] ========== Epoch 1 开始 ==========
+2026-11-12 17:48:00.750222: I tensorflow/stream_executor/cuda/cuda_blas.cc:1614] TensorFloat-32 will be used for the matrix multiplication. This will only be logged once.
+[Epoch 1 train] Batch 100: 204800 samples, 12111 samples/sec | loss=0.976668
+[Epoch 1 train] Batch 200: 409600 samples, 13256 samples/sec | loss=0.351703
+[Epoch 1 train] Batch 300: 614400 samples, 13829 samples/sec | loss=1.053616
+[Epoch 1 train] Batch 400: 819200 samples, 14176 samples/sec | loss=0.544187
+[Epoch 1 train] Batch 500: 1024000 samples, 14278 samples/sec | loss=1.425044
+[Epoch 1 train] Batch 600: 1228800 samples, 14454 samples/sec | loss=0.304920
+[Epoch 1 train] Batch 700: 1433600 samples, 14480 samples/sec | loss=0.784140
+[Epoch 1 train] Batch 800: 1638400 samples, 14565 samples/sec | loss=1.466271
+[Epoch 1 train] Batch 900: 1843200 samples, 14588 samples/sec | loss=0.995774
+[Epoch 1 train] Batch 1000: 2048000 samples, 14622 samples/sec | loss=1.177370
+[Epoch 1 train] Batch 1100: 2252800 samples, 14673 samples/sec | loss=0.978121
+[Epoch 1 train] Batch 1200: 2457600 samples, 14697 samples/sec | loss=0.613903
+[Epoch 1 train] Batch 1300: 2662400 samples, 14726 samples/sec | loss=0.517142
+[Epoch 1 train] Batch 1400: 2867200 samples, 14781 samples/sec | loss=0.555094
+[Epoch 1 train] Batch 1500: 3072000 samples, 14785 samples/sec | loss=0.851962
+[Epoch 1 train] Batch 1600: 3276800 samples, 14780 samples/sec | loss=0.465211
+[Epoch 1 train] Batch 1700: 3481600 samples, 14791 samples/sec | loss=0.695266
+[Epoch 1 train] Batch 1800: 3686400 samples, 14795 samples/sec | loss=0.704879
+[Epoch 1 train] Batch 1900: 3891200 samples, 14818 samples/sec | loss=0.442990
+[Epoch 1 train] Batch 2000: 4096000 samples, 14852 samples/sec | loss=0.221775
+[Epoch 1 train] Batch 2100: 4300800 samples, 14882 samples/sec | loss=0.550481
+
+======================================================================
+[Epoch 1 train] Epoch Summary
+======================================================================
+Total batches: 2147, Total time: 295.02s
+Throughput: 14904 samples/sec
+======================================================================
+
+loss1_mean: 0.8397666564828082
+[2026-11-12 17:52:53] Epoch 1 训练完成
+Epoch 1, Total Loss: 0.8397666564828082
+[2026-11-12 17:52:53] Epoch 1 训练集最终模型评估开始
+[Epoch 1 train_eval] Batch 100: 204800 samples, 14745 samples/sec
+[Epoch 1 train_eval] Batch 200: 409600 samples, 15474 samples/sec
+[Epoch 1 train_eval] Batch 300: 614400 samples, 15565 samples/sec
+[Epoch 1 train_eval] Batch 400: 819200 samples, 15640 samples/sec
+[Epoch 1 train_eval] Batch 500: 1024000 samples, 15647 samples/sec
+[Epoch 1 train_eval] Batch 600: 1228800 samples, 15657 samples/sec
+[Epoch 1 train_eval] Batch 700: 1433600 samples, 15709 samples/sec
+[Epoch 1 train_eval] Batch 800: 1638400 samples, 15697 samples/sec
+[Epoch 1 train_eval] Batch 900: 1843200 samples, 15696 samples/sec
+[Epoch 1 train_eval] Batch 1000: 2048000 samples, 15708 samples/sec
+[Epoch 1 train_eval] Batch 1100: 2252800 samples, 15719 samples/sec
+[Epoch 1 train_eval] Batch 1200: 2457600 samples, 15692 samples/sec
+[Epoch 1 train_eval] Batch 1300: 2662400 samples, 15670 samples/sec
+[Epoch 1 train_eval] Batch 1400: 2867200 samples, 15665 samples/sec
+[Epoch 1 train_eval] Batch 1500: 3072000 samples, 15650 samples/sec
+[Epoch 1 train_eval] Batch 1600: 3276800 samples, 15643 samples/sec
+[Epoch 1 train_eval] Batch 1700: 3481600 samples, 15630 samples/sec
+[Epoch 1 train_eval] Batch 1800: 3686400 samples, 15630 samples/sec
+[Epoch 1 train_eval] Batch 1900: 3891200 samples, 15604 samples/sec
+[Epoch 1 train_eval] Batch 2000: 4096000 samples, 15613 samples/sec
+[Epoch 1 train_eval] Batch 2100: 4300800 samples, 15607 samples/sec
+
+======================================================================
+[Epoch 1 train_eval] Epoch Summary
+======================================================================
+Total batches: 2147, Total time: 281.73s
+Throughput: 15607 samples/sec
+======================================================================
+
+[2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147]
+
+======================================================================
+[Epoch 1 train_eval] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_train_eval_predict_delta_cvr_1: 0.958275794856219
+auuc_train_eval_predict_delta_cvr_2: 0.9523082811635517
+auuc_train_eval_predict_delta_cvr_3: 0.9224044254735563
+auuc_train_eval_predict_delta_cvr_4: 0.9091538250134323
+mean_auuc_train_eval: 0.9355355816266899
+
+[AUUC 结果 - Treatment vs T1]
+auuc_train_eval_t2_vs_t1: 0.5365445770088566
+auuc_train_eval_t3_vs_t1: 0.8459730656319022
+auuc_train_eval_t4_vs_t1: 0.7923672244126828
+mean_auuc_train_eval_t_vs_t1: 0.7249616223511471
+[说明] early stop 仍使用上方 4 个 T-vs-C AUUC 的均值，本轮不改变选模口径。
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_train_eval_predict_cost_7d_1: 0.8818184030074787
+  auc_train_eval_predict_cost_7d_2: 0.8818959485947371
+  auc_train_eval_predict_cost_7d_3: 0.8260745934595994
+  auc_train_eval_predict_cost_7d_4: 0.8447711327177991
+[2026-11-12 18:00:37] [Epoch 1 train_eval] 指标评估完成
+======================================================================
+
+[2026-11-12 18:00:37] Epoch 1 训练集最终模型评估完成
+final_train_mean_auuc: 0.9355355816266899
+[Epoch 1 val] Batch 100: 204800 samples, 15981 samples/sec
+[Epoch 1 val] Batch 200: 409600 samples, 16124 samples/sec
+[Epoch 1 val] Batch 300: 614400 samples, 16351 samples/sec
+
+======================================================================
+[Epoch 1 val] Epoch Summary
+======================================================================
+Total batches: 368, Total time: 45.61s
+Throughput: 16526 samples/sec
+======================================================================
+
+[368, 368, 368, 368, 368, 368, 368, 368, 368, 368, 368]
+
+======================================================================
+[Epoch 1 val] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_val_predict_delta_cvr_1: 0.9671354933069392
+auuc_val_predict_delta_cvr_2: 0.9895825046928752
+auuc_val_predict_delta_cvr_3: 0.8982032510611039
+auuc_val_predict_delta_cvr_4: 0.8968252242419583
+mean_auuc_val: 0.9379366183257192
+
+[AUUC 结果 - Treatment vs T1]
+auuc_val_t2_vs_t1: 1.8535044784167094
+auuc_val_t3_vs_t1: 0.6367444692222015
+auuc_val_t4_vs_t1: 0.7556928136302699
+mean_auuc_val_t_vs_t1: 1.0819805870897268
+[说明] early stop 仍使用上方 4 个 T-vs-C AUUC 的均值，本轮不改变选模口径。
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_val_predict_cost_7d_1: 0.8844236916027114
+  auc_val_predict_cost_7d_2: 0.8847428006555872
+  auc_val_predict_cost_7d_3: 0.825165421630989
+  auc_val_predict_cost_7d_4: 0.8524403298775164
+[2026-11-12 18:01:45] [Epoch 1 val] 指标评估完成
+======================================================================
+
+[2026-11-12 18:01:45] Epoch 1 验证完成
+early_stop_mean_auuc: 0.9379366183257192
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Epoch 1 model saved to: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_sg_ablation/v6_sg_c_t1_train_0716_0821_valid_0822_0827_test_0828_0910_raw_auuc_epoch1
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Best model updated at epoch 1
+
+[2026-11-12 18:02:22] ========== Epoch 2 开始 ==========
+[Epoch 2 train] Batch 100: 204800 samples, 13414 samples/sec | loss=0.719081
+[Epoch 2 train] Batch 200: 409600 samples, 14076 samples/sec | loss=0.352704
+[Epoch 2 train] Batch 300: 614400 samples, 14455 samples/sec | loss=0.364947
+[Epoch 2 train] Batch 400: 819200 samples, 14668 samples/sec | loss=0.582367
+[Epoch 2 train] Batch 500: 1024000 samples, 14880 samples/sec | loss=0.740539
+[Epoch 2 train] Batch 600: 1228800 samples, 15024 samples/sec | loss=1.116706
+[Epoch 2 train] Batch 700: 1433600 samples, 15121 samples/sec | loss=0.215531
+[Epoch 2 train] Batch 800: 1638400 samples, 15213 samples/sec | loss=0.416889
+[Epoch 2 train] Batch 900: 1843200 samples, 15277 samples/sec | loss=0.559280
+[Epoch 2 train] Batch 1000: 2048000 samples, 15300 samples/sec | loss=0.488317
+[Epoch 2 train] Batch 1100: 2252800 samples, 15275 samples/sec | loss=0.605917
+[Epoch 2 train] Batch 1200: 2457600 samples, 15221 samples/sec | loss=0.593913
+[Epoch 2 train] Batch 1300: 2662400 samples, 15239 samples/sec | loss=0.260107
+[Epoch 2 train] Batch 1400: 2867200 samples, 15232 samples/sec | loss=1.057002
+[Epoch 2 train] Batch 1500: 3072000 samples, 15232 samples/sec | loss=0.792710
+[Epoch 2 train] Batch 1600: 3276800 samples, 15242 samples/sec | loss=1.205050
+[Epoch 2 train] Batch 1700: 3481600 samples, 15238 samples/sec | loss=0.971498
+[Epoch 2 train] Batch 1800: 3686400 samples, 15271 samples/sec | loss=0.738046
+[Epoch 2 train] Batch 1900: 3891200 samples, 15293 samples/sec | loss=0.685822
+[Epoch 2 train] Batch 2000: 4096000 samples, 15329 samples/sec | loss=0.826325
+[Epoch 2 train] Batch 2100: 4300800 samples, 15343 samples/sec | loss=1.061412
+
+======================================================================
+[Epoch 2 train] Epoch Summary
+======================================================================
+Total batches: 2147, Total time: 286.28s
+Throughput: 15359 samples/sec
+======================================================================
+
+loss1_mean: 0.828908121389431
+[2026-11-12 18:07:08] Epoch 2 训练完成
+Epoch 2, Total Loss: 0.828908121389431
+[2026-11-12 18:07:08] Epoch 2 训练集最终模型评估开始
+[Epoch 2 train_eval] Batch 100: 204800 samples, 15357 samples/sec
+[Epoch 2 train_eval] Batch 200: 409600 samples, 15358 samples/sec
+[Epoch 2 train_eval] Batch 300: 614400 samples, 15651 samples/sec
+[Epoch 2 train_eval] Batch 400: 819200 samples, 15874 samples/sec
+[Epoch 2 train_eval] Batch 500: 1024000 samples, 15887 samples/sec
+[Epoch 2 train_eval] Batch 600: 1228800 samples, 15955 samples/sec
+[Epoch 2 train_eval] Batch 700: 1433600 samples, 15965 samples/sec
+[Epoch 2 train_eval] Batch 800: 1638400 samples, 16067 samples/sec
+[Epoch 2 train_eval] Batch 900: 1843200 samples, 16119 samples/sec
+[Epoch 2 train_eval] Batch 1000: 2048000 samples, 16176 samples/sec
+[Epoch 2 train_eval] Batch 1100: 2252800 samples, 16178 samples/sec
+[Epoch 2 train_eval] Batch 1200: 2457600 samples, 16193 samples/sec
+[Epoch 2 train_eval] Batch 1300: 2662400 samples, 16227 samples/sec
+[Epoch 2 train_eval] Batch 1400: 2867200 samples, 16184 samples/sec
+[Epoch 2 train_eval] Batch 1500: 3072000 samples, 16170 samples/sec
+[Epoch 2 train_eval] Batch 1600: 3276800 samples, 16184 samples/sec
+[Epoch 2 train_eval] Batch 1700: 3481600 samples, 16187 samples/sec
+[Epoch 2 train_eval] Batch 1800: 3686400 samples, 16202 samples/sec
+[Epoch 2 train_eval] Batch 1900: 3891200 samples, 16208 samples/sec
+[Epoch 2 train_eval] Batch 2000: 4096000 samples, 16230 samples/sec
+[Epoch 2 train_eval] Batch 2100: 4300800 samples, 16237 samples/sec
+
+======================================================================
+[Epoch 2 train_eval] Epoch Summary
+======================================================================
+Total batches: 2147, Total time: 270.61s
+Throughput: 16249 samples/sec
+======================================================================
+
+[2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147]
+
+======================================================================
+[Epoch 2 train_eval] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_train_eval_predict_delta_cvr_1: 1.0126935674949196
+auuc_train_eval_predict_delta_cvr_2: 0.9745183748409368
+auuc_train_eval_predict_delta_cvr_3: 0.9668547671118999
+auuc_train_eval_predict_delta_cvr_4: 0.9210352739788281
+mean_auuc_train_eval: 0.9687754958566461
+
+[AUUC 结果 - Treatment vs T1]
+auuc_train_eval_t2_vs_t1: 0.7371590498004327
+auuc_train_eval_t3_vs_t1: 0.9143392836685469
+auuc_train_eval_t4_vs_t1: 0.7372470569153037
+mean_auuc_train_eval_t_vs_t1: 0.7962484634614277
+[说明] early stop 仍使用上方 4 个 T-vs-C AUUC 的均值，本轮不改变选模口径。
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_train_eval_predict_cost_7d_1: 0.8831298118131721
+  auc_train_eval_predict_cost_7d_2: 0.8850883216720772
+  auc_train_eval_predict_cost_7d_3: 0.8270729740949351
+  auc_train_eval_predict_cost_7d_4: 0.845684381325108
+[2026-11-12 18:14:22] [Epoch 2 train_eval] 指标评估完成
+======================================================================
+
+[2026-11-12 18:14:22] Epoch 2 训练集最终模型评估完成
+final_train_mean_auuc: 0.9687754958566461
+[Epoch 2 val] Batch 100: 204800 samples, 17494 samples/sec
+[Epoch 2 val] Batch 200: 409600 samples, 17645 samples/sec
+[Epoch 2 val] Batch 300: 614400 samples, 17706 samples/sec
+
+======================================================================
+[Epoch 2 val] Epoch Summary
+======================================================================
+Total batches: 368, Total time: 42.51s
+Throughput: 17727 samples/sec
+======================================================================
+
+[368, 368, 368, 368, 368, 368, 368, 368, 368, 368, 368]
+
+======================================================================
+[Epoch 2 val] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_val_predict_delta_cvr_1: 0.9928650874265994
+auuc_val_predict_delta_cvr_2: 0.9289870241906053
+auuc_val_predict_delta_cvr_3: 0.9084807638420161
+auuc_val_predict_delta_cvr_4: 0.8709770519793777
+mean_auuc_val: 0.9253274818596496
+
+[AUUC 结果 - Treatment vs T1]
+auuc_val_t2_vs_t1: 1.34952513701676
+auuc_val_t3_vs_t1: 0.6365331412635433
+auuc_val_t4_vs_t1: 0.5385657983974543
+mean_auuc_val_t_vs_t1: 0.8415413588925859
+[说明] early stop 仍使用上方 4 个 T-vs-C AUUC 的均值，本轮不改变选模口径。
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_val_predict_cost_7d_1: 0.8861982821528395
+  auc_val_predict_cost_7d_2: 0.8880147215274707
+  auc_val_predict_cost_7d_3: 0.8263503530593371
+  auc_val_predict_cost_7d_4: 0.8537375091353595
+[2026-11-12 18:15:25] [Epoch 2 val] 指标评估完成
+======================================================================
+
+[2026-11-12 18:15:25] Epoch 2 验证完成
+early_stop_mean_auuc: 0.9253274818596496
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Epoch 2 model saved to: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_sg_ablation/v6_sg_c_t1_train_0716_0821_valid_0822_0827_test_0828_0910_raw_auuc_epoch2
+
+[2026-11-12 18:15:40] ========== Epoch 3 开始 ==========
+[Epoch 3 train] Batch 100: 204800 samples, 15788 samples/sec | loss=0.655916
+[Epoch 3 train] Batch 200: 409600 samples, 16424 samples/sec | loss=0.549467
+[Epoch 3 train] Batch 300: 614400 samples, 16495 samples/sec | loss=0.815109
+[Epoch 3 train] Batch 400: 819200 samples, 16743 samples/sec | loss=0.754998
+[Epoch 3 train] Batch 500: 1024000 samples, 16877 samples/sec | loss=0.602335
+[Epoch 3 train] Batch 600: 1228800 samples, 17034 samples/sec | loss=0.974688
+[Epoch 3 train] Batch 700: 1433600 samples, 17072 samples/sec | loss=1.578254
+[Epoch 3 train] Batch 800: 1638400 samples, 17117 samples/sec | loss=1.026105
+[Epoch 3 train] Batch 900: 1843200 samples, 17187 samples/sec | loss=1.098719
+[Epoch 3 train] Batch 1000: 2048000 samples, 17211 samples/sec | loss=0.696185
+[Epoch 3 train] Batch 1100: 2252800 samples, 17164 samples/sec | loss=0.523660
+[Epoch 3 train] Batch 1200: 2457600 samples, 17115 samples/sec | loss=0.534821
+[Epoch 3 train] Batch 1300: 2662400 samples, 17086 samples/sec | loss=0.446616
+[Epoch 3 train] Batch 1400: 2867200 samples, 17082 samples/sec | loss=0.646498
+[Epoch 3 train] Batch 1500: 3072000 samples, 17049 samples/sec | loss=1.527726
+[Epoch 3 train] Batch 1600: 3276800 samples, 17035 samples/sec | loss=0.710301
+[Epoch 3 train] Batch 1700: 3481600 samples, 17039 samples/sec | loss=0.650319
+[Epoch 3 train] Batch 1800: 3686400 samples, 17037 samples/sec | loss=1.320987
+[Epoch 3 train] Batch 1900: 3891200 samples, 17046 samples/sec | loss=1.134612
+[Epoch 3 train] Batch 2000: 4096000 samples, 17008 samples/sec | loss=0.723440
+[Epoch 3 train] Batch 2100: 4300800 samples, 17002 samples/sec | loss=0.531789
+
+======================================================================
+[Epoch 3 train] Epoch Summary
+======================================================================
+Total batches: 2147, Total time: 258.33s
+Throughput: 17021 samples/sec
+======================================================================
+
+loss1_mean: 0.8107958097907905
+[2026-11-12 18:19:58] Epoch 3 训练完成
+Epoch 3, Total Loss: 0.8107958097907905
+[2026-11-12 18:19:58] Epoch 3 训练集最终模型评估开始
+[Epoch 3 train_eval] Batch 100: 204800 samples, 16821 samples/sec
+[Epoch 3 train_eval] Batch 200: 409600 samples, 17028 samples/sec
+[Epoch 3 train_eval] Batch 300: 614400 samples, 17164 samples/sec
+[Epoch 3 train_eval] Batch 400: 819200 samples, 17240 samples/sec
+[Epoch 3 train_eval] Batch 500: 1024000 samples, 17309 samples/sec
+[Epoch 3 train_eval] Batch 600: 1228800 samples, 17311 samples/sec
+[Epoch 3 train_eval] Batch 700: 1433600 samples, 17301 samples/sec
+[Epoch 3 train_eval] Batch 800: 1638400 samples, 17242 samples/sec
+[Epoch 3 train_eval] Batch 900: 1843200 samples, 17263 samples/sec
+[Epoch 3 train_eval] Batch 1000: 2048000 samples, 17321 samples/sec
+[Epoch 3 train_eval] Batch 1100: 2252800 samples, 17392 samples/sec
+[Epoch 3 train_eval] Batch 1200: 2457600 samples, 17483 samples/sec
+[Epoch 3 train_eval] Batch 1300: 2662400 samples, 17504 samples/sec
+[Epoch 3 train_eval] Batch 1400: 2867200 samples, 17523 samples/sec
+[Epoch 3 train_eval] Batch 1500: 3072000 samples, 17529 samples/sec
+[Epoch 3 train_eval] Batch 1600: 3276800 samples, 17496 samples/sec
+[Epoch 3 train_eval] Batch 1700: 3481600 samples, 17458 samples/sec
+[Epoch 3 train_eval] Batch 1800: 3686400 samples, 17423 samples/sec
+[Epoch 3 train_eval] Batch 1900: 3891200 samples, 17354 samples/sec
+[Epoch 3 train_eval] Batch 2000: 4096000 samples, 17383 samples/sec
+[Epoch 3 train_eval] Batch 2100: 4300800 samples, 17377 samples/sec
+
+======================================================================
+[Epoch 3 train_eval] Epoch Summary
+======================================================================
+Total batches: 2147, Total time: 252.92s
+Throughput: 17385 samples/sec
+======================================================================
+
+[2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147]
+
+======================================================================
+[Epoch 3 train_eval] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_train_eval_predict_delta_cvr_1: 1.0351563041742489
+auuc_train_eval_predict_delta_cvr_2: 1.0236706430723632
+auuc_train_eval_predict_delta_cvr_3: 0.9961236715951883
+auuc_train_eval_predict_delta_cvr_4: 0.9946470169270939
+mean_auuc_train_eval: 1.0123994089422235
+
+[AUUC 结果 - Treatment vs T1]
+auuc_train_eval_t2_vs_t1: 1.223754965986621
+auuc_train_eval_t3_vs_t1: 1.0107977885730464
+auuc_train_eval_t4_vs_t1: 0.9415212127950245
+mean_auuc_train_eval_t_vs_t1: 1.058691322451564
+[说明] early stop 仍使用上方 4 个 T-vs-C AUUC 的均值，本轮不改变选模口径。
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_train_eval_predict_cost_7d_1: 0.8813373653185753
+  auc_train_eval_predict_cost_7d_2: 0.8835464146956336
+  auc_train_eval_predict_cost_7d_3: 0.8300583766450849
+  auc_train_eval_predict_cost_7d_4: 0.8498548739436121
+[2026-11-12 18:26:57] [Epoch 3 train_eval] 指标评估完成
+======================================================================
+
+[2026-11-12 18:26:57] Epoch 3 训练集最终模型评估完成
+final_train_mean_auuc: 1.0123994089422235
+[Epoch 3 val] Batch 100: 204800 samples, 16449 samples/sec
+[Epoch 3 val] Batch 200: 409600 samples, 16794 samples/sec
+[Epoch 3 val] Batch 300: 614400 samples, 16992 samples/sec
+
+======================================================================
+[Epoch 3 val] Epoch Summary
+======================================================================
+Total batches: 368, Total time: 44.45s
+Throughput: 16954 samples/sec
+======================================================================
+
+[368, 368, 368, 368, 368, 368, 368, 368, 368, 368, 368]
+
+======================================================================
+[Epoch 3 val] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_val_predict_delta_cvr_1: 1.0014213004873576
+auuc_val_predict_delta_cvr_2: 0.9631175214670067
+auuc_val_predict_delta_cvr_3: 0.8900751037351604
+auuc_val_predict_delta_cvr_4: 0.9282413183001941
+mean_auuc_val: 0.9457138109974297
+
+[AUUC 结果 - Treatment vs T1]
+auuc_val_t2_vs_t1: 0.6549369785921233
+auuc_val_t3_vs_t1: 0.6138142577186065
+auuc_val_t4_vs_t1: 0.69758305829122
+mean_auuc_val_t_vs_t1: 0.6554447648673166
+[说明] early stop 仍使用上方 4 个 T-vs-C AUUC 的均值，本轮不改变选模口径。
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_val_predict_cost_7d_1: 0.884181264787518
+  auc_val_predict_cost_7d_2: 0.8860676461359596
+  auc_val_predict_cost_7d_3: 0.8285891239416917
+  auc_val_predict_cost_7d_4: 0.8569133750229927
+[2026-11-12 18:28:03] [Epoch 3 val] 指标评估完成
+======================================================================
+
+[2026-11-12 18:28:03] Epoch 3 验证完成
+early_stop_mean_auuc: 0.9457138109974297
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Epoch 3 model saved to: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_sg_ablation/v6_sg_c_t1_train_0716_0821_valid_0822_0827_test_0828_0910_raw_auuc_epoch3
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Best model updated at epoch 3
+
+[2026-11-12 18:28:41] ========== Epoch 4 开始 ==========
+[Epoch 4 train] Batch 100: 204800 samples, 15741 samples/sec | loss=0.600979
+[Epoch 4 train] Batch 200: 409600 samples, 16011 samples/sec | loss=0.362420
+[Epoch 4 train] Batch 300: 614400 samples, 15918 samples/sec | loss=0.257599
+[Epoch 4 train] Batch 400: 819200 samples, 15870 samples/sec | loss=0.475477
+[Epoch 4 train] Batch 500: 1024000 samples, 15893 samples/sec | loss=0.550833
+[Epoch 4 train] Batch 600: 1228800 samples, 16068 samples/sec | loss=0.823174
+[Epoch 4 train] Batch 700: 1433600 samples, 16141 samples/sec | loss=0.763607
+[Epoch 4 train] Batch 800: 1638400 samples, 16136 samples/sec | loss=0.848088
+[Epoch 4 train] Batch 900: 1843200 samples, 16145 samples/sec | loss=1.243186
+[Epoch 4 train] Batch 1000: 2048000 samples, 16155 samples/sec | loss=0.980466
+[Epoch 4 train] Batch 1100: 2252800 samples, 16150 samples/sec | loss=0.563841
+[Epoch 4 train] Batch 1200: 2457600 samples, 16110 samples/sec | loss=0.398555
+[Epoch 4 train] Batch 1300: 2662400 samples, 16088 samples/sec | loss=1.174029
+[Epoch 4 train] Batch 1400: 2867200 samples, 16100 samples/sec | loss=0.702366
+[Epoch 4 train] Batch 1500: 3072000 samples, 16074 samples/sec | loss=0.954204
+[Epoch 4 train] Batch 1600: 3276800 samples, 16077 samples/sec | loss=1.103096
+[Epoch 4 train] Batch 1700: 3481600 samples, 16065 samples/sec | loss=1.292163
+[Epoch 4 train] Batch 1800: 3686400 samples, 16057 samples/sec | loss=1.269202
+[Epoch 4 train] Batch 1900: 3891200 samples, 16038 samples/sec | loss=1.412240
+[Epoch 4 train] Batch 2000: 4096000 samples, 16018 samples/sec | loss=0.216652
+[Epoch 4 train] Batch 2100: 4300800 samples, 16004 samples/sec | loss=0.834730
+
+======================================================================
+[Epoch 4 train] Epoch Summary
+======================================================================
+Total batches: 2147, Total time: 274.60s
+Throughput: 16012 samples/sec
+======================================================================
+
+loss1_mean: 0.764510897446717
+[2026-11-12 18:33:16] Epoch 4 训练完成
+Epoch 4, Total Loss: 0.764510897446717
+[2026-11-12 18:33:16] Epoch 4 训练集最终模型评估开始
+[Epoch 4 train_eval] Batch 100: 204800 samples, 15758 samples/sec
+[Epoch 4 train_eval] Batch 200: 409600 samples, 16040 samples/sec
+[Epoch 4 train_eval] Batch 300: 614400 samples, 16332 samples/sec
+[Epoch 4 train_eval] Batch 400: 819200 samples, 16349 samples/sec
+[Epoch 4 train_eval] Batch 500: 1024000 samples, 16359 samples/sec
+[Epoch 4 train_eval] Batch 600: 1228800 samples, 16455 samples/sec
+[Epoch 4 train_eval] Batch 700: 1433600 samples, 16456 samples/sec
+[Epoch 4 train_eval] Batch 800: 1638400 samples, 16527 samples/sec
+[Epoch 4 train_eval] Batch 900: 1843200 samples, 16485 samples/sec
+[Epoch 4 train_eval] Batch 1000: 2048000 samples, 16520 samples/sec
+[Epoch 4 train_eval] Batch 1100: 2252800 samples, 16532 samples/sec
+[Epoch 4 train_eval] Batch 1200: 2457600 samples, 16529 samples/sec
+[Epoch 4 train_eval] Batch 1300: 2662400 samples, 16542 samples/sec
+[Epoch 4 train_eval] Batch 1400: 2867200 samples, 16569 samples/sec
+[Epoch 4 train_eval] Batch 1500: 3072000 samples, 16600 samples/sec
+[Epoch 4 train_eval] Batch 1600: 3276800 samples, 16584 samples/sec
+[Epoch 4 train_eval] Batch 1700: 3481600 samples, 16587 samples/sec
+[Epoch 4 train_eval] Batch 1800: 3686400 samples, 16580 samples/sec
+[Epoch 4 train_eval] Batch 1900: 3891200 samples, 16586 samples/sec
+[Epoch 4 train_eval] Batch 2000: 4096000 samples, 16608 samples/sec
+[Epoch 4 train_eval] Batch 2100: 4300800 samples, 16618 samples/sec
+
+======================================================================
+[Epoch 4 train_eval] Epoch Summary
+======================================================================
+Total batches: 2147, Total time: 264.28s
+Throughput: 16638 samples/sec
+======================================================================
+
+[2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147]
+
+======================================================================
+[Epoch 4 train_eval] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_train_eval_predict_delta_cvr_1: 1.0771788313162807
+auuc_train_eval_predict_delta_cvr_2: 1.0632477454355826
+auuc_train_eval_predict_delta_cvr_3: 1.0280691914676392
+auuc_train_eval_predict_delta_cvr_4: 1.0345236385173915
+mean_auuc_train_eval: 1.0507548516842236
+
+[AUUC 结果 - Treatment vs T1]
+auuc_train_eval_t2_vs_t1: 1.9001021589171478
+auuc_train_eval_t3_vs_t1: 1.1484395319302172
+auuc_train_eval_t4_vs_t1: 1.3359460409676986
+mean_auuc_train_eval_t_vs_t1: 1.4614959106050212
+[说明] early stop 仍使用上方 4 个 T-vs-C AUUC 的均值，本轮不改变选模口径。
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_train_eval_predict_cost_7d_1: 0.8789909525825166
+  auc_train_eval_predict_cost_7d_2: 0.8831958357497094
+  auc_train_eval_predict_cost_7d_3: 0.8330904860471815
+  auc_train_eval_predict_cost_7d_4: 0.8480405312168029
+[2026-11-12 18:40:28] [Epoch 4 train_eval] 指标评估完成
+======================================================================
+
+[2026-11-12 18:40:28] Epoch 4 训练集最终模型评估完成
+final_train_mean_auuc: 1.0507548516842236
+[Epoch 4 val] Batch 100: 204800 samples, 16545 samples/sec
+[Epoch 4 val] Batch 200: 409600 samples, 16713 samples/sec
+[Epoch 4 val] Batch 300: 614400 samples, 16691 samples/sec
+
+======================================================================
+[Epoch 4 val] Epoch Summary
+======================================================================
+Total batches: 368, Total time: 44.91s
+Throughput: 16784 samples/sec
+======================================================================
+
+[368, 368, 368, 368, 368, 368, 368, 368, 368, 368, 368]
+
+======================================================================
+[Epoch 4 val] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_val_predict_delta_cvr_1: 1.0039056755632323
+auuc_val_predict_delta_cvr_2: 0.934994605701473
+auuc_val_predict_delta_cvr_3: 0.9027576206928443
+auuc_val_predict_delta_cvr_4: 0.9052316871918114
+mean_auuc_val: 0.9367223972873402
+
+[AUUC 结果 - Treatment vs T1]
+auuc_val_t2_vs_t1: 0.6044075284954971
+auuc_val_t3_vs_t1: 0.7381862647672084
+auuc_val_t4_vs_t1: 0.3372061238092417
+mean_auuc_val_t_vs_t1: 0.559933305690649
+[说明] early stop 仍使用上方 4 个 T-vs-C AUUC 的均值，本轮不改变选模口径。
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_val_predict_cost_7d_1: 0.8817112905853287
+  auc_val_predict_cost_7d_2: 0.8853193789228238
+  auc_val_predict_cost_7d_3: 0.8307538312985697
+  auc_val_predict_cost_7d_4: 0.8551519241435722
+[2026-11-12 18:41:36] [Epoch 4 val] 指标评估完成
+======================================================================
+
+[2026-11-12 18:41:36] Epoch 4 验证完成
+early_stop_mean_auuc: 0.9367223972873402
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Epoch 4 model saved to: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_sg_ablation/v6_sg_c_t1_train_0716_0821_valid_0822_0827_test_0828_0910_raw_auuc_epoch4
+
+[2026-11-12 18:42:04] ========== Epoch 5 开始 ==========
+[Epoch 5 train] Batch 100: 204800 samples, 14481 samples/sec | loss=0.965586
+[Epoch 5 train] Batch 200: 409600 samples, 15270 samples/sec | loss=0.503716
+[Epoch 5 train] Batch 300: 614400 samples, 15245 samples/sec | loss=0.778755
+[Epoch 5 train] Batch 400: 819200 samples, 15357 samples/sec | loss=1.219095
+[Epoch 5 train] Batch 500: 1024000 samples, 15411 samples/sec | loss=0.513140
+[Epoch 5 train] Batch 600: 1228800 samples, 15542 samples/sec | loss=0.660061
+[Epoch 5 train] Batch 700: 1433600 samples, 15651 samples/sec | loss=0.741730
+[Epoch 5 train] Batch 800: 1638400 samples, 15674 samples/sec | loss=0.952541
+[Epoch 5 train] Batch 900: 1843200 samples, 15686 samples/sec | loss=0.396169
+[Epoch 5 train] Batch 1000: 2048000 samples, 15674 samples/sec | loss=1.254090
+[Epoch 5 train] Batch 1100: 2252800 samples, 15712 samples/sec | loss=0.198130
+[Epoch 5 train] Batch 1200: 2457600 samples, 15695 samples/sec | loss=1.333655
+[Epoch 5 train] Batch 1300: 2662400 samples, 15684 samples/sec | loss=0.438283
+[Epoch 5 train] Batch 1400: 2867200 samples, 15713 samples/sec | loss=0.200687
+[Epoch 5 train] Batch 1500: 3072000 samples, 15713 samples/sec | loss=0.762839
+[Epoch 5 train] Batch 1600: 3276800 samples, 15716 samples/sec | loss=0.386061
+[Epoch 5 train] Batch 1700: 3481600 samples, 15724 samples/sec | loss=0.659621
+[Epoch 5 train] Batch 1800: 3686400 samples, 15733 samples/sec | loss=0.735346
+[Epoch 5 train] Batch 1900: 3891200 samples, 15735 samples/sec | loss=0.478551
+[Epoch 5 train] Batch 2000: 4096000 samples, 15772 samples/sec | loss=0.650122
+[Epoch 5 train] Batch 2100: 4300800 samples, 15783 samples/sec | loss=0.910198
+
+======================================================================
+[Epoch 5 train] Epoch Summary
+======================================================================
+Total batches: 2147, Total time: 278.00s
+Throughput: 15817 samples/sec
+======================================================================
+
+loss1_mean: 0.6883770055066001
+[2026-11-12 18:46:42] Epoch 5 训练完成
+Epoch 5, Total Loss: 0.6883770055066001
+[2026-11-12 18:46:42] Epoch 5 训练集最终模型评估开始
+[Epoch 5 train_eval] Batch 100: 204800 samples, 17429 samples/sec
+[Epoch 5 train_eval] Batch 200: 409600 samples, 17329 samples/sec
+[Epoch 5 train_eval] Batch 300: 614400 samples, 17384 samples/sec
+[Epoch 5 train_eval] Batch 400: 819200 samples, 17420 samples/sec
+[Epoch 5 train_eval] Batch 500: 1024000 samples, 17469 samples/sec
+[Epoch 5 train_eval] Batch 600: 1228800 samples, 17485 samples/sec
+[Epoch 5 train_eval] Batch 700: 1433600 samples, 17439 samples/sec
+[Epoch 5 train_eval] Batch 800: 1638400 samples, 17458 samples/sec
+[Epoch 5 train_eval] Batch 900: 1843200 samples, 17466 samples/sec
+[Epoch 5 train_eval] Batch 1000: 2048000 samples, 17435 samples/sec
+[Epoch 5 train_eval] Batch 1100: 2252800 samples, 17497 samples/sec
+[Epoch 5 train_eval] Batch 1200: 2457600 samples, 17446 samples/sec
+[Epoch 5 train_eval] Batch 1300: 2662400 samples, 17473 samples/sec
+[Epoch 5 train_eval] Batch 1400: 2867200 samples, 17524 samples/sec
+[Epoch 5 train_eval] Batch 1500: 3072000 samples, 17549 samples/sec
+[Epoch 5 train_eval] Batch 1600: 3276800 samples, 17579 samples/sec
+[Epoch 5 train_eval] Batch 1700: 3481600 samples, 17596 samples/sec
+[Epoch 5 train_eval] Batch 1800: 3686400 samples, 17586 samples/sec
+[Epoch 5 train_eval] Batch 1900: 3891200 samples, 17605 samples/sec
+[Epoch 5 train_eval] Batch 2000: 4096000 samples, 17606 samples/sec
+[Epoch 5 train_eval] Batch 2100: 4300800 samples, 17628 samples/sec
+
+======================================================================
+[Epoch 5 train_eval] Epoch Summary
+======================================================================
+Total batches: 2147, Total time: 249.33s
+Throughput: 17636 samples/sec
+======================================================================
+
+[2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147]
+
+======================================================================
+[Epoch 5 train_eval] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_train_eval_predict_delta_cvr_1: 1.119894506633385
+auuc_train_eval_predict_delta_cvr_2: 1.1000015512591301
+auuc_train_eval_predict_delta_cvr_3: 1.073777667622013
+auuc_train_eval_predict_delta_cvr_4: 1.0869915463180322
+mean_auuc_train_eval: 1.0951663179581401
+
+[AUUC 结果 - Treatment vs T1]
+auuc_train_eval_t2_vs_t1: 2.7466190313284686
+auuc_train_eval_t3_vs_t1: 1.6588905806154606
+auuc_train_eval_t4_vs_t1: 1.7589535536943883
+mean_auuc_train_eval_t_vs_t1: 2.054821055212772
+[说明] early stop 仍使用上方 4 个 T-vs-C AUUC 的均值，本轮不改变选模口径。
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_train_eval_predict_cost_7d_1: 0.8754779996007924
+  auc_train_eval_predict_cost_7d_2: 0.879915467243591
+  auc_train_eval_predict_cost_7d_3: 0.8280630584810825
+  auc_train_eval_predict_cost_7d_4: 0.8377670030996648
+[2026-11-12 18:53:28] [Epoch 5 train_eval] 指标评估完成
+======================================================================
+
+[2026-11-12 18:53:28] Epoch 5 训练集最终模型评估完成
+final_train_mean_auuc: 1.0951663179581401
+[Epoch 5 val] Batch 100: 204800 samples, 17475 samples/sec
+[Epoch 5 val] Batch 200: 409600 samples, 18006 samples/sec
+[Epoch 5 val] Batch 300: 614400 samples, 18035 samples/sec
+
+======================================================================
+[Epoch 5 val] Epoch Summary
+======================================================================
+Total batches: 368, Total time: 41.56s
+Throughput: 18134 samples/sec
+======================================================================
+
+[368, 368, 368, 368, 368, 368, 368, 368, 368, 368, 368]
+
+======================================================================
+[Epoch 5 val] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_val_predict_delta_cvr_1: 0.9870257159914838
+auuc_val_predict_delta_cvr_2: 0.8757608941825717
+auuc_val_predict_delta_cvr_3: 0.8894748200220469
+auuc_val_predict_delta_cvr_4: 0.8580893777240687
+mean_auuc_val: 0.9025877019800428
+
+[AUUC 结果 - Treatment vs T1]
+auuc_val_t2_vs_t1: -0.2425460946181344
+auuc_val_t3_vs_t1: 0.6177023377952284
+auuc_val_t4_vs_t1: 0.3911781667829257
+mean_auuc_val_t_vs_t1: 0.2554448033200066
+[说明] early stop 仍使用上方 4 个 T-vs-C AUUC 的均值，本轮不改变选模口径。
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_val_predict_cost_7d_1: 0.8779878288336608
+  auc_val_predict_cost_7d_2: 0.8819557844737849
+  auc_val_predict_cost_7d_3: 0.8257611378025096
+  auc_val_predict_cost_7d_4: 0.8449082617700443
+[2026-11-12 18:54:30] [Epoch 5 val] 指标评估完成
+======================================================================
+
+[2026-11-12 18:54:30] Epoch 5 验证完成
+early_stop_mean_auuc: 0.9025877019800428
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+Epoch 5 model saved to: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_sg_ablation/v6_sg_c_t1_train_0716_0821_valid_0822_0827_test_0828_0910_raw_auuc_epoch5
+Early stopping at Epoch 5 with best_mean_AUUC: 0.9457138109974297
+All epoch models saved to: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_sg_ablation/v6_sg_c_t1_train_0716_0821_valid_0822_0827_test_0828_0910_raw_auuc_epochX
+Best model saved to: hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_sg_ablation/v6_sg_c_t1_train_0716_0821_valid_0822_0827_test_0828_0910_raw_auuc
+Best mean AUUC_val: 0.9457138109974297
+Best epoch: 3
+Now epoch: 5
+WARNING:tensorflow:No training configuration found in save file, so the model was *not* compiled. Compile it manually.
+WARNING:tensorflow:No training configuration found in save file, so the model was *not* compiled. Compile it manually.
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+[ test] Batch 100: 204800 samples, 16563 samples/sec
+[ test] Batch 200: 409600 samples, 17100 samples/sec
+[ test] Batch 300: 614400 samples, 17309 samples/sec
+[ test] Batch 400: 819200 samples, 17582 samples/sec
+[ test] Batch 500: 1024000 samples, 17772 samples/sec
+[ test] Batch 600: 1228800 samples, 17903 samples/sec
+[ test] Batch 700: 1433600 samples, 17891 samples/sec
+
+======================================================================
+[ test] Epoch Summary
+======================================================================
+Total batches: 794, Total time: 90.94s
+Throughput: 17880 samples/sec
+======================================================================
+
+[794, 794, 794, 794, 794, 794, 794, 794, 794, 794, 794]
+
+======================================================================
+[ test] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_test_predict_delta_cvr_1: 0.9345494646153659
+auuc_test_predict_delta_cvr_2: 0.9279831686937068
+auuc_test_predict_delta_cvr_3: 0.8635980586507558
+auuc_test_predict_delta_cvr_4: 0.8748630877239124
+mean_auuc_test: 0.9002484449209353
+
+[AUUC 结果 - Treatment vs T1]
+auuc_test_t2_vs_t1: 0.08981552773821275
+auuc_test_t3_vs_t1: 0.7632645860168195
+auuc_test_t4_vs_t1: 0.7069817934687679
+mean_auuc_test_t_vs_t1: 0.5200206357412668
+[说明] early stop 仍使用上方 4 个 T-vs-C AUUC 的均值，本轮不改变选模口径。
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_test_predict_cost_7d_1: 0.8873408137322699
+  auc_test_predict_cost_7d_2: 0.8889327474224765
+  auc_test_predict_cost_7d_3: 0.8268962246153632
+  auc_test_predict_cost_7d_4: 0.8623713266320823
+[2026-11-12 18:57:15] [ test] 指标评估完成
+======================================================================
+
+test_mean_auuc: 0.9002484449209353
+
+[Test] T2/T3/T4 相对 T1 的 AUUC 诊断
+T2 vs T1: n_t=190305, n_c=288590, mean_label_t=0.03202754, mean_label_c=0.03056585, delta_mean=0.00146168, final_gain=699.99127910, raw_auuc=62.87008614, normalized_auuc=0.08981553
+T3 vs T1: n_t=150295, n_c=288590, mean_label_t=0.03531721, mean_label_c=0.03056585, delta_mean=0.00475135, final_gain=2085.29835811, raw_auuc=1591.63438802, normalized_auuc=0.76326459
+T4 vs T1: n_t=190134, n_c=288590, mean_label_t=0.03600619, mean_label_c=0.03056585, delta_mean=0.00544033, final_gain=2604.41674900, raw_auuc=1841.27522415, normalized_auuc=0.70698179
+Test AUUC summary saved: /nfs/dataset-ofs-385-143496/yangliu/lite-fea-workspace/wwt/demo/EUEN消融/run_logs/auuc_summaries/euen_4t_02_sg_c_t1_v6_train_0716_0821_valid_0822_0827_test_0828_0910_raw_auuc_test_auuc_summary.json
+WARNING:tensorflow:No training configuration found in save file, so the model was *not* compiled. Compile it manually.
+WARNING:tensorflow:No training configuration found in save file, so the model was *not* compiled. Compile it manually.
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+[ test] Batch 100: 204800 samples, 16126 samples/sec
+[ test] Batch 200: 409600 samples, 16912 samples/sec
+[ test] Batch 300: 614400 samples, 17227 samples/sec
+[ test] Batch 400: 819200 samples, 17430 samples/sec
+[ test] Batch 500: 1024000 samples, 17375 samples/sec
+[ test] Batch 600: 1228800 samples, 17394 samples/sec
+[ test] Batch 700: 1433600 samples, 17398 samples/sec
+
+======================================================================
+[ test] Epoch Summary
+======================================================================
+Total batches: 794, Total time: 93.26s
+Throughput: 17437 samples/sec
+======================================================================
+
+[794, 794, 794, 794, 794, 794, 794, 794, 794, 794, 794]
+
+============================================================
+PCOC指标计算结果
+============================================================
+  PCOC: 1.3043
+  PCOC偏离度: 0.304291
+============================================================
+
+
+============================================================
+Cal-N指标计算结果
+============================================================
+  分桶数: 10
+  有效桶数: 10
+  Cal-N (对称误差RMS): 1.895969
+============================================================
+
+
+============================================================
+PCOC指标计算结果
+============================================================
+  PCOC: 1.2892
+  PCOC偏离度: 0.289230
+============================================================
+
+
+============================================================
+Cal-N指标计算结果
+============================================================
+  分桶数: 10
+  有效桶数: 10
+  Cal-N (对称误差RMS): 4.268988
+============================================================
+
+
+============================================================
+PCOC指标计算结果
+============================================================
+  PCOC: 1.5565
+  PCOC偏离度: 0.556463
+============================================================
+
+
+============================================================
+Cal-N指标计算结果
+============================================================
+  分桶数: 10
+  有效桶数: 10
+  Cal-N (对称误差RMS): 6.524316
+============================================================
+
+
+============================================================
+PCOC指标计算结果
+============================================================
+  PCOC: 1.5214
+  PCOC偏离度: 0.521374
+============================================================
+
+
+============================================================
+Cal-N指标计算结果
+============================================================
+  分桶数: 10
+  有效桶数: 10
+  Cal-N (对称误差RMS): 3.978932
+============================================================
+

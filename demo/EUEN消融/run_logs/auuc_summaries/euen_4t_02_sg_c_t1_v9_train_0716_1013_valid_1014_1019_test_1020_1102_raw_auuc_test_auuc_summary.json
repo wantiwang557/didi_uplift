@@ -1,0 +1,38 @@
+{
+  "version": "euen_4t_02_sg_c_t1_v9_train_0716_1013_valid_1014_1019_test_1020_1102_raw_auuc",
+  "pairs": [
+    {
+      "pair": "T2_vs_T1",
+      "n_treatment": 191799,
+      "n_control": 287549,
+      "mean_label_treatment": 0.03039640374481678,
+      "mean_label_control": 0.029987933114171028,
+      "delta_mean_label": 0.00040847063064575195,
+      "final_gain": 195.800273578559,
+      "raw_auuc": 271.75151916018814,
+      "normalized_auuc": 1.3879016315631243
+    },
+    {
+      "pair": "T3_vs_T1",
+      "n_treatment": 150451,
+      "n_control": 287549,
+      "mean_label_treatment": 0.033818319439888,
+      "mean_label_control": 0.029987933114171028,
+      "delta_mean_label": 0.0038303863257169724,
+      "final_gain": 1677.7095472915573,
+      "raw_auuc": 1362.6421139411596,
+      "normalized_auuc": 0.8122038264257165
+    },
+    {
+      "pair": "T4_vs_T1",
+      "n_treatment": 190155,
+      "n_control": 287549,
+      "mean_label_treatment": 0.033535800874233246,
+      "mean_label_control": 0.029987933114171028,
+      "delta_mean_label": 0.0035478677600622177,
+      "final_gain": 1694.8303771807882,
+      "raw_auuc": 1261.153244658226,
+      "normalized_auuc": 0.7441176778740839
+    }
+  ]
+}

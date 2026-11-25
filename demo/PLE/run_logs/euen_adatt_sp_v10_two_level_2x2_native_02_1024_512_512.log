@@ -1,0 +1,67 @@
+nohup: ignoring input
+2026-11-20 17:25:25.367401: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 AVX512F AVX512_VNNI FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-11-20 17:25:25.535403: I tensorflow/core/util/port.cc:104] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-11-20 17:25:26.323145: W tensorflow/compiler/xla/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer.so.7'; dlerror: libnvinfer.so.7: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: /usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64::/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server
+2026-11-20 17:25:26.328309: W tensorflow/compiler/xla/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer_plugin.so.7'; dlerror: libnvinfer_plugin.so.7: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: /usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64::/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server
+2026-11-20 17:25:26.328859: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Cannot dlopen some TensorRT libraries. If you would like to use Nvidia GPU with TensorRT, please make sure the missing libraries mentioned above are installed properly.
+load metric func from causalml...
+Using GPU: 1
+Num GPUs Available: 1
+Parsed arguments:
+Namespace(BATCH_SIZE=2048, DENSE_FEA_SIZE=3500, EMBEDDING_SIZE=8, LEARNING_RATE=0.0001, PADDING_SIZE=473, act_type='relu', debug_batches=10, debug_mode=False, debug_token_check=False, fromPretrained=False, gate_temperature=1.0, gpu='1', hc_dim=256, hu_dim=256, l2_reg=1e-06, label_size=1, level1_expert_units=[1024, 512], level2_expert_units=[512], log_interval=100, model_save_path='hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_adatt/v10_adatt_sp_two_level_2x2_native_02_1024_512_512', native_residual_scale=1.0, num_epochs=100, parallel=4, parse_mode='batch_then_map', patience=2, percentage=0.1, private_expert_num=2, saveDir=None, scheduleDt='', shuffle_seed=0, shuffle_size=20480, skip_auc=False, skip_eval=False, startDate='20250102', test_dt='20250118', test_tfr_path='/nfs/dataset-ofs-385-143496/yangliu/yangliu_data/tfrecord_cache/euen_010203/wwt/v10/test_1027_1109/part-*', token_size=15, train_end_dt='20250106', train_start_dt='20250106', train_tfr_path='/nfs/dataset-ofs-385-143496/yangliu/yangliu_data/tfrecord_cache/euen_010203/wwt/v11/train_0716_1013/part-*', treats_num=4, valid_tfr_path='/nfs/dataset-ofs-385-143496/yangliu/yangliu_data/tfrecord_cache/euen_010203/wwt/v11/valid_1014_1019/part-*', version='euen_adatt_sp_v10_two_level_2x2_native_02_1024_512_512')
+AdaTT-sp structure: 2 levels, 2 CVR native experts + 2 Cost native experts per level, no shared expert, no raw-input shortcut; native_residual_scale=1.0
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+2026-11-20 17:25:29.502126: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1613] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 6182 MB memory:  -> device: 0, name: NVIDIA RTX A6000, pci bus id: 0000:36:00.0, compute capability: 8.6
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+WARNING:tensorflow:From /opt/conda-current/lib/python3.7/site-packages/tensorflow/python/autograph/pyct/static_analysis/liveness.py:83: Analyzer.lamba_check (from tensorflow.python.autograph.pyct.static_analysis.liveness) is deprecated and will be removed after 2023-09-23.
+Instructions for updating:
+Lambda fuctions will be no more assumed to be used in the statement where they are used, or at least in the same block. https://github.com/tensorflow/tensorflow/issues/56089
+WARNING:tensorflow:From /opt/conda-current/lib/python3.7/site-packages/tensorflow/python/autograph/pyct/static_analysis/liveness.py:83: Analyzer.lamba_check (from tensorflow.python.autograph.pyct.static_analysis.liveness) is deprecated and will be removed after 2023-09-23.
+Instructions for updating:
+Lambda fuctions will be no more assumed to be used in the statement where they are used, or at least in the same block. https://github.com/tensorflow/tensorflow/issues/56089
+Model built
+
+[2026-11-20 17:25:31] ========== Epoch 1 开始 ==========
+2026-11-20 17:25:34.277834: I tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:630] TensorFloat-32 will be used for the matrix multiplication. This will only be logged once.
+WARNING:tensorflow:5 out of the last 5 calls to <function _BaseOptimizer._update_step_xla at 0x7f3540d1a4d0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:5 out of the last 5 calls to <function _BaseOptimizer._update_step_xla at 0x7f3540d1a4d0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <function _BaseOptimizer._update_step_xla at 0x7f3540d1a4d0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <function _BaseOptimizer._update_step_xla at 0x7f3540d1a4d0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+[Epoch 1 train] Batch 100: 204800 samples, 2833 samples/sec | data_loss=0.760637 | l2_loss=0.049886 | total_loss=0.810523
+[Epoch 1 train] Batch 200: 409600 samples, 3777 samples/sec | data_loss=0.981310 | l2_loss=0.049121 | total_loss=1.030432
+[Epoch 1 train] Batch 300: 614400 samples, 4329 samples/sec | data_loss=0.250728 | l2_loss=0.048368 | total_loss=0.299096
+[Epoch 1 train] Batch 400: 819200 samples, 4697 samples/sec | data_loss=0.337080 | l2_loss=0.047615 | total_loss=0.384695
+[Epoch 1 train] Batch 500: 1024000 samples, 4912 samples/sec | data_loss=0.449094 | l2_loss=0.046890 | total_loss=0.495984
+[Epoch 1 train] Batch 600: 1228800 samples, 5116 samples/sec | data_loss=0.762350 | l2_loss=0.046194 | total_loss=0.808544
+[Epoch 1 train] Batch 700: 1433600 samples, 5196 samples/sec | data_loss=0.400865 | l2_loss=0.045521 | total_loss=0.446386
+[Epoch 1 train] Batch 800: 1638400 samples, 5339 samples/sec | data_loss=0.828239 | l2_loss=0.044857 | total_loss=0.873095
+[Epoch 1 train] Batch 900: 1843200 samples, 5458 samples/sec | data_loss=1.107736 | l2_loss=0.044214 | total_loss=1.151950
+[Epoch 1 train] Batch 1000: 2048000 samples, 5539 samples/sec | data_loss=0.677007 | l2_loss=0.043589 | total_loss=0.720596
+[Epoch 1 train] Batch 1100: 2252800 samples, 5642 samples/sec | data_loss=1.239194 | l2_loss=0.042985 | total_loss=1.282178
+[Epoch 1 train] Batch 1200: 2457600 samples, 5709 samples/sec | data_loss=0.335891 | l2_loss=0.042395 | total_loss=0.378285
+[Epoch 1 train] Batch 1300: 2662400 samples, 5794 samples/sec | data_loss=1.164154 | l2_loss=0.041817 | total_loss=1.205971
+[Epoch 1 train] Batch 1400: 2867200 samples, 5833 samples/sec | data_loss=1.155109 | l2_loss=0.041254 | total_loss=1.196363
+[Epoch 1 train] Batch 1500: 3072000 samples, 5895 samples/sec | data_loss=0.953650 | l2_loss=0.040715 | total_loss=0.994365
+[Epoch 1 train] Batch 1600: 3276800 samples, 5944 samples/sec | data_loss=1.013490 | l2_loss=0.040186 | total_loss=1.053676
+[Epoch 1 train] Batch 1700: 3481600 samples, 5984 samples/sec | data_loss=0.191555 | l2_loss=0.039671 | total_loss=0.231226
+[Epoch 1 train] Batch 1800: 3686400 samples, 6005 samples/sec | data_loss=0.759941 | l2_loss=0.039174 | total_loss=0.799114
+[Epoch 1 train] Batch 1900: 3891200 samples, 6034 samples/sec | data_loss=0.812996 | l2_loss=0.038691 | total_loss=0.851687
+[Epoch 1 train] Batch 2000: 4096000 samples, 6069 samples/sec | data_loss=0.442071 | l2_loss=0.038218 | total_loss=0.480289
+[Epoch 1 train] Batch 2100: 4300800 samples, 6093 samples/sec | data_loss=1.043088 | l2_loss=0.037750 | total_loss=1.080838
+[Epoch 1 train] Batch 2200: 4505600 samples, 6118 samples/sec | data_loss=1.228183 | l2_loss=0.037303 | total_loss=1.265486
+[Epoch 1 train] Batch 2300: 4710400 samples, 6143 samples/sec | data_loss=1.410141 | l2_loss=0.036856 | total_loss=1.446998
+[Epoch 1 train] Batch 2400: 4915200 samples, 6170 samples/sec | data_loss=0.463357 | l2_loss=0.036432 | total_loss=0.499789
+[Epoch 1 train] Batch 2500: 5120000 samples, 6188 samples/sec | data_loss=1.882965 | l2_loss=0.036018 | total_loss=1.918983
+[Epoch 1 train] Batch 2600: 5324800 samples, 6213 samples/sec | data_loss=0.114890 | l2_loss=0.035606 | total_loss=0.150496
+[Epoch 1 train] Batch 2700: 5529600 samples, 6240 samples/sec | data_loss=0.644867 | l2_loss=0.035208 | total_loss=0.680075
+[Epoch 1 train] Batch 2800: 5734400 samples, 6258 samples/sec | data_loss=0.809691 | l2_loss=0.034824 | total_loss=0.844515
+[Epoch 1 train] Batch 2900: 5939200 samples, 6281 samples/sec | data_loss=0.294739 | l2_loss=0.034436 | total_loss=0.329175
+[Epoch 1 train] Batch 3000: 6144000 samples, 6299 samples/sec | data_loss=1.217056 | l2_loss=0.034058 | total_loss=1.251115
+[Epoch 1 train] Batch 3100: 6348800 samples, 6320 samples/sec | data_loss=0.739203 | l2_loss=0.033691 | total_loss=0.772894
+[Epoch 1 train] Batch 3200: 6553600 samples, 6338 samples/sec | data_loss=0.826540 | l2_loss=0.033330 | total_loss=0.859870
+[Epoch 1 train] Batch 3300: 6758400 samples, 6354 samples/sec | data_loss=0.278381 | l2_loss=0.032985 | total_loss=0.311366
+[Epoch 1 train] Batch 3400: 6963200 samples, 6365 samples/sec | data_loss=0.840748 | l2_loss=0.032646 | total_loss=0.873394
+[Epoch 1 train] Batch 3500: 7168000 samples, 6383 samples/sec | data_loss=0.640144 | l2_loss=0.032313 | total_loss=0.672457
+[Epoch 1 train] Batch 3600: 7372800 samples, 6395 samples/sec | data_loss=0.574274 | l2_loss=0.031990 | total_loss=0.606265

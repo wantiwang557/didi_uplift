@@ -1,0 +1,1370 @@
+nohup: ignoring input
+2026-11-04 16:53:28.035682: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 AVX512F AVX512_VNNI FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-11-04 16:53:28.191283: I tensorflow/core/util/port.cc:104] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-11-04 16:53:28.966686: W tensorflow/compiler/xla/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer.so.7'; dlerror: libnvinfer.so.7: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: /usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64::/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server
+2026-11-04 16:53:28.970019: W tensorflow/compiler/xla/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer_plugin.so.7'; dlerror: libnvinfer_plugin.so.7: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: /usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64::/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server
+2026-11-04 16:53:28.970397: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Cannot dlopen some TensorRT libraries. If you would like to use Nvidia GPU with TensorRT, please make sure the missing libraries mentioned above are installed properly.
+load metric func from causalml...
+Using GPU: 1
+Num GPUs Available: 1
+Parsed arguments:
+Namespace(BATCH_SIZE=2048, DENSE_FEA_SIZE=3500, EMBEDDING_SIZE=8, LEARNING_RATE=0.0001, PADDING_SIZE=473, act_type='relu', debug_batches=10, debug_mode=False, debug_token_check=False, fromPretrained=False, gate_temperature=1.0, gpu='1', hc_dim=256, hu_dim=256, l2_reg=1e-06, label_size=1, level1_expert_units=[1024, 512], level2_expert_units=[512], log_interval=100, model_save_path='hdfs://difed/user/prod_growstrategy/wwt/demo/multi_model/euen_adatt/v6_adatt_sp_two_level_2x2_native_02', native_residual_scale=1.0, num_epochs=100, parallel=4, parse_mode='batch_then_map', patience=2, percentage=0.1, private_expert_num=2, saveDir=None, scheduleDt='', shuffle_seed=0, shuffle_size=20480, skip_auc=False, skip_eval=False, startDate='20250102', test_dt='20250118', test_tfr_path='/nfs/dataset-ofs-385-143496/yangliu/yangliu_data/tfrecord_cache/euen_010203/wwt/v6/test_0828_0910/part-*', token_size=15, train_end_dt='20250106', train_start_dt='20250106', train_tfr_path='/nfs/dataset-ofs-385-143496/yangliu/yangliu_data/tfrecord_cache/euen_010203/wwt/v6/train_0716_0821/part-*', treats_num=4, valid_tfr_path='/nfs/dataset-ofs-385-143496/yangliu/yangliu_data/tfrecord_cache/euen_010203/wwt/v6/valid_0822_0827/part-*', version='euen_adatt_sp_v6_two_level_2x2_native_02')
+AdaTT-sp structure: 2 levels, 2 CVR native experts + 2 Cost native experts per level, no shared expert, no raw-input shortcut; native_residual_scale=1.0
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+2026-11-04 16:53:32.109278: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1613] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 4984 MB memory:  -> device: 0, name: NVIDIA RTX A6000, pci bus id: 0000:36:00.0, compute capability: 8.6
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+WARNING:tensorflow:From /opt/conda-current/lib/python3.7/site-packages/tensorflow/python/autograph/pyct/static_analysis/liveness.py:83: Analyzer.lamba_check (from tensorflow.python.autograph.pyct.static_analysis.liveness) is deprecated and will be removed after 2023-09-23.
+Instructions for updating:
+Lambda fuctions will be no more assumed to be used in the statement where they are used, or at least in the same block. https://github.com/tensorflow/tensorflow/issues/56089
+WARNING:tensorflow:From /opt/conda-current/lib/python3.7/site-packages/tensorflow/python/autograph/pyct/static_analysis/liveness.py:83: Analyzer.lamba_check (from tensorflow.python.autograph.pyct.static_analysis.liveness) is deprecated and will be removed after 2023-09-23.
+Instructions for updating:
+Lambda fuctions will be no more assumed to be used in the statement where they are used, or at least in the same block. https://github.com/tensorflow/tensorflow/issues/56089
+Model built
+
+[2026-11-04 16:53:34] ========== Epoch 1 开始 ==========
+2026-11-04 16:53:36.765940: I tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:630] TensorFloat-32 will be used for the matrix multiplication. This will only be logged once.
+WARNING:tensorflow:5 out of the last 5 calls to <function _BaseOptimizer._update_step_xla at 0x7f666cc7cb90> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:5 out of the last 5 calls to <function _BaseOptimizer._update_step_xla at 0x7f666cc7cb90> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <function _BaseOptimizer._update_step_xla at 0x7f666cc7cb90> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <function _BaseOptimizer._update_step_xla at 0x7f666cc7cb90> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+[Epoch 1 train] Batch 100: 204800 samples, 2718 samples/sec | data_loss=0.978522 | l2_loss=0.049945 | total_loss=1.028467
+[Epoch 1 train] Batch 200: 409600 samples, 3519 samples/sec | data_loss=0.348569 | l2_loss=0.049212 | total_loss=0.397782
+[Epoch 1 train] Batch 300: 614400 samples, 3996 samples/sec | data_loss=1.052031 | l2_loss=0.048485 | total_loss=1.100516
+[Epoch 1 train] Batch 400: 819200 samples, 4271 samples/sec | data_loss=0.546910 | l2_loss=0.047751 | total_loss=0.594661
+[Epoch 1 train] Batch 500: 1024000 samples, 4514 samples/sec | data_loss=1.423847 | l2_loss=0.047037 | total_loss=1.470884
+[Epoch 1 train] Batch 600: 1228800 samples, 4646 samples/sec | data_loss=0.303035 | l2_loss=0.046355 | total_loss=0.349390
+[Epoch 1 train] Batch 700: 1433600 samples, 4755 samples/sec | data_loss=0.788985 | l2_loss=0.045675 | total_loss=0.834660
+[Epoch 1 train] Batch 800: 1638400 samples, 4894 samples/sec | data_loss=1.466501 | l2_loss=0.045004 | total_loss=1.511505
+[Epoch 1 train] Batch 900: 1843200 samples, 4987 samples/sec | data_loss=1.000334 | l2_loss=0.044352 | total_loss=1.044686
+[Epoch 1 train] Batch 1000: 2048000 samples, 5084 samples/sec | data_loss=1.178796 | l2_loss=0.043714 | total_loss=1.222510
+[Epoch 1 train] Batch 1100: 2252800 samples, 5198 samples/sec | data_loss=0.977967 | l2_loss=0.043090 | total_loss=1.021057
+[Epoch 1 train] Batch 1200: 2457600 samples, 5293 samples/sec | data_loss=0.612322 | l2_loss=0.042486 | total_loss=0.654808
+[Epoch 1 train] Batch 1300: 2662400 samples, 5377 samples/sec | data_loss=0.518606 | l2_loss=0.041889 | total_loss=0.560495
+[Epoch 1 train] Batch 1400: 2867200 samples, 5461 samples/sec | data_loss=0.558444 | l2_loss=0.041313 | total_loss=0.599758
+[Epoch 1 train] Batch 1500: 3072000 samples, 5535 samples/sec | data_loss=0.852384 | l2_loss=0.040766 | total_loss=0.893150
+[Epoch 1 train] Batch 1600: 3276800 samples, 5603 samples/sec | data_loss=0.465276 | l2_loss=0.040229 | total_loss=0.505505
+[Epoch 1 train] Batch 1700: 3481600 samples, 5672 samples/sec | data_loss=0.694454 | l2_loss=0.039717 | total_loss=0.734171
+[Epoch 1 train] Batch 1800: 3686400 samples, 5730 samples/sec | data_loss=0.705861 | l2_loss=0.039220 | total_loss=0.745080
+[Epoch 1 train] Batch 1900: 3891200 samples, 5776 samples/sec | data_loss=0.442118 | l2_loss=0.038735 | total_loss=0.480853
+[Epoch 1 train] Batch 2000: 4096000 samples, 5820 samples/sec | data_loss=0.220431 | l2_loss=0.038260 | total_loss=0.258691
+[Epoch 1 train] Batch 2100: 4300800 samples, 5854 samples/sec | data_loss=0.548914 | l2_loss=0.037792 | total_loss=0.586706
+
+======================================================================
+[Epoch 1 train] Epoch Summary
+======================================================================
+Total batches: 2147, Total time: 748.94s
+Throughput: 5871 samples/sec
+======================================================================
+
+
+[Epoch 1 train] adatt_level_1 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3064, cvr_native_1=0.3215, cost_native_0=0.1898, cost_native_1=0.1823
+  sample_variance: cvr_native_0=0.0007, cvr_native_1=0.0008, cost_native_0=0.0005, cost_native_1=0.0008
+  mean_sample_variance: 0.000704
+  top1_rate:   cvr_native_0=0.3069, cvr_native_1=0.6896, cost_native_0=0.0009, cost_native_1=0.0026
+  avg_max_weight: 0.3272
+  normalized_entropy: 0.9717
+  mean_cross_task_borrowed_weight: 0.3721
+  cross_task_borrowed_weight_variance: 0.002196
+
+[Epoch 1 train] adatt_level_1 Cost Gate Usage
+  mean_weight: cvr_native_0=0.2783, cvr_native_1=0.2891, cost_native_0=0.2164, cost_native_1=0.2163
+  sample_variance: cvr_native_0=0.0005, cvr_native_1=0.0005, cost_native_0=0.0004, cost_native_1=0.0005
+  mean_sample_variance: 0.000452
+  top1_rate:   cvr_native_0=0.3325, cvr_native_1=0.6333, cost_native_0=0.0135, cost_native_1=0.0206
+  avg_max_weight: 0.2958
+  normalized_entropy: 0.9907
+  mean_cross_task_borrowed_weight: 0.5673
+  cross_task_borrowed_weight_variance: 0.001229
+
+[Epoch 1 train] adatt_level_2 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3843, cvr_native_1=0.4080, cost_native_0=0.0987, cost_native_1=0.1091
+  sample_variance: cvr_native_0=0.0028, cvr_native_1=0.0014, cost_native_0=0.0013, cost_native_1=0.0010
+  mean_sample_variance: 0.001641
+  top1_rate:   cvr_native_0=0.3386, cvr_native_1=0.6612, cost_native_0=0.0002, cost_native_1=0.0000
+  avg_max_weight: 0.4237
+  normalized_entropy: 0.8566
+  mean_cross_task_borrowed_weight: 0.2077
+  cross_task_borrowed_weight_variance: 0.004392
+
+[Epoch 1 train] adatt_level_2 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3277, cvr_native_1=0.3648, cost_native_0=0.1435, cost_native_1=0.1641
+  sample_variance: cvr_native_0=0.0021, cvr_native_1=0.0024, cost_native_0=0.0025, cost_native_1=0.0009
+  mean_sample_variance: 0.001965
+  top1_rate:   cvr_native_0=0.2409, cvr_native_1=0.7412, cost_native_0=0.0166, cost_native_1=0.0013
+  avg_max_weight: 0.3747
+  normalized_entropy: 0.9314
+  mean_cross_task_borrowed_weight: 0.6924
+  cross_task_borrowed_weight_variance: 0.005860
+
+[Epoch 1 train] adatt_level_1 Native Residual
+  cvr_native_weights: 0.5057, 0.5061
+  cost_native_weights: 0.5054, 0.5060
+  native_residual_scale: 1.0000
+
+[Epoch 1 train] adatt_level_2 Native Residual
+  cvr_native_weights: 0.4903, 0.4905
+  cost_native_weights: 0.5065, 0.5065
+  native_residual_scale: 1.0000
+data_loss_mean: 0.839977640993494
+l2_loss_mean: 0.04355443154323307
+total_loss_mean: 0.8835320729930621
+Epoch 1, Total Loss: 0.8835320729930621
+[Epoch 1 train_eval] Batch 100: 204800 samples, 14563 samples/sec
+[Epoch 1 train_eval] Batch 200: 409600 samples, 14744 samples/sec
+[Epoch 1 train_eval] Batch 300: 614400 samples, 14881 samples/sec
+[Epoch 1 train_eval] Batch 400: 819200 samples, 15123 samples/sec
+[Epoch 1 train_eval] Batch 500: 1024000 samples, 15335 samples/sec
+[Epoch 1 train_eval] Batch 600: 1228800 samples, 15406 samples/sec
+[Epoch 1 train_eval] Batch 700: 1433600 samples, 15437 samples/sec
+[Epoch 1 train_eval] Batch 800: 1638400 samples, 15471 samples/sec
+[Epoch 1 train_eval] Batch 900: 1843200 samples, 15530 samples/sec
+[Epoch 1 train_eval] Batch 1000: 2048000 samples, 15585 samples/sec
+[Epoch 1 train_eval] Batch 1100: 2252800 samples, 15640 samples/sec
+[Epoch 1 train_eval] Batch 1200: 2457600 samples, 15661 samples/sec
+[Epoch 1 train_eval] Batch 1300: 2662400 samples, 15674 samples/sec
+[Epoch 1 train_eval] Batch 1400: 2867200 samples, 15704 samples/sec
+[Epoch 1 train_eval] Batch 1500: 3072000 samples, 15701 samples/sec
+[Epoch 1 train_eval] Batch 1600: 3276800 samples, 15666 samples/sec
+[Epoch 1 train_eval] Batch 1700: 3481600 samples, 15628 samples/sec
+[Epoch 1 train_eval] Batch 1800: 3686400 samples, 15629 samples/sec
+[Epoch 1 train_eval] Batch 1900: 3891200 samples, 15662 samples/sec
+[Epoch 1 train_eval] Batch 2000: 4096000 samples, 15684 samples/sec
+[Epoch 1 train_eval] Batch 2100: 4300800 samples, 15701 samples/sec
+
+======================================================================
+[Epoch 1 train_eval] Epoch Summary
+======================================================================
+Total batches: 2147, Total time: 279.58s
+Throughput: 15727 samples/sec
+======================================================================
+
+
+[Epoch 1 train_eval] adatt_level_1 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3243, cvr_native_1=0.3516, cost_native_0=0.1700, cost_native_1=0.1541
+  sample_variance: cvr_native_0=0.0005, cvr_native_1=0.0004, cost_native_0=0.0003, cost_native_1=0.0003
+  mean_sample_variance: 0.000363
+  top1_rate:   cvr_native_0=0.1849, cvr_native_1=0.8151, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.3547
+  normalized_entropy: 0.9515
+  mean_cross_task_borrowed_weight: 0.3241
+  cross_task_borrowed_weight_variance: 0.000876
+
+[Epoch 1 train_eval] adatt_level_1 Cost Gate Usage
+  mean_weight: cvr_native_0=0.2925, cvr_native_1=0.3081, cost_native_0=0.2021, cost_native_1=0.1974
+  sample_variance: cvr_native_0=0.0004, cvr_native_1=0.0004, cost_native_0=0.0003, cost_native_1=0.0003
+  mean_sample_variance: 0.000346
+  top1_rate:   cvr_native_0=0.2861, cvr_native_1=0.7049, cost_native_0=0.0049, cost_native_1=0.0041
+  avg_max_weight: 0.3133
+  normalized_entropy: 0.9831
+  mean_cross_task_borrowed_weight: 0.6005
+  cross_task_borrowed_weight_variance: 0.000803
+
+[Epoch 1 train_eval] adatt_level_2 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3881, cvr_native_1=0.4280, cost_native_0=0.0928, cost_native_1=0.0911
+  sample_variance: cvr_native_0=0.0012, cvr_native_1=0.0008, cost_native_0=0.0003, cost_native_1=0.0003
+  mean_sample_variance: 0.000670
+  top1_rate:   cvr_native_0=0.2299, cvr_native_1=0.7701, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.4367
+  normalized_entropy: 0.8394
+  mean_cross_task_borrowed_weight: 0.1839
+  cross_task_borrowed_weight_variance: 0.001072
+
+[Epoch 1 train_eval] adatt_level_2 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3341, cvr_native_1=0.3758, cost_native_0=0.1354, cost_native_1=0.1546
+  sample_variance: cvr_native_0=0.0008, cvr_native_1=0.0025, cost_native_0=0.0013, cost_native_1=0.0006
+  mean_sample_variance: 0.001298
+  top1_rate:   cvr_native_0=0.2295, cvr_native_1=0.7605, cost_native_0=0.0097, cost_native_1=0.0004
+  avg_max_weight: 0.3850
+  normalized_entropy: 0.9253
+  mean_cross_task_borrowed_weight: 0.7099
+  cross_task_borrowed_weight_variance: 0.003388
+
+[Epoch 1 train_eval] adatt_level_1 Native Residual
+  cvr_native_weights: 0.5057, 0.5061
+  cost_native_weights: 0.5054, 0.5060
+  native_residual_scale: 1.0000
+
+[Epoch 1 train_eval] adatt_level_2 Native Residual
+  cvr_native_weights: 0.4903, 0.4905
+  cost_native_weights: 0.5065, 0.5065
+  native_residual_scale: 1.0000
+[2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147]
+
+======================================================================
+[Epoch 1 train_eval] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_train_eval_predict_delta_cvr_1: 0.9763646565674997
+auuc_train_eval_predict_delta_cvr_2: 0.9681322089650942
+auuc_train_eval_predict_delta_cvr_3: 0.9342096938929388
+auuc_train_eval_predict_delta_cvr_4: 0.9170766717018591
+mean_auuc_train_eval: 0.948945807781848
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_train_eval_predict_cost_7d_1: 0.8829016888738399
+  auc_train_eval_predict_cost_7d_2: 0.882112794518973
+  auc_train_eval_predict_cost_7d_3: 0.8276546633046944
+  auc_train_eval_predict_cost_7d_4: 0.8425954629853323
+[2026-11-04 17:12:17] [Epoch 1 train_eval] 指标评估完成
+======================================================================
+
+final_train_mean_auuc: 0.948945807781848
+[Epoch 1 val] Batch 100: 204800 samples, 15840 samples/sec
+[Epoch 1 val] Batch 200: 409600 samples, 15997 samples/sec
+[Epoch 1 val] Batch 300: 614400 samples, 16007 samples/sec
+
+======================================================================
+[Epoch 1 val] Epoch Summary
+======================================================================
+Total batches: 368, Total time: 46.74s
+Throughput: 16124 samples/sec
+======================================================================
+
+
+[Epoch 1 val] adatt_level_1 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3252, cvr_native_1=0.3507, cost_native_0=0.1701, cost_native_1=0.1540
+  sample_variance: cvr_native_0=0.0005, cvr_native_1=0.0005, cost_native_0=0.0003, cost_native_1=0.0003
+  mean_sample_variance: 0.000374
+  top1_rate:   cvr_native_0=0.1988, cvr_native_1=0.8012, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.3541
+  normalized_entropy: 0.9515
+  mean_cross_task_borrowed_weight: 0.3241
+  cross_task_borrowed_weight_variance: 0.000924
+
+[Epoch 1 val] adatt_level_1 Cost Gate Usage
+  mean_weight: cvr_native_0=0.2932, cvr_native_1=0.3073, cost_native_0=0.2023, cost_native_1=0.1972
+  sample_variance: cvr_native_0=0.0004, cvr_native_1=0.0004, cost_native_0=0.0003, cost_native_1=0.0003
+  mean_sample_variance: 0.000358
+  top1_rate:   cvr_native_0=0.3027, cvr_native_1=0.6871, cost_native_0=0.0054, cost_native_1=0.0048
+  avg_max_weight: 0.3129
+  normalized_entropy: 0.9831
+  mean_cross_task_borrowed_weight: 0.6005
+  cross_task_borrowed_weight_variance: 0.000853
+
+[Epoch 1 val] adatt_level_2 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3899, cvr_native_1=0.4276, cost_native_0=0.0919, cost_native_1=0.0906
+  sample_variance: cvr_native_0=0.0012, cvr_native_1=0.0008, cost_native_0=0.0003, cost_native_1=0.0003
+  mean_sample_variance: 0.000667
+  top1_rate:   cvr_native_0=0.2394, cvr_native_1=0.7606, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.4368
+  normalized_entropy: 0.8380
+  mean_cross_task_borrowed_weight: 0.1825
+  cross_task_borrowed_weight_variance: 0.001066
+
+[Epoch 1 val] adatt_level_2 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3356, cvr_native_1=0.3756, cost_native_0=0.1345, cost_native_1=0.1543
+  sample_variance: cvr_native_0=0.0008, cvr_native_1=0.0025, cost_native_0=0.0013, cost_native_1=0.0006
+  mean_sample_variance: 0.001306
+  top1_rate:   cvr_native_0=0.2382, cvr_native_1=0.7520, cost_native_0=0.0095, cost_native_1=0.0003
+  avg_max_weight: 0.3852
+  normalized_entropy: 0.9245
+  mean_cross_task_borrowed_weight: 0.7111
+  cross_task_borrowed_weight_variance: 0.003407
+
+[Epoch 1 val] adatt_level_1 Native Residual
+  cvr_native_weights: 0.5057, 0.5061
+  cost_native_weights: 0.5054, 0.5060
+  native_residual_scale: 1.0000
+
+[Epoch 1 val] adatt_level_2 Native Residual
+  cvr_native_weights: 0.4903, 0.4905
+  cost_native_weights: 0.5065, 0.5065
+  native_residual_scale: 1.0000
+[368, 368, 368, 368, 368, 368, 368, 368, 368, 368, 368]
+
+======================================================================
+[Epoch 1 val] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_val_predict_delta_cvr_1: 0.9876059723394616
+auuc_val_predict_delta_cvr_2: 1.014099276686717
+auuc_val_predict_delta_cvr_3: 0.924597161220401
+auuc_val_predict_delta_cvr_4: 0.9155065326137857
+mean_auuc_val: 0.9604522357150913
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_val_predict_cost_7d_1: 0.885293097864965
+  auc_val_predict_cost_7d_2: 0.8848513524424884
+  auc_val_predict_cost_7d_3: 0.8266705917450776
+  auc_val_predict_cost_7d_4: 0.8503917009040418
+[2026-11-04 17:13:17] [Epoch 1 val] 指标评估完成
+======================================================================
+
+early_stop_mean_auuc: 0.9604522357150913
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:absl:Found untraced functions such as adatt_level_1_cvr_gate_logits_layer_call_fn, adatt_level_1_cvr_gate_logits_layer_call_and_return_conditional_losses, adatt_level_1_cost_gate_logits_layer_call_fn, adatt_level_1_cost_gate_logits_layer_call_and_return_conditional_losses, adatt_level_2_cvr_gate_logits_layer_call_fn while saving (showing 5 of 48). These functions will not be directly callable after loading.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:absl:Found untraced functions such as adatt_level_1_cvr_gate_logits_layer_call_fn, adatt_level_1_cvr_gate_logits_layer_call_and_return_conditional_losses, adatt_level_1_cost_gate_logits_layer_call_fn, adatt_level_1_cost_gate_logits_layer_call_and_return_conditional_losses, adatt_level_2_cvr_gate_logits_layer_call_fn while saving (showing 5 of 48). These functions will not be directly callable after loading.
+Best model updated at epoch 1
+
+[2026-11-04 17:13:51] ========== Epoch 2 开始 ==========
+[Epoch 2 train] Batch 100: 204800 samples, 6501 samples/sec | data_loss=0.704369 | l2_loss=0.037146 | total_loss=0.741515
+[Epoch 2 train] Batch 200: 409600 samples, 6682 samples/sec | data_loss=0.352679 | l2_loss=0.036717 | total_loss=0.389396
+[Epoch 2 train] Batch 300: 614400 samples, 6790 samples/sec | data_loss=0.366604 | l2_loss=0.036308 | total_loss=0.402912
+[Epoch 2 train] Batch 400: 819200 samples, 6815 samples/sec | data_loss=0.583354 | l2_loss=0.035905 | total_loss=0.619259
+[Epoch 2 train] Batch 500: 1024000 samples, 6861 samples/sec | data_loss=0.742132 | l2_loss=0.035536 | total_loss=0.777667
+[Epoch 2 train] Batch 600: 1228800 samples, 6868 samples/sec | data_loss=1.115583 | l2_loss=0.035196 | total_loss=1.150779
+[Epoch 2 train] Batch 700: 1433600 samples, 6865 samples/sec | data_loss=0.214540 | l2_loss=0.034846 | total_loss=0.249386
+[Epoch 2 train] Batch 800: 1638400 samples, 6817 samples/sec | data_loss=0.412680 | l2_loss=0.034515 | total_loss=0.447194
+[Epoch 2 train] Batch 900: 1843200 samples, 6825 samples/sec | data_loss=0.557304 | l2_loss=0.034197 | total_loss=0.591501
+[Epoch 2 train] Batch 1000: 2048000 samples, 6849 samples/sec | data_loss=0.488677 | l2_loss=0.033895 | total_loss=0.522572
+[Epoch 2 train] Batch 1100: 2252800 samples, 6834 samples/sec | data_loss=0.604229 | l2_loss=0.033602 | total_loss=0.637832
+[Epoch 2 train] Batch 1200: 2457600 samples, 6823 samples/sec | data_loss=0.590165 | l2_loss=0.033329 | total_loss=0.623494
+[Epoch 2 train] Batch 1300: 2662400 samples, 6842 samples/sec | data_loss=0.258083 | l2_loss=0.033054 | total_loss=0.291137
+[Epoch 2 train] Batch 1400: 2867200 samples, 6836 samples/sec | data_loss=1.069019 | l2_loss=0.032803 | total_loss=1.101822
+[Epoch 2 train] Batch 1500: 3072000 samples, 6837 samples/sec | data_loss=0.794467 | l2_loss=0.032586 | total_loss=0.827053
+[Epoch 2 train] Batch 1600: 3276800 samples, 6835 samples/sec | data_loss=1.202735 | l2_loss=0.032363 | total_loss=1.235098
+[Epoch 2 train] Batch 1700: 3481600 samples, 6843 samples/sec | data_loss=0.968901 | l2_loss=0.032167 | total_loss=1.001068
+[Epoch 2 train] Batch 1800: 3686400 samples, 6845 samples/sec | data_loss=0.729668 | l2_loss=0.031969 | total_loss=0.761637
+[Epoch 2 train] Batch 1900: 3891200 samples, 6838 samples/sec | data_loss=0.681646 | l2_loss=0.031782 | total_loss=0.713428
+[Epoch 2 train] Batch 2000: 4096000 samples, 6827 samples/sec | data_loss=0.825027 | l2_loss=0.031600 | total_loss=0.856627
+[Epoch 2 train] Batch 2100: 4300800 samples, 6819 samples/sec | data_loss=1.065361 | l2_loss=0.031412 | total_loss=1.096772
+
+======================================================================
+[Epoch 2 train] Epoch Summary
+======================================================================
+Total batches: 2147, Total time: 645.42s
+Throughput: 6813 samples/sec
+======================================================================
+
+
+[Epoch 2 train] adatt_level_1 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3487, cvr_native_1=0.3659, cost_native_0=0.1533, cost_native_1=0.1321
+  sample_variance: cvr_native_0=0.0007, cvr_native_1=0.0007, cost_native_0=0.0004, cost_native_1=0.0005
+  mean_sample_variance: 0.000573
+  top1_rate:   cvr_native_0=0.3067, cvr_native_1=0.6933, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.3727
+  normalized_entropy: 0.9270
+  mean_cross_task_borrowed_weight: 0.2854
+  cross_task_borrowed_weight_variance: 0.001610
+
+[Epoch 2 train] adatt_level_1 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3048, cvr_native_1=0.3165, cost_native_0=0.1947, cost_native_1=0.1840
+  sample_variance: cvr_native_0=0.0006, cvr_native_1=0.0005, cost_native_0=0.0004, cost_native_1=0.0004
+  mean_sample_variance: 0.000469
+  top1_rate:   cvr_native_0=0.3452, cvr_native_1=0.6474, cost_native_0=0.0047, cost_native_1=0.0027
+  avg_max_weight: 0.3238
+  normalized_entropy: 0.9756
+  mean_cross_task_borrowed_weight: 0.6214
+  cross_task_borrowed_weight_variance: 0.001232
+
+[Epoch 2 train] adatt_level_2 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3860, cvr_native_1=0.4817, cost_native_0=0.0671, cost_native_1=0.0652
+  sample_variance: cvr_native_0=0.0011, cvr_native_1=0.0020, cost_native_0=0.0004, cost_native_1=0.0004
+  mean_sample_variance: 0.000974
+  top1_rate:   cvr_native_0=0.0785, cvr_native_1=0.9215, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.4843
+  normalized_entropy: 0.7714
+  mean_cross_task_borrowed_weight: 0.1324
+  cross_task_borrowed_weight_variance: 0.001501
+
+[Epoch 2 train] adatt_level_2 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3566, cvr_native_1=0.4372, cost_native_0=0.0943, cost_native_1=0.1119
+  sample_variance: cvr_native_0=0.0011, cvr_native_1=0.0035, cost_native_0=0.0012, cost_native_1=0.0009
+  mean_sample_variance: 0.001711
+  top1_rate:   cvr_native_0=0.1330, cvr_native_1=0.8633, cost_native_0=0.0036, cost_native_1=0.0001
+  avg_max_weight: 0.4428
+  normalized_entropy: 0.8523
+  mean_cross_task_borrowed_weight: 0.7938
+  cross_task_borrowed_weight_variance: 0.004083
+
+[Epoch 2 train] adatt_level_1 Native Residual
+  cvr_native_weights: 0.5132, 0.5110
+  cost_native_weights: 0.5088, 0.5107
+  native_residual_scale: 1.0000
+
+[Epoch 2 train] adatt_level_2 Native Residual
+  cvr_native_weights: 0.4941, 0.4942
+  cost_native_weights: 0.5101, 0.5101
+  native_residual_scale: 1.0000
+data_loss_mean: 0.8294261884400608
+l2_loss_mean: 0.03394070167214192
+total_loss_mean: 0.8633668899785989
+Epoch 2, Total Loss: 0.8633668899785989
+[Epoch 2 train_eval] Batch 100: 204800 samples, 14701 samples/sec
+[Epoch 2 train_eval] Batch 200: 409600 samples, 15270 samples/sec
+[Epoch 2 train_eval] Batch 300: 614400 samples, 15313 samples/sec
+[Epoch 2 train_eval] Batch 400: 819200 samples, 15528 samples/sec
+[Epoch 2 train_eval] Batch 500: 1024000 samples, 15596 samples/sec
+[Epoch 2 train_eval] Batch 600: 1228800 samples, 15744 samples/sec
+[Epoch 2 train_eval] Batch 700: 1433600 samples, 15796 samples/sec
+[Epoch 2 train_eval] Batch 800: 1638400 samples, 15841 samples/sec
+[Epoch 2 train_eval] Batch 900: 1843200 samples, 15759 samples/sec
+[Epoch 2 train_eval] Batch 1000: 2048000 samples, 15790 samples/sec
+[Epoch 2 train_eval] Batch 1100: 2252800 samples, 15748 samples/sec
+[Epoch 2 train_eval] Batch 1200: 2457600 samples, 15714 samples/sec
+[Epoch 2 train_eval] Batch 1300: 2662400 samples, 15720 samples/sec
+[Epoch 2 train_eval] Batch 1400: 2867200 samples, 15700 samples/sec
+[Epoch 2 train_eval] Batch 1500: 3072000 samples, 15708 samples/sec
+[Epoch 2 train_eval] Batch 1600: 3276800 samples, 15753 samples/sec
+[Epoch 2 train_eval] Batch 1700: 3481600 samples, 15762 samples/sec
+[Epoch 2 train_eval] Batch 1800: 3686400 samples, 15719 samples/sec
+[Epoch 2 train_eval] Batch 1900: 3891200 samples, 15705 samples/sec
+[Epoch 2 train_eval] Batch 2000: 4096000 samples, 15714 samples/sec
+[Epoch 2 train_eval] Batch 2100: 4300800 samples, 15741 samples/sec
+
+======================================================================
+[Epoch 2 train_eval] Epoch Summary
+======================================================================
+Total batches: 2147, Total time: 279.12s
+Throughput: 15754 samples/sec
+======================================================================
+
+
+[Epoch 2 train_eval] adatt_level_1 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3623, cvr_native_1=0.3801, cost_native_0=0.1392, cost_native_1=0.1184
+  sample_variance: cvr_native_0=0.0006, cvr_native_1=0.0007, cost_native_0=0.0004, cost_native_1=0.0003
+  mean_sample_variance: 0.000488
+  top1_rate:   cvr_native_0=0.3109, cvr_native_1=0.6891, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.3874
+  normalized_entropy: 0.9077
+  mean_cross_task_borrowed_weight: 0.2576
+  cross_task_borrowed_weight_variance: 0.001224
+
+[Epoch 2 train_eval] adatt_level_1 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3149, cvr_native_1=0.3233, cost_native_0=0.1862, cost_native_1=0.1755
+  sample_variance: cvr_native_0=0.0006, cvr_native_1=0.0006, cost_native_0=0.0004, cost_native_1=0.0004
+  mean_sample_variance: 0.000500
+  top1_rate:   cvr_native_0=0.3929, cvr_native_1=0.6020, cost_native_0=0.0029, cost_native_1=0.0023
+  avg_max_weight: 0.3324
+  normalized_entropy: 0.9689
+  mean_cross_task_borrowed_weight: 0.6383
+  cross_task_borrowed_weight_variance: 0.001323
+
+[Epoch 2 train_eval] adatt_level_2 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3521, cvr_native_1=0.5203, cost_native_0=0.0659, cost_native_1=0.0617
+  sample_variance: cvr_native_0=0.0008, cvr_native_1=0.0018, cost_native_0=0.0003, cost_native_1=0.0003
+  mean_sample_variance: 0.000782
+  top1_rate:   cvr_native_0=0.0089, cvr_native_1=0.9911, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.5206
+  normalized_entropy: 0.7583
+  mean_cross_task_borrowed_weight: 0.1276
+  cross_task_borrowed_weight_variance: 0.001134
+
+[Epoch 2 train_eval] adatt_level_2 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3467, cvr_native_1=0.4744, cost_native_0=0.0775, cost_native_1=0.1014
+  sample_variance: cvr_native_0=0.0009, cvr_native_1=0.0038, cost_native_0=0.0006, cost_native_1=0.0008
+  mean_sample_variance: 0.001505
+  top1_rate:   cvr_native_0=0.0696, cvr_native_1=0.9298, cost_native_0=0.0007, cost_native_1=0.0000
+  avg_max_weight: 0.4770
+  normalized_entropy: 0.8216
+  mean_cross_task_borrowed_weight: 0.8210
+  cross_task_borrowed_weight_variance: 0.002551
+
+[Epoch 2 train_eval] adatt_level_1 Native Residual
+  cvr_native_weights: 0.5132, 0.5110
+  cost_native_weights: 0.5088, 0.5107
+  native_residual_scale: 1.0000
+
+[Epoch 2 train_eval] adatt_level_2 Native Residual
+  cvr_native_weights: 0.4941, 0.4942
+  cost_native_weights: 0.5101, 0.5101
+  native_residual_scale: 1.0000
+[2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147]
+
+======================================================================
+[Epoch 2 train_eval] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_train_eval_predict_delta_cvr_1: 1.039360241507661
+auuc_train_eval_predict_delta_cvr_2: 1.0021920925461318
+auuc_train_eval_predict_delta_cvr_3: 0.9695640709224617
+auuc_train_eval_predict_delta_cvr_4: 0.963279633748638
+mean_auuc_train_eval: 0.9935990096812232
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_train_eval_predict_cost_7d_1: 0.8821445368973022
+  auc_train_eval_predict_cost_7d_2: 0.8831702891355845
+  auc_train_eval_predict_cost_7d_3: 0.8281367667940401
+  auc_train_eval_predict_cost_7d_4: 0.8419533501069311
+[2026-11-04 17:30:49] [Epoch 2 train_eval] 指标评估完成
+======================================================================
+
+final_train_mean_auuc: 0.9935990096812232
+[Epoch 2 val] Batch 100: 204800 samples, 15238 samples/sec
+[Epoch 2 val] Batch 200: 409600 samples, 15990 samples/sec
+[Epoch 2 val] Batch 300: 614400 samples, 16067 samples/sec
+
+======================================================================
+[Epoch 2 val] Epoch Summary
+======================================================================
+Total batches: 368, Total time: 46.83s
+Throughput: 16093 samples/sec
+======================================================================
+
+
+[Epoch 2 val] adatt_level_1 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3634, cvr_native_1=0.3790, cost_native_0=0.1393, cost_native_1=0.1184
+  sample_variance: cvr_native_0=0.0006, cvr_native_1=0.0007, cost_native_0=0.0004, cost_native_1=0.0003
+  mean_sample_variance: 0.000500
+  top1_rate:   cvr_native_0=0.3308, cvr_native_1=0.6692, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.3869
+  normalized_entropy: 0.9076
+  mean_cross_task_borrowed_weight: 0.2576
+  cross_task_borrowed_weight_variance: 0.001277
+
+[Epoch 2 val] adatt_level_1 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3156, cvr_native_1=0.3226, cost_native_0=0.1863, cost_native_1=0.1755
+  sample_variance: cvr_native_0=0.0006, cvr_native_1=0.0006, cost_native_0=0.0004, cost_native_1=0.0004
+  mean_sample_variance: 0.000517
+  top1_rate:   cvr_native_0=0.4091, cvr_native_1=0.5852, cost_native_0=0.0031, cost_native_1=0.0027
+  avg_max_weight: 0.3321
+  normalized_entropy: 0.9689
+  mean_cross_task_borrowed_weight: 0.6382
+  cross_task_borrowed_weight_variance: 0.001398
+
+[Epoch 2 val] adatt_level_2 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3534, cvr_native_1=0.5208, cost_native_0=0.0649, cost_native_1=0.0610
+  sample_variance: cvr_native_0=0.0008, cvr_native_1=0.0018, cost_native_0=0.0003, cost_native_1=0.0003
+  mean_sample_variance: 0.000791
+  top1_rate:   cvr_native_0=0.0099, cvr_native_1=0.9901, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.5210
+  normalized_entropy: 0.7560
+  mean_cross_task_borrowed_weight: 0.1258
+  cross_task_borrowed_weight_variance: 0.001127
+
+[Epoch 2 val] adatt_level_2 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3479, cvr_native_1=0.4752, cost_native_0=0.0763, cost_native_1=0.1006
+  sample_variance: cvr_native_0=0.0009, cvr_native_1=0.0039, cost_native_0=0.0006, cost_native_1=0.0008
+  mean_sample_variance: 0.001526
+  top1_rate:   cvr_native_0=0.0727, cvr_native_1=0.9266, cost_native_0=0.0007, cost_native_1=0.0000
+  avg_max_weight: 0.4780
+  normalized_entropy: 0.8192
+  mean_cross_task_borrowed_weight: 0.8231
+  cross_task_borrowed_weight_variance: 0.002547
+
+[Epoch 2 val] adatt_level_1 Native Residual
+  cvr_native_weights: 0.5132, 0.5110
+  cost_native_weights: 0.5088, 0.5107
+  native_residual_scale: 1.0000
+
+[Epoch 2 val] adatt_level_2 Native Residual
+  cvr_native_weights: 0.4941, 0.4942
+  cost_native_weights: 0.5101, 0.5101
+  native_residual_scale: 1.0000
+[368, 368, 368, 368, 368, 368, 368, 368, 368, 368, 368]
+
+======================================================================
+[Epoch 2 val] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_val_predict_delta_cvr_1: 1.0175717243302023
+auuc_val_predict_delta_cvr_2: 1.0084465407978929
+auuc_val_predict_delta_cvr_3: 0.9004085193913741
+auuc_val_predict_delta_cvr_4: 0.92188536965742
+mean_auuc_val: 0.9620780385442222
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_val_predict_cost_7d_1: 0.8848755796399251
+  auc_val_predict_cost_7d_2: 0.8861040020277805
+  auc_val_predict_cost_7d_3: 0.8271021116112015
+  auc_val_predict_cost_7d_4: 0.85033508353967
+[2026-11-04 17:31:50] [Epoch 2 val] 指标评估完成
+======================================================================
+
+early_stop_mean_auuc: 0.9620780385442222
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:absl:Found untraced functions such as adatt_level_1_cvr_gate_logits_layer_call_fn, adatt_level_1_cvr_gate_logits_layer_call_and_return_conditional_losses, adatt_level_1_cost_gate_logits_layer_call_fn, adatt_level_1_cost_gate_logits_layer_call_and_return_conditional_losses, adatt_level_2_cvr_gate_logits_layer_call_fn while saving (showing 5 of 48). These functions will not be directly callable after loading.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:absl:Found untraced functions such as adatt_level_1_cvr_gate_logits_layer_call_fn, adatt_level_1_cvr_gate_logits_layer_call_and_return_conditional_losses, adatt_level_1_cost_gate_logits_layer_call_fn, adatt_level_1_cost_gate_logits_layer_call_and_return_conditional_losses, adatt_level_2_cvr_gate_logits_layer_call_fn while saving (showing 5 of 48). These functions will not be directly callable after loading.
+Best model updated at epoch 2
+
+[2026-11-04 17:32:15] ========== Epoch 3 开始 ==========
+[Epoch 3 train] Batch 100: 204800 samples, 6632 samples/sec | data_loss=0.658419 | l2_loss=0.031175 | total_loss=0.689594
+[Epoch 3 train] Batch 200: 409600 samples, 6713 samples/sec | data_loss=0.546297 | l2_loss=0.031033 | total_loss=0.577330
+[Epoch 3 train] Batch 300: 614400 samples, 6791 samples/sec | data_loss=0.813537 | l2_loss=0.030888 | total_loss=0.844425
+[Epoch 3 train] Batch 400: 819200 samples, 6802 samples/sec | data_loss=0.755407 | l2_loss=0.030741 | total_loss=0.786149
+[Epoch 3 train] Batch 500: 1024000 samples, 6828 samples/sec | data_loss=0.592907 | l2_loss=0.030632 | total_loss=0.623539
+[Epoch 3 train] Batch 600: 1228800 samples, 6884 samples/sec | data_loss=0.964574 | l2_loss=0.030528 | total_loss=0.995102
+[Epoch 3 train] Batch 700: 1433600 samples, 6867 samples/sec | data_loss=1.580704 | l2_loss=0.030402 | total_loss=1.611106
+[Epoch 3 train] Batch 800: 1638400 samples, 6888 samples/sec | data_loss=0.985108 | l2_loss=0.030290 | total_loss=1.015399
+[Epoch 3 train] Batch 900: 1843200 samples, 6903 samples/sec | data_loss=1.118689 | l2_loss=0.030191 | total_loss=1.148880
+[Epoch 3 train] Batch 1000: 2048000 samples, 6918 samples/sec | data_loss=0.695905 | l2_loss=0.030090 | total_loss=0.725995
+[Epoch 3 train] Batch 1100: 2252800 samples, 6913 samples/sec | data_loss=0.547162 | l2_loss=0.029987 | total_loss=0.577149
+[Epoch 3 train] Batch 1200: 2457600 samples, 6928 samples/sec | data_loss=0.542179 | l2_loss=0.029910 | total_loss=0.572089
+[Epoch 3 train] Batch 1300: 2662400 samples, 6939 samples/sec | data_loss=0.464568 | l2_loss=0.029813 | total_loss=0.494381
+[Epoch 3 train] Batch 1400: 2867200 samples, 6956 samples/sec | data_loss=0.647973 | l2_loss=0.029733 | total_loss=0.677706
+[Epoch 3 train] Batch 1500: 3072000 samples, 6943 samples/sec | data_loss=1.523085 | l2_loss=0.029674 | total_loss=1.552760
+[Epoch 3 train] Batch 1600: 3276800 samples, 6956 samples/sec | data_loss=0.718699 | l2_loss=0.029616 | total_loss=0.748315
+[Epoch 3 train] Batch 1700: 3481600 samples, 6949 samples/sec | data_loss=0.644564 | l2_loss=0.029567 | total_loss=0.674131
+[Epoch 3 train] Batch 1800: 3686400 samples, 6954 samples/sec | data_loss=1.341588 | l2_loss=0.029502 | total_loss=1.371090
+[Epoch 3 train] Batch 1900: 3891200 samples, 6963 samples/sec | data_loss=1.089732 | l2_loss=0.029463 | total_loss=1.119195
+[Epoch 3 train] Batch 2000: 4096000 samples, 6950 samples/sec | data_loss=0.733798 | l2_loss=0.029413 | total_loss=0.763211
+[Epoch 3 train] Batch 2100: 4300800 samples, 6959 samples/sec | data_loss=0.530463 | l2_loss=0.029350 | total_loss=0.559813
+
+======================================================================
+[Epoch 3 train] Epoch Summary
+======================================================================
+Total batches: 2147, Total time: 631.53s
+Throughput: 6963 samples/sec
+======================================================================
+
+
+[Epoch 3 train] adatt_level_1 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3741, cvr_native_1=0.3907, cost_native_0=0.1283, cost_native_1=0.1068
+  sample_variance: cvr_native_0=0.0007, cvr_native_1=0.0009, cost_native_0=0.0004, cost_native_1=0.0004
+  mean_sample_variance: 0.000615
+  top1_rate:   cvr_native_0=0.3459, cvr_native_1=0.6541, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.4003
+  normalized_entropy: 0.8886
+  mean_cross_task_borrowed_weight: 0.2352
+  cross_task_borrowed_weight_variance: 0.001523
+
+[Epoch 3 train] adatt_level_1 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3208, cvr_native_1=0.3341, cost_native_0=0.1796, cost_native_1=0.1654
+  sample_variance: cvr_native_0=0.0007, cvr_native_1=0.0008, cost_native_0=0.0005, cost_native_1=0.0005
+  mean_sample_variance: 0.000632
+  top1_rate:   cvr_native_0=0.3552, cvr_native_1=0.6399, cost_native_0=0.0029, cost_native_1=0.0020
+  avg_max_weight: 0.3427
+  normalized_entropy: 0.9607
+  mean_cross_task_borrowed_weight: 0.6549
+  cross_task_borrowed_weight_variance: 0.001718
+
+[Epoch 3 train] adatt_level_2 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3489, cvr_native_1=0.5349, cost_native_0=0.0619, cost_native_1=0.0543
+  sample_variance: cvr_native_0=0.0009, cvr_native_1=0.0030, cost_native_0=0.0005, cost_native_1=0.0005
+  mean_sample_variance: 0.001207
+  top1_rate:   cvr_native_0=0.0095, cvr_native_1=0.9905, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.5352
+  normalized_entropy: 0.7362
+  mean_cross_task_borrowed_weight: 0.1162
+  cross_task_borrowed_weight_variance: 0.001816
+
+[Epoch 3 train] adatt_level_2 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3381, cvr_native_1=0.5175, cost_native_0=0.0661, cost_native_1=0.0782
+  sample_variance: cvr_native_0=0.0010, cvr_native_1=0.0060, cost_native_0=0.0010, cost_native_1=0.0009
+  mean_sample_variance: 0.002241
+  top1_rate:   cvr_native_0=0.0382, cvr_native_1=0.9605, cost_native_0=0.0014, cost_native_1=0.0000
+  avg_max_weight: 0.5192
+  normalized_entropy: 0.7695
+  mean_cross_task_borrowed_weight: 0.8557
+  cross_task_borrowed_weight_variance: 0.003610
+
+[Epoch 3 train] adatt_level_1 Native Residual
+  cvr_native_weights: 0.5260, 0.5212
+  cost_native_weights: 0.5134, 0.5157
+  native_residual_scale: 1.0000
+
+[Epoch 3 train] adatt_level_2 Native Residual
+  cvr_native_weights: 0.5001, 0.5004
+  cost_native_weights: 0.5147, 0.5150
+  native_residual_scale: 1.0000
+data_loss_mean: 0.814624170689012
+l2_loss_mean: 0.030123459534397722
+total_loss_mean: 0.8447476308055406
+Epoch 3, Total Loss: 0.8447476308055406
+[Epoch 3 train_eval] Batch 100: 204800 samples, 14651 samples/sec
+[Epoch 3 train_eval] Batch 200: 409600 samples, 15265 samples/sec
+[Epoch 3 train_eval] Batch 300: 614400 samples, 15515 samples/sec
+[Epoch 3 train_eval] Batch 400: 819200 samples, 15578 samples/sec
+[Epoch 3 train_eval] Batch 500: 1024000 samples, 15639 samples/sec
+[Epoch 3 train_eval] Batch 600: 1228800 samples, 15747 samples/sec
+[Epoch 3 train_eval] Batch 700: 1433600 samples, 15757 samples/sec
+[Epoch 3 train_eval] Batch 800: 1638400 samples, 15779 samples/sec
+[Epoch 3 train_eval] Batch 900: 1843200 samples, 15818 samples/sec
+[Epoch 3 train_eval] Batch 1000: 2048000 samples, 15775 samples/sec
+[Epoch 3 train_eval] Batch 1100: 2252800 samples, 15757 samples/sec
+[Epoch 3 train_eval] Batch 1200: 2457600 samples, 15769 samples/sec
+[Epoch 3 train_eval] Batch 1300: 2662400 samples, 15716 samples/sec
+[Epoch 3 train_eval] Batch 1400: 2867200 samples, 15758 samples/sec
+[Epoch 3 train_eval] Batch 1500: 3072000 samples, 15807 samples/sec
+[Epoch 3 train_eval] Batch 1600: 3276800 samples, 15829 samples/sec
+[Epoch 3 train_eval] Batch 1700: 3481600 samples, 15794 samples/sec
+[Epoch 3 train_eval] Batch 1800: 3686400 samples, 15793 samples/sec
+[Epoch 3 train_eval] Batch 1900: 3891200 samples, 15760 samples/sec
+[Epoch 3 train_eval] Batch 2000: 4096000 samples, 15814 samples/sec
+[Epoch 3 train_eval] Batch 2100: 4300800 samples, 15816 samples/sec
+
+======================================================================
+[Epoch 3 train_eval] Epoch Summary
+======================================================================
+Total batches: 2147, Total time: 277.72s
+Throughput: 15833 samples/sec
+======================================================================
+
+
+[Epoch 3 train_eval] adatt_level_1 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3847, cvr_native_1=0.3995, cost_native_0=0.1190, cost_native_1=0.0968
+  sample_variance: cvr_native_0=0.0007, cvr_native_1=0.0009, cost_native_0=0.0004, cost_native_1=0.0003
+  mean_sample_variance: 0.000570
+  top1_rate:   cvr_native_0=0.3666, cvr_native_1=0.6334, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.4108
+  normalized_entropy: 0.8716
+  mean_cross_task_borrowed_weight: 0.2158
+  cross_task_borrowed_weight_variance: 0.001234
+
+[Epoch 3 train_eval] adatt_level_1 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3283, cvr_native_1=0.3484, cost_native_0=0.1726, cost_native_1=0.1507
+  sample_variance: cvr_native_0=0.0007, cvr_native_1=0.0009, cost_native_0=0.0005, cost_native_1=0.0005
+  mean_sample_variance: 0.000662
+  top1_rate:   cvr_native_0=0.2963, cvr_native_1=0.7007, cost_native_0=0.0024, cost_native_1=0.0007
+  avg_max_weight: 0.3556
+  normalized_entropy: 0.9493
+  mean_cross_task_borrowed_weight: 0.6767
+  cross_task_borrowed_weight_variance: 0.001775
+
+[Epoch 3 train_eval] adatt_level_2 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3087, cvr_native_1=0.5711, cost_native_0=0.0641, cost_native_1=0.0561
+  sample_variance: cvr_native_0=0.0008, cvr_native_1=0.0036, cost_native_0=0.0005, cost_native_1=0.0005
+  mean_sample_variance: 0.001347
+  top1_rate:   cvr_native_0=0.0011, cvr_native_1=0.9989, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.5711
+  normalized_entropy: 0.7274
+  mean_cross_task_borrowed_weight: 0.1202
+  cross_task_borrowed_weight_variance: 0.001848
+
+[Epoch 3 train_eval] adatt_level_2 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3192, cvr_native_1=0.5592, cost_native_0=0.0542, cost_native_1=0.0675
+  sample_variance: cvr_native_0=0.0013, cvr_native_1=0.0067, cost_native_0=0.0007, cost_native_1=0.0009
+  mean_sample_variance: 0.002373
+  top1_rate:   cvr_native_0=0.0190, cvr_native_1=0.9806, cost_native_0=0.0003, cost_native_1=0.0000
+  avg_max_weight: 0.5599
+  normalized_entropy: 0.7280
+  mean_cross_task_borrowed_weight: 0.8784
+  cross_task_borrowed_weight_variance: 0.002990
+
+[Epoch 3 train_eval] adatt_level_1 Native Residual
+  cvr_native_weights: 0.5260, 0.5212
+  cost_native_weights: 0.5134, 0.5157
+  native_residual_scale: 1.0000
+
+[Epoch 3 train_eval] adatt_level_2 Native Residual
+  cvr_native_weights: 0.5001, 0.5004
+  cost_native_weights: 0.5147, 0.5150
+  native_residual_scale: 1.0000
+[2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147]
+
+======================================================================
+[Epoch 3 train_eval] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_train_eval_predict_delta_cvr_1: 1.071450942327048
+auuc_train_eval_predict_delta_cvr_2: 1.023871444850749
+auuc_train_eval_predict_delta_cvr_3: 0.990112192442362
+auuc_train_eval_predict_delta_cvr_4: 0.9834376578603946
+mean_auuc_train_eval: 1.0172180593701383
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_train_eval_predict_cost_7d_1: 0.8812050239336557
+  auc_train_eval_predict_cost_7d_2: 0.8822268898305211
+  auc_train_eval_predict_cost_7d_3: 0.83027236436176
+  auc_train_eval_predict_cost_7d_4: 0.8409946588617173
+[2026-11-04 17:48:59] [Epoch 3 train_eval] 指标评估完成
+======================================================================
+
+final_train_mean_auuc: 1.0172180593701383
+[Epoch 3 val] Batch 100: 204800 samples, 16092 samples/sec
+[Epoch 3 val] Batch 200: 409600 samples, 15922 samples/sec
+[Epoch 3 val] Batch 300: 614400 samples, 16041 samples/sec
+
+======================================================================
+[Epoch 3 val] Epoch Summary
+======================================================================
+Total batches: 368, Total time: 46.82s
+Throughput: 16099 samples/sec
+======================================================================
+
+
+[Epoch 3 val] adatt_level_1 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3857, cvr_native_1=0.3982, cost_native_0=0.1192, cost_native_1=0.0969
+  sample_variance: cvr_native_0=0.0007, cvr_native_1=0.0009, cost_native_0=0.0004, cost_native_1=0.0003
+  mean_sample_variance: 0.000583
+  top1_rate:   cvr_native_0=0.3855, cvr_native_1=0.6145, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.4103
+  normalized_entropy: 0.8718
+  mean_cross_task_borrowed_weight: 0.2161
+  cross_task_borrowed_weight_variance: 0.001285
+
+[Epoch 3 val] adatt_level_1 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3286, cvr_native_1=0.3476, cost_native_0=0.1728, cost_native_1=0.1510
+  sample_variance: cvr_native_0=0.0008, cvr_native_1=0.0009, cost_native_0=0.0006, cost_native_1=0.0005
+  mean_sample_variance: 0.000687
+  top1_rate:   cvr_native_0=0.3060, cvr_native_1=0.6907, cost_native_0=0.0025, cost_native_1=0.0008
+  avg_max_weight: 0.3551
+  normalized_entropy: 0.9493
+  mean_cross_task_borrowed_weight: 0.6762
+  cross_task_borrowed_weight_variance: 0.001875
+
+[Epoch 3 val] adatt_level_2 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3095, cvr_native_1=0.5714, cost_native_0=0.0634, cost_native_1=0.0557
+  sample_variance: cvr_native_0=0.0008, cvr_native_1=0.0037, cost_native_0=0.0005, cost_native_1=0.0005
+  mean_sample_variance: 0.001372
+  top1_rate:   cvr_native_0=0.0013, cvr_native_1=0.9987, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.5714
+  normalized_entropy: 0.7259
+  mean_cross_task_borrowed_weight: 0.1191
+  cross_task_borrowed_weight_variance: 0.001853
+
+[Epoch 3 val] adatt_level_2 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3194, cvr_native_1=0.5606, cost_native_0=0.0533, cost_native_1=0.0667
+  sample_variance: cvr_native_0=0.0013, cvr_native_1=0.0068, cost_native_0=0.0007, cost_native_1=0.0009
+  mean_sample_variance: 0.002415
+  top1_rate:   cvr_native_0=0.0198, cvr_native_1=0.9800, cost_native_0=0.0002, cost_native_1=0.0000
+  avg_max_weight: 0.5612
+  normalized_entropy: 0.7253
+  mean_cross_task_borrowed_weight: 0.8800
+  cross_task_borrowed_weight_variance: 0.002976
+
+[Epoch 3 val] adatt_level_1 Native Residual
+  cvr_native_weights: 0.5260, 0.5212
+  cost_native_weights: 0.5134, 0.5157
+  native_residual_scale: 1.0000
+
+[Epoch 3 val] adatt_level_2 Native Residual
+  cvr_native_weights: 0.5001, 0.5004
+  cost_native_weights: 0.5147, 0.5150
+  native_residual_scale: 1.0000
+[368, 368, 368, 368, 368, 368, 368, 368, 368, 368, 368]
+
+======================================================================
+[Epoch 3 val] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_val_predict_delta_cvr_1: 1.015768557824039
+auuc_val_predict_delta_cvr_2: 0.9934028722955675
+auuc_val_predict_delta_cvr_3: 0.8871157495739311
+auuc_val_predict_delta_cvr_4: 0.9339684606529068
+mean_auuc_val: 0.9575639100866111
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_val_predict_cost_7d_1: 0.8839029660201565
+  auc_val_predict_cost_7d_2: 0.884973735384047
+  auc_val_predict_cost_7d_3: 0.829033085917925
+  auc_val_predict_cost_7d_4: 0.848834646696918
+[2026-11-04 17:49:59] [Epoch 3 val] 指标评估完成
+======================================================================
+
+early_stop_mean_auuc: 0.9575639100866111
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:absl:Found untraced functions such as adatt_level_1_cvr_gate_logits_layer_call_fn, adatt_level_1_cvr_gate_logits_layer_call_and_return_conditional_losses, adatt_level_1_cost_gate_logits_layer_call_fn, adatt_level_1_cost_gate_logits_layer_call_and_return_conditional_losses, adatt_level_2_cvr_gate_logits_layer_call_fn while saving (showing 5 of 48). These functions will not be directly callable after loading.
+
+[2026-11-04 17:50:11] ========== Epoch 4 开始 ==========
+[Epoch 4 train] Batch 100: 204800 samples, 6766 samples/sec | data_loss=0.611571 | l2_loss=0.029280 | total_loss=0.640851
+[Epoch 4 train] Batch 200: 409600 samples, 6908 samples/sec | data_loss=0.359734 | l2_loss=0.029238 | total_loss=0.388972
+[Epoch 4 train] Batch 300: 614400 samples, 6913 samples/sec | data_loss=0.254747 | l2_loss=0.029204 | total_loss=0.283951
+[Epoch 4 train] Batch 400: 819200 samples, 6948 samples/sec | data_loss=0.485511 | l2_loss=0.029161 | total_loss=0.514671
+[Epoch 4 train] Batch 500: 1024000 samples, 6980 samples/sec | data_loss=0.515535 | l2_loss=0.029131 | total_loss=0.544665
+[Epoch 4 train] Batch 600: 1228800 samples, 6994 samples/sec | data_loss=0.808179 | l2_loss=0.029106 | total_loss=0.837285
+[Epoch 4 train] Batch 700: 1433600 samples, 6974 samples/sec | data_loss=0.768356 | l2_loss=0.029066 | total_loss=0.797422
+[Epoch 4 train] Batch 800: 1638400 samples, 6963 samples/sec | data_loss=0.863253 | l2_loss=0.029037 | total_loss=0.892290
+[Epoch 4 train] Batch 900: 1843200 samples, 6972 samples/sec | data_loss=1.510382 | l2_loss=0.029023 | total_loss=1.539405
+[Epoch 4 train] Batch 1000: 2048000 samples, 6979 samples/sec | data_loss=1.032716 | l2_loss=0.028992 | total_loss=1.061708
+[Epoch 4 train] Batch 1100: 2252800 samples, 6986 samples/sec | data_loss=0.555949 | l2_loss=0.028964 | total_loss=0.584913
+[Epoch 4 train] Batch 1200: 2457600 samples, 6990 samples/sec | data_loss=0.445753 | l2_loss=0.028947 | total_loss=0.474700
+[Epoch 4 train] Batch 1300: 2662400 samples, 6993 samples/sec | data_loss=1.172837 | l2_loss=0.028926 | total_loss=1.201763
+[Epoch 4 train] Batch 1400: 2867200 samples, 6982 samples/sec | data_loss=0.831369 | l2_loss=0.028910 | total_loss=0.860279
+[Epoch 4 train] Batch 1500: 3072000 samples, 6970 samples/sec | data_loss=0.955453 | l2_loss=0.028890 | total_loss=0.984343
+[Epoch 4 train] Batch 1600: 3276800 samples, 6960 samples/sec | data_loss=1.087039 | l2_loss=0.028877 | total_loss=1.115916
+[Epoch 4 train] Batch 1700: 3481600 samples, 6965 samples/sec | data_loss=1.444861 | l2_loss=0.028873 | total_loss=1.473734
+[Epoch 4 train] Batch 1800: 3686400 samples, 6958 samples/sec | data_loss=1.286821 | l2_loss=0.028861 | total_loss=1.315682
+[Epoch 4 train] Batch 1900: 3891200 samples, 6962 samples/sec | data_loss=1.454564 | l2_loss=0.028857 | total_loss=1.483421
+[Epoch 4 train] Batch 2000: 4096000 samples, 6964 samples/sec | data_loss=0.216500 | l2_loss=0.028836 | total_loss=0.245336
+[Epoch 4 train] Batch 2100: 4300800 samples, 6967 samples/sec | data_loss=0.839679 | l2_loss=0.028817 | total_loss=0.868496
+
+======================================================================
+[Epoch 4 train] Epoch Summary
+======================================================================
+Total batches: 2147, Total time: 630.77s
+Throughput: 6971 samples/sec
+======================================================================
+
+
+[Epoch 4 train] adatt_level_1 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3900, cvr_native_1=0.4035, cost_native_0=0.1123, cost_native_1=0.0941
+  sample_variance: cvr_native_0=0.0009, cvr_native_1=0.0012, cost_native_0=0.0004, cost_native_1=0.0003
+  mean_sample_variance: 0.000705
+  top1_rate:   cvr_native_0=0.4110, cvr_native_1=0.5890, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.4191
+  normalized_entropy: 0.8624
+  mean_cross_task_borrowed_weight: 0.2065
+  cross_task_borrowed_weight_variance: 0.001252
+
+[Epoch 4 train] adatt_level_1 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3339, cvr_native_1=0.3577, cost_native_0=0.1636, cost_native_1=0.1448
+  sample_variance: cvr_native_0=0.0009, cvr_native_1=0.0011, cost_native_0=0.0005, cost_native_1=0.0004
+  mean_sample_variance: 0.000739
+  top1_rate:   cvr_native_0=0.3142, cvr_native_1=0.6848, cost_native_0=0.0008, cost_native_1=0.0002
+  avg_max_weight: 0.3669
+  normalized_entropy: 0.9406
+  mean_cross_task_borrowed_weight: 0.6916
+  cross_task_borrowed_weight_variance: 0.001670
+
+[Epoch 4 train] adatt_level_2 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3027, cvr_native_1=0.5614, cost_native_0=0.0744, cost_native_1=0.0614
+  sample_variance: cvr_native_0=0.0010, cvr_native_1=0.0053, cost_native_0=0.0008, cost_native_1=0.0007
+  mean_sample_variance: 0.001952
+  top1_rate:   cvr_native_0=0.0010, cvr_native_1=0.9990, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.5614
+  normalized_entropy: 0.7452
+  mean_cross_task_borrowed_weight: 0.1358
+  cross_task_borrowed_weight_variance: 0.003039
+
+[Epoch 4 train] adatt_level_2 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3091, cvr_native_1=0.5491, cost_native_0=0.0704, cost_native_1=0.0713
+  sample_variance: cvr_native_0=0.0010, cvr_native_1=0.0079, cost_native_0=0.0013, cost_native_1=0.0011
+  mean_sample_variance: 0.002829
+  top1_rate:   cvr_native_0=0.0108, cvr_native_1=0.9883, cost_native_0=0.0009, cost_native_1=0.0000
+  avg_max_weight: 0.5495
+  normalized_entropy: 0.7518
+  mean_cross_task_borrowed_weight: 0.8583
+  cross_task_borrowed_weight_variance: 0.004616
+
+[Epoch 4 train] adatt_level_1 Native Residual
+  cvr_native_weights: 0.5460, 0.5401
+  cost_native_weights: 0.5169, 0.5189
+  native_residual_scale: 1.0000
+
+[Epoch 4 train] adatt_level_2 Native Residual
+  cvr_native_weights: 0.5091, 0.5096
+  cost_native_weights: 0.5206, 0.5212
+  native_residual_scale: 1.0000
+data_loss_mean: 0.7792373270448775
+l2_loss_mean: 0.029007539547837552
+total_loss_mean: 0.8082448677040557
+Epoch 4, Total Loss: 0.8082448677040557
+[Epoch 4 train_eval] Batch 100: 204800 samples, 15835 samples/sec
+[Epoch 4 train_eval] Batch 200: 409600 samples, 16244 samples/sec
+[Epoch 4 train_eval] Batch 300: 614400 samples, 16297 samples/sec
+[Epoch 4 train_eval] Batch 400: 819200 samples, 16217 samples/sec
+[Epoch 4 train_eval] Batch 500: 1024000 samples, 16232 samples/sec
+[Epoch 4 train_eval] Batch 600: 1228800 samples, 16212 samples/sec
+[Epoch 4 train_eval] Batch 700: 1433600 samples, 16185 samples/sec
+[Epoch 4 train_eval] Batch 800: 1638400 samples, 16119 samples/sec
+[Epoch 4 train_eval] Batch 900: 1843200 samples, 16049 samples/sec
+[Epoch 4 train_eval] Batch 1000: 2048000 samples, 16026 samples/sec
+[Epoch 4 train_eval] Batch 1100: 2252800 samples, 16041 samples/sec
+[Epoch 4 train_eval] Batch 1200: 2457600 samples, 16036 samples/sec
+[Epoch 4 train_eval] Batch 1300: 2662400 samples, 16049 samples/sec
+[Epoch 4 train_eval] Batch 1400: 2867200 samples, 15984 samples/sec
+[Epoch 4 train_eval] Batch 1500: 3072000 samples, 15953 samples/sec
+[Epoch 4 train_eval] Batch 1600: 3276800 samples, 15921 samples/sec
+[Epoch 4 train_eval] Batch 1700: 3481600 samples, 15887 samples/sec
+[Epoch 4 train_eval] Batch 1800: 3686400 samples, 15862 samples/sec
+[Epoch 4 train_eval] Batch 1900: 3891200 samples, 15853 samples/sec
+[Epoch 4 train_eval] Batch 2000: 4096000 samples, 15871 samples/sec
+[Epoch 4 train_eval] Batch 2100: 4300800 samples, 15870 samples/sec
+
+======================================================================
+[Epoch 4 train_eval] Epoch Summary
+======================================================================
+Total batches: 2147, Total time: 276.82s
+Throughput: 15884 samples/sec
+======================================================================
+
+
+[Epoch 4 train_eval] adatt_level_1 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3767, cvr_native_1=0.4267, cost_native_0=0.1076, cost_native_1=0.0890
+  sample_variance: cvr_native_0=0.0009, cvr_native_1=0.0013, cost_native_0=0.0004, cost_native_1=0.0003
+  mean_sample_variance: 0.000696
+  top1_rate:   cvr_native_0=0.1843, cvr_native_1=0.8157, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.4327
+  normalized_entropy: 0.8516
+  mean_cross_task_borrowed_weight: 0.1966
+  cross_task_borrowed_weight_variance: 0.001144
+
+[Epoch 4 train_eval] adatt_level_1 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3194, cvr_native_1=0.3796, cost_native_0=0.1598, cost_native_1=0.1412
+  sample_variance: cvr_native_0=0.0008, cvr_native_1=0.0011, cost_native_0=0.0005, cost_native_1=0.0004
+  mean_sample_variance: 0.000706
+  top1_rate:   cvr_native_0=0.1005, cvr_native_1=0.8991, cost_native_0=0.0003, cost_native_1=0.0001
+  avg_max_weight: 0.3819
+  normalized_entropy: 0.9348
+  mean_cross_task_borrowed_weight: 0.6991
+  cross_task_borrowed_weight_variance: 0.001586
+
+[Epoch 4 train_eval] adatt_level_2 CVR Gate Usage
+  mean_weight: cvr_native_0=0.2609, cvr_native_1=0.6021, cost_native_0=0.0771, cost_native_1=0.0600
+  sample_variance: cvr_native_0=0.0008, cvr_native_1=0.0062, cost_native_0=0.0009, cost_native_1=0.0008
+  mean_sample_variance: 0.002170
+  top1_rate:   cvr_native_0=0.0000, cvr_native_1=1.0000, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.6021
+  normalized_entropy: 0.7240
+  mean_cross_task_borrowed_weight: 0.1370
+  cross_task_borrowed_weight_variance: 0.003314
+
+[Epoch 4 train_eval] adatt_level_2 Cost Gate Usage
+  mean_weight: cvr_native_0=0.2886, cvr_native_1=0.5753, cost_native_0=0.0716, cost_native_1=0.0645
+  sample_variance: cvr_native_0=0.0011, cvr_native_1=0.0086, cost_native_0=0.0012, cost_native_1=0.0011
+  mean_sample_variance: 0.002991
+  top1_rate:   cvr_native_0=0.0024, cvr_native_1=0.9972, cost_native_0=0.0005, cost_native_1=0.0000
+  avg_max_weight: 0.5754
+  normalized_entropy: 0.7333
+  mean_cross_task_borrowed_weight: 0.8639
+  cross_task_borrowed_weight_variance: 0.004499
+
+[Epoch 4 train_eval] adatt_level_1 Native Residual
+  cvr_native_weights: 0.5460, 0.5401
+  cost_native_weights: 0.5169, 0.5189
+  native_residual_scale: 1.0000
+
+[Epoch 4 train_eval] adatt_level_2 Native Residual
+  cvr_native_weights: 0.5091, 0.5096
+  cost_native_weights: 0.5206, 0.5212
+  native_residual_scale: 1.0000
+[2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147, 2147]
+
+======================================================================
+[Epoch 4 train_eval] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_train_eval_predict_delta_cvr_1: 1.102757884787276
+auuc_train_eval_predict_delta_cvr_2: 1.053836663905841
+auuc_train_eval_predict_delta_cvr_3: 1.0209978371025537
+auuc_train_eval_predict_delta_cvr_4: 1.004611317251034
+mean_auuc_train_eval: 1.0455509257616762
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_train_eval_predict_cost_7d_1: 0.8772843645273642
+  auc_train_eval_predict_cost_7d_2: 0.8793735532325623
+  auc_train_eval_predict_cost_7d_3: 0.8294176099534085
+  auc_train_eval_predict_cost_7d_4: 0.8416453381679898
+[2026-11-04 18:06:52] [Epoch 4 train_eval] 指标评估完成
+======================================================================
+
+final_train_mean_auuc: 1.0455509257616762
+[Epoch 4 val] Batch 100: 204800 samples, 15991 samples/sec
+[Epoch 4 val] Batch 200: 409600 samples, 15806 samples/sec
+[Epoch 4 val] Batch 300: 614400 samples, 15848 samples/sec
+
+======================================================================
+[Epoch 4 val] Epoch Summary
+======================================================================
+Total batches: 368, Total time: 47.27s
+Throughput: 15944 samples/sec
+======================================================================
+
+
+[Epoch 4 val] adatt_level_1 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3779, cvr_native_1=0.4251, cost_native_0=0.1079, cost_native_1=0.0891
+  sample_variance: cvr_native_0=0.0009, cvr_native_1=0.0013, cost_native_0=0.0004, cost_native_1=0.0003
+  mean_sample_variance: 0.000708
+  top1_rate:   cvr_native_0=0.1959, cvr_native_1=0.8041, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.4317
+  normalized_entropy: 0.8520
+  mean_cross_task_borrowed_weight: 0.1970
+  cross_task_borrowed_weight_variance: 0.001196
+
+[Epoch 4 val] adatt_level_1 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3200, cvr_native_1=0.3788, cost_native_0=0.1599, cost_native_1=0.1412
+  sample_variance: cvr_native_0=0.0008, cvr_native_1=0.0011, cost_native_0=0.0005, cost_native_1=0.0005
+  mean_sample_variance: 0.000726
+  top1_rate:   cvr_native_0=0.1047, cvr_native_1=0.8949, cost_native_0=0.0003, cost_native_1=0.0001
+  avg_max_weight: 0.3813
+  normalized_entropy: 0.9349
+  mean_cross_task_borrowed_weight: 0.6988
+  cross_task_borrowed_weight_variance: 0.001672
+
+[Epoch 4 val] adatt_level_2 CVR Gate Usage
+  mean_weight: cvr_native_0=0.2617, cvr_native_1=0.6019, cost_native_0=0.0766, cost_native_1=0.0598
+  sample_variance: cvr_native_0=0.0008, cvr_native_1=0.0064, cost_native_0=0.0009, cost_native_1=0.0008
+  mean_sample_variance: 0.002219
+  top1_rate:   cvr_native_0=0.0000, cvr_native_1=1.0000, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.6019
+  normalized_entropy: 0.7232
+  mean_cross_task_borrowed_weight: 0.1364
+  cross_task_borrowed_weight_variance: 0.003377
+
+[Epoch 4 val] adatt_level_2 Cost Gate Usage
+  mean_weight: cvr_native_0=0.2884, cvr_native_1=0.5776, cost_native_0=0.0704, cost_native_1=0.0637
+  sample_variance: cvr_native_0=0.0011, cvr_native_1=0.0088, cost_native_0=0.0012, cost_native_1=0.0011
+  mean_sample_variance: 0.003045
+  top1_rate:   cvr_native_0=0.0023, cvr_native_1=0.9974, cost_native_0=0.0003, cost_native_1=0.0000
+  avg_max_weight: 0.5776
+  normalized_entropy: 0.7297
+  mean_cross_task_borrowed_weight: 0.8659
+  cross_task_borrowed_weight_variance: 0.004503
+
+[Epoch 4 val] adatt_level_1 Native Residual
+  cvr_native_weights: 0.5460, 0.5401
+  cost_native_weights: 0.5169, 0.5189
+  native_residual_scale: 1.0000
+
+[Epoch 4 val] adatt_level_2 Native Residual
+  cvr_native_weights: 0.5091, 0.5096
+  cost_native_weights: 0.5206, 0.5212
+  native_residual_scale: 1.0000
+[368, 368, 368, 368, 368, 368, 368, 368, 368, 368, 368]
+
+======================================================================
+[Epoch 4 val] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_val_predict_delta_cvr_1: 0.9893818937526804
+auuc_val_predict_delta_cvr_2: 0.9510416264723356
+auuc_val_predict_delta_cvr_3: 0.8937842439795046
+auuc_val_predict_delta_cvr_4: 0.8976333339945779
+mean_auuc_val: 0.9329602745497747
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_val_predict_cost_7d_1: 0.8796552281939702
+  auc_val_predict_cost_7d_2: 0.8819938621340507
+  auc_val_predict_cost_7d_3: 0.8278391769192234
+  auc_val_predict_cost_7d_4: 0.8488835012081304
+[2026-11-04 18:07:52] [Epoch 4 val] 指标评估完成
+======================================================================
+
+early_stop_mean_auuc: 0.9329602745497747
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:tensorflow:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+WARNING:absl:Found untraced functions such as adatt_level_1_cvr_gate_logits_layer_call_fn, adatt_level_1_cvr_gate_logits_layer_call_and_return_conditional_losses, adatt_level_1_cost_gate_logits_layer_call_fn, adatt_level_1_cost_gate_logits_layer_call_and_return_conditional_losses, adatt_level_2_cvr_gate_logits_layer_call_fn while saving (showing 5 of 48). These functions will not be directly callable after loading.
+Early stopping at epoch 4
+Best mean AUUC_val: 0.9620780385442222
+Best epoch: 2
+Restored best epoch 2 weights for final test Gate statistics
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+[ test] Batch 100: 204800 samples, 15833 samples/sec
+[ test] Batch 200: 409600 samples, 16130 samples/sec
+[ test] Batch 300: 614400 samples, 16183 samples/sec
+[ test] Batch 400: 819200 samples, 16235 samples/sec
+[ test] Batch 500: 1024000 samples, 16280 samples/sec
+[ test] Batch 600: 1228800 samples, 16319 samples/sec
+[ test] Batch 700: 1433600 samples, 16335 samples/sec
+
+======================================================================
+[ test] Epoch Summary
+======================================================================
+Total batches: 794, Total time: 99.73s
+Throughput: 16305 samples/sec
+======================================================================
+
+
+[test] adatt_level_1 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3637, cvr_native_1=0.3780, cost_native_0=0.1392, cost_native_1=0.1191
+  sample_variance: cvr_native_0=0.0006, cvr_native_1=0.0007, cost_native_0=0.0004, cost_native_1=0.0004
+  mean_sample_variance: 0.000502
+  top1_rate:   cvr_native_0=0.3430, cvr_native_1=0.6570, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.3863
+  normalized_entropy: 0.9082
+  mean_cross_task_borrowed_weight: 0.2583
+  cross_task_borrowed_weight_variance: 0.001288
+
+[test] adatt_level_1 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3159, cvr_native_1=0.3218, cost_native_0=0.1859, cost_native_1=0.1764
+  sample_variance: cvr_native_0=0.0006, cvr_native_1=0.0006, cost_native_0=0.0004, cost_native_1=0.0005
+  mean_sample_variance: 0.000519
+  top1_rate:   cvr_native_0=0.4218, cvr_native_1=0.5722, cost_native_0=0.0030, cost_native_1=0.0031
+  avg_max_weight: 0.3318
+  normalized_entropy: 0.9691
+  mean_cross_task_borrowed_weight: 0.6377
+  cross_task_borrowed_weight_variance: 0.001403
+
+[test] adatt_level_2 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3538, cvr_native_1=0.5202, cost_native_0=0.0648, cost_native_1=0.0612
+  sample_variance: cvr_native_0=0.0008, cvr_native_1=0.0018, cost_native_0=0.0003, cost_native_1=0.0003
+  mean_sample_variance: 0.000779
+  top1_rate:   cvr_native_0=0.0094, cvr_native_1=0.9906, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.5205
+  normalized_entropy: 0.7563
+  mean_cross_task_borrowed_weight: 0.1260
+  cross_task_borrowed_weight_variance: 0.001129
+
+[test] adatt_level_2 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3482, cvr_native_1=0.4756, cost_native_0=0.0758, cost_native_1=0.1003
+  sample_variance: cvr_native_0=0.0009, cvr_native_1=0.0038, cost_native_0=0.0006, cost_native_1=0.0008
+  mean_sample_variance: 0.001491
+  top1_rate:   cvr_native_0=0.0705, cvr_native_1=0.9288, cost_native_0=0.0007, cost_native_1=0.0000
+  avg_max_weight: 0.4784
+  normalized_entropy: 0.8185
+  mean_cross_task_borrowed_weight: 0.8239
+  cross_task_borrowed_weight_variance: 0.002476
+
+[test] adatt_level_1 Native Residual
+  cvr_native_weights: 0.5132, 0.5110
+  cost_native_weights: 0.5088, 0.5107
+  native_residual_scale: 1.0000
+
+[test] adatt_level_2 Native Residual
+  cvr_native_weights: 0.4941, 0.4942
+  cost_native_weights: 0.5101, 0.5101
+  native_residual_scale: 1.0000
+[794, 794, 794, 794, 794, 794, 794, 794, 794, 794, 794]
+
+======================================================================
+[ test] 指标评估
+======================================================================
+
+[AUUC 计算]
+
+[AUUC 结果]
+auuc_test_predict_delta_cvr_1: 0.9744144782120594
+auuc_test_predict_delta_cvr_2: 0.9595752525450365
+auuc_test_predict_delta_cvr_3: 0.8829703294685173
+auuc_test_predict_delta_cvr_4: 0.892084556372584
+mean_auuc_test: 0.9272611541495493
+
+[AUC 计算 (Cost)] - 使用 xAUC (归并排序, O(n log n))
+  auc_test_predict_cost_7d_1: 0.8880399211509015
+  auc_test_predict_cost_7d_2: 0.8888291925729819
+  auc_test_predict_cost_7d_3: 0.8243492832449765
+  auc_test_predict_cost_7d_4: 0.8561565194832444
+[2026-11-04 18:10:19] [ test] 指标评估完成
+======================================================================
+
+test_mean_auuc: 0.9272611541495493
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+[ test] Batch 100: 204800 samples, 15685 samples/sec
+[ test] Batch 200: 409600 samples, 16142 samples/sec
+[ test] Batch 300: 614400 samples, 16189 samples/sec
+[ test] Batch 400: 819200 samples, 16270 samples/sec
+[ test] Batch 500: 1024000 samples, 16334 samples/sec
+[ test] Batch 600: 1228800 samples, 16373 samples/sec
+[ test] Batch 700: 1433600 samples, 16354 samples/sec
+
+======================================================================
+[ test] Epoch Summary
+======================================================================
+Total batches: 794, Total time: 99.53s
+Throughput: 16339 samples/sec
+======================================================================
+
+
+[test] adatt_level_1 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3637, cvr_native_1=0.3780, cost_native_0=0.1392, cost_native_1=0.1191
+  sample_variance: cvr_native_0=0.0006, cvr_native_1=0.0007, cost_native_0=0.0004, cost_native_1=0.0004
+  mean_sample_variance: 0.000502
+  top1_rate:   cvr_native_0=0.3430, cvr_native_1=0.6570, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.3863
+  normalized_entropy: 0.9082
+  mean_cross_task_borrowed_weight: 0.2583
+  cross_task_borrowed_weight_variance: 0.001288
+
+[test] adatt_level_1 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3159, cvr_native_1=0.3218, cost_native_0=0.1859, cost_native_1=0.1764
+  sample_variance: cvr_native_0=0.0006, cvr_native_1=0.0006, cost_native_0=0.0004, cost_native_1=0.0005
+  mean_sample_variance: 0.000519
+  top1_rate:   cvr_native_0=0.4218, cvr_native_1=0.5722, cost_native_0=0.0030, cost_native_1=0.0031
+  avg_max_weight: 0.3318
+  normalized_entropy: 0.9691
+  mean_cross_task_borrowed_weight: 0.6377
+  cross_task_borrowed_weight_variance: 0.001403
+
+[test] adatt_level_2 CVR Gate Usage
+  mean_weight: cvr_native_0=0.3538, cvr_native_1=0.5202, cost_native_0=0.0648, cost_native_1=0.0612
+  sample_variance: cvr_native_0=0.0008, cvr_native_1=0.0018, cost_native_0=0.0003, cost_native_1=0.0003
+  mean_sample_variance: 0.000779
+  top1_rate:   cvr_native_0=0.0094, cvr_native_1=0.9906, cost_native_0=0.0000, cost_native_1=0.0000
+  avg_max_weight: 0.5205
+  normalized_entropy: 0.7563
+  mean_cross_task_borrowed_weight: 0.1260
+  cross_task_borrowed_weight_variance: 0.001129
+
+[test] adatt_level_2 Cost Gate Usage
+  mean_weight: cvr_native_0=0.3482, cvr_native_1=0.4756, cost_native_0=0.0758, cost_native_1=0.1003
+  sample_variance: cvr_native_0=0.0009, cvr_native_1=0.0038, cost_native_0=0.0006, cost_native_1=0.0008
+  mean_sample_variance: 0.001491
+  top1_rate:   cvr_native_0=0.0705, cvr_native_1=0.9288, cost_native_0=0.0007, cost_native_1=0.0000
+  avg_max_weight: 0.4784
+  normalized_entropy: 0.8185
+  mean_cross_task_borrowed_weight: 0.8239
+  cross_task_borrowed_weight_variance: 0.002476
+
+[test] adatt_level_1 Native Residual
+  cvr_native_weights: 0.5132, 0.5110
+  cost_native_weights: 0.5088, 0.5107
+  native_residual_scale: 1.0000
+
+[test] adatt_level_2 Native Residual
+  cvr_native_weights: 0.4941, 0.4942
+  cost_native_weights: 0.5101, 0.5101
+  native_residual_scale: 1.0000
+[794, 794, 794, 794, 794, 794, 794, 794, 794, 794, 794]
+
+============================================================
+PCOC指标计算结果
+============================================================
+  PCOC: 1.4405
+  PCOC偏离度: 0.440460
+============================================================
+
+
+============================================================
+Cal-N指标计算结果
+============================================================
+  分桶数: 10
+  有效桶数: 10
+  Cal-N (对称误差RMS): 3.242135
+============================================================
+
+
+============================================================
+PCOC指标计算结果
+============================================================
+  PCOC: 1.3696
+  PCOC偏离度: 0.369635
+============================================================
+
+
+============================================================
+Cal-N指标计算结果
+============================================================
+  分桶数: 10
+  有效桶数: 10
+  Cal-N (对称误差RMS): 2.233849
+============================================================
+
+
+============================================================
+PCOC指标计算结果
+============================================================
+  PCOC: 1.6917
+  PCOC偏离度: 0.691707
+============================================================
+
+
+============================================================
+Cal-N指标计算结果
+============================================================
+  分桶数: 10
+  有效桶数: 10
+  Cal-N (对称误差RMS): 9.084095
+============================================================
+
+
+============================================================
+PCOC指标计算结果
+============================================================
+  PCOC: 1.6777
+  PCOC偏离度: 0.677658
+============================================================
+
+
+============================================================
+Cal-N指标计算结果
+============================================================
+  分桶数: 10
+  有效桶数: 10
+  Cal-N (对称误差RMS): 6.725840
+============================================================
+

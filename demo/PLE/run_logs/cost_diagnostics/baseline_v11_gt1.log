@@ -1,0 +1,133 @@
+nohup: ignoring input
+2026-11-20 17:18:12.502610: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 AVX512F AVX512_VNNI FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-11-20 17:18:12.763149: I tensorflow/core/util/util.cc:169] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-11-20 17:18:12.824140: E tensorflow/stream_executor/cuda/cuda_blas.cc:2981] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-11-20 17:18:13.661146: W tensorflow/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer.so.7'; dlerror: libnvinfer.so.7: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: /opt/conda-current/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64::/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server
+2026-11-20 17:18:13.663618: W tensorflow/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'libnvinfer_plugin.so.7'; dlerror: libnvinfer_plugin.so.7: cannot open shared object file: No such file or directory; LD_LIBRARY_PATH: /opt/conda-current/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64::/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server:/usr/local/hadoop-current/lib/native:/usr/local/jdk1.8.0_77/jre/lib/amd64/server
+2026-11-20 17:18:13.663745: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Cannot dlopen some TensorRT libraries. If you would like to use Nvidia GPU with TensorRT, please make sure the missing libraries mentioned above are installed properly.
+load metric func from causalml...
+Using GPU: 0
+Num GPUs Available: 1
+2026-11-20 17:18:19.645511: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 AVX512F AVX512_VNNI FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-11-20 17:18:21.651578: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1616] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 571 MB memory:  -> device: 0, name: NVIDIA RTX A6000, pci bus id: 0000:4f:00.0, compute capability: 8.6
+[LiteFeTFRecords] Found 100 files, parse_mode=batch_then_map
+2026-11-20 17:18:33.173782: I tensorflow/stream_executor/cuda/cuda_blas.cc:1614] TensorFloat-32 will be used for the matrix multiplication. This will only be logged once.
+[ test] Batch 100: 204800 samples, 15803 samples/sec
+[ test] Batch 200: 409600 samples, 17405 samples/sec
+[ test] Batch 300: 614400 samples, 17885 samples/sec
+[ test] Batch 400: 819200 samples, 18370 samples/sec
+[ test] Batch 500: 1024000 samples, 18652 samples/sec
+[ test] Batch 600: 1228800 samples, 18821 samples/sec
+[ test] Batch 700: 1433600 samples, 18814 samples/sec
+
+======================================================================
+[ test] Epoch Summary
+======================================================================
+Total batches: 793, Total time: 85.44s
+Throughput: 19009 samples/sec
+======================================================================
+
+[793, 793, 793, 793, 793, 793, 793, 793, 793, 793, 793]
+
+按 treatment 的 cost 诊断（正值排序指标不包含 cost=0）：
+ treatment  n_all  n_positive  positive_rate  n_distinct_positive_cost  legacy_xauc_all  legacy_xauc_positive  zero_vs_positive_auc  binary_comparable_pairs  positive_cost_cindex  positive_comparable_pairs  positive_spearman
+         1 287549       79280       0.275710                        67         0.879725              0.748623              0.746697              16511566320              0.552368                 1764803006           0.101877
+         2 191799       52722       0.274882                       168         0.877924              0.744105              0.742274               7332417594              0.550513                  791207125           0.099047
+         3 150451       55322       0.367708                        69         0.821524              0.828217              0.666130               5262726538              0.627118                  704963741           0.220822
+         4 190155       54964       0.289048                       303         0.878483              0.748767              0.755409               7430638124              0.556120                  854928750           0.109775
+
+正 cost 样本按预测分数分桶：
+ treatment  decile_low_to_high    n  actual_mean_cost  actual_median_cost  predicted_mean_cost
+         1                   1 7928          0.091057               0.021             0.007621
+         1                   2 7928          0.083886               0.021             0.016467
+         1                   3 7928          0.098700               0.021             0.028217
+         1                   4 7928          0.107705               0.021             0.042003
+         1                   5 7928          0.104748               0.021             0.056187
+         1                   6 7928          0.120038               0.021             0.071973
+         1                   7 7928          0.130296               0.021             0.092573
+         1                   8 7928          0.149885               0.021             0.119041
+         1                   9 7928          0.240408               0.021             0.166460
+         1                  10 7928          0.527450               0.021             0.411327
+         2                   1 5273          0.132492               0.021             0.008921
+         2                   2 5272          0.125921               0.021             0.018331
+         2                   3 5272          0.128574               0.021             0.030353
+         2                   4 5272          0.176821               0.021             0.048653
+         2                   5 5272          0.161044               0.021             0.070817
+         2                   6 5272          0.159359               0.021             0.095532
+         2                   7 5272          0.221170               0.021             0.124582
+         2                   8 5272          0.297156               0.021             0.168648
+         2                   9 5272          0.419580               0.021             0.272770
+         2                  10 5273          1.100120               0.021             0.897421
+         3                   1 5533          0.092160               0.021             0.022203
+         3                   2 5532          0.085811               0.021             0.031045
+         3                   3 5532          0.127437               0.021             0.040636
+         3                   4 5532          0.114879               0.021             0.054369
+         3                   5 5532          0.171177               0.021             0.072697
+         3                   6 5532          0.153183               0.021             0.096413
+         3                   7 5532          0.236190               0.021             0.137439
+         3                   8 5532          0.279803               0.021             0.201190
+         3                   9 5532          0.433714               0.021             0.307586
+         3                  10 5533          1.159506               0.021             1.031702
+         4                   1 5497          0.149001               0.021             0.022232
+         4                   2 5496          0.163666               0.021             0.048553
+         4                   3 5496          0.165754               0.021             0.081447
+         4                   4 5497          0.166631               0.021             0.118387
+         4                   5 5496          0.180834               0.021             0.157857
+         4                   6 5496          0.241997               0.021             0.202469
+         4                   7 5497          0.280736               0.021             0.251520
+         4                   8 5496          0.422279               0.021             0.320758
+         4                   9 5496          0.628010               0.021             0.474642
+         4                  10 5497          1.369044               0.021             1.362696
+
+真实 cost>1 的金额排序（按实际 treatment）：
+ treatment  cost_threshold_exclusive  n_above_threshold  above_threshold_rate  n_distinct_cost  above_threshold_vs_rest_auc  threshold_binary_pairs  legacy_xauc  cost_cindex  comparable_pairs  same_cost_pair_rate  spearman
+         1                       1.0               1308              0.004549               53                     0.868089               374403228     0.534815     0.489081            778264             0.089513 -0.028369
+         2                       1.0               1210              0.006309              155                     0.863012               230612690     0.540058     0.503738            677912             0.073188  0.011076
+         3                       1.0               1137              0.007557               57                     0.847432               169770018     0.557681     0.517069            591507             0.084094  0.046850
+         4                       1.0               1525              0.008020              290                     0.864824               287660750     0.511269     0.480992           1094260             0.058337 -0.053103
+
+真实 cost>1 的样本按预测分数分桶：
+ treatment  decile_low_to_high   n  actual_mean_cost  actual_median_cost  predicted_mean_cost
+         1                   1 131          6.987103              6.0210             0.022933
+         1                   2 131          6.329569              3.1510             0.057935
+         1                   3 131          6.185501              3.1620             0.093718
+         1                   4 130          5.342267              3.1510             0.126934
+         1                   5 131          5.843241              3.1510             0.163680
+         1                   6 131          6.066493              3.1510             0.209427
+         1                   7 130          6.007298              3.1565             0.284962
+         1                   8 131          6.047776              3.1510             0.383086
+         1                   9 131          6.540974              3.1510             0.556233
+         1                  10 131          6.423639              6.0210             1.165241
+         2                   1 121         10.660609              8.1410             0.024079
+         2                   2 121          9.733923              8.1410             0.068455
+         2                   3 121          9.531420              8.1410             0.122482
+         2                   4 121          9.902452              8.1410             0.174485
+         2                   5 121          9.236005              8.1310             0.255445
+         2                   6 121          9.846238              8.1410             0.385025
+         2                   7 121         10.382205              8.1410             0.580568
+         2                   8 121         10.095857              8.1410             0.869739
+         2                   9 121         10.245938              8.1510             1.297131
+         2                  10 121         10.215172              8.1510             2.712068
+         3                   1 114         12.921313             10.0210             0.042464
+         3                   2 114         10.861814              5.1510             0.086717
+         3                   3 113         10.656731             10.0210             0.152258
+         3                   4 114         10.881567              7.6230             0.224295
+         3                   5 114          9.829312              5.1510             0.310482
+         3                   6 113         11.056652             10.0210             0.418838
+         3                   7 114         10.354576              5.1510             0.604945
+         3                   8 113         11.937528             10.0210             0.921572
+         3                   9 114         11.130129             10.0210             1.598868
+         3                  10 114         14.069708             10.1615             3.779999
+         4                   1 153         12.381475             10.1510             0.063169
+         4                   2 152         10.983302             10.1410             0.166973
+         4                   3 153         11.117005             10.1410             0.250543
+         4                   4 152         11.156847             10.1410             0.326132
+         4                   5 153         11.487175             10.1410             0.433194
+         4                   6 152         11.516696             10.1410             0.578996
+         4                   7 152         11.383202             10.1410             0.808572
+         4                   8 153         10.890814             10.1200             1.192647
+         4                   9 152         10.985353             10.1300             1.837550
+         4                  10 153         11.563124             10.1410             3.654523
+[DIDI] Warning: just ignore ompt_start_tool chain function, if you need ENABLE this, please contact peiwenqian@didiglobal.com
